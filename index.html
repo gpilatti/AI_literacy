@@ -255,10 +255,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 /* ---------- duas vozes: Narrador (calma, grave) e Pip (aguda, rápida) ---------- */
 function voices(){try{const vs=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang));
-  const pt=vs.filter(v=>/PT/i.test(v.lang)),pool=pt.length?pt:vs;return {narr:pool[0]||null,pip:pool[1]||pool[0]||null}}catch(e){return {narr:null,pip:null}}}
-function speak(parts,force){try{if((!store.voice&&!force)||!window.speechSynthesis)return;speechSynthesis.cancel();const V=voices();
-  parts.forEach(([who,t])=>{if(!t)return;const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));const v=V[who];if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-PT';
-    if(who==='pip'){u.pitch=1.7;u.rate=1.08}else{u.pitch=.85;u.rate=.92}speechSynthesis.speak(u)})}catch(e){}}
+  const pt=vs.filter(v=>/^pt[-_]PT/i.test(v.lang)),pool=pt.length?pt:vs;return {narr:pool[0]||null,pip:pool[1]||pool[0]||null,pt:pt.length,all:vs.length}}catch(e){return {narr:null,pip:null,pt:0,all:0}}}
+let UTT=[]; // guardar as falas: o Chrome deixa de falar se o objeto for recolhido da memória
+function speak(parts,force){try{if((!store.voice&&!force)||!window.speechSynthesis)return;const ss=speechSynthesis,V=voices();
+  const list=parts.filter(p=>p[1]).map(([who,t])=>{const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));const v=V[who];if(v){u.voice=v;u.lang=v.lang}else u.lang='pt-PT';
+    if(who==='pip'){u.pitch=1.7;u.rate=1.08}else{u.pitch=.85;u.rate=.92}return u});
+  UTT=list;const say=()=>{if(UTT!==list)return;ss.resume();list.forEach(u=>ss.speak(u))};
+  // o Safari e o Chrome deitam fora um speak() feito logo a seguir a cancel(): só cancelar se houver fala e esperar um pouco
+  if(ss.speaking||ss.pending){ss.cancel();setTimeout(say,150)}else say()}catch(e){}}
 let LAST=[];
 function story(narr,pip,mood){LAST=[['narr',narr],['pip',pip]];
   return '<div class="story">'+(narr?'<div class="narr"><div><div class="who">Narrador</div><p>'+narr+'</p></div></div>':'')+
@@ -545,6 +549,8 @@ function vM2(){const n=S.scene,top=topBar('map')+stepsBar();
 
 /* ---------- pais ---------- */
 function gate(title){return topBar('login')+'<section class="panel"><h2>'+title+'</h2><p>Para entrar, responde: quanto é 8 × 7?</p><div class="row"><input type="number" id="gate" inputmode="numeric" aria-label="Resposta"><button class="btn go" data-act="gate">Entrar</button></div>'+(S.gateErr?'<p class="err">Resposta errada.</p>':'')+'</section>'}
+function voiceStatus(){if(!window.speechSynthesis)return 'Este navegador não tem leitura em voz alta. Experimente o Chrome, o Edge ou o Safari.';const V=voices();
+  return V.pt?'Há '+V.pt+(V.pt===1?' voz':' vozes')+' em português europeu.':V.all?'Só há voz em português do Brasil. Pode instalar uma voz de Portugal nas definições do aparelho (idioma e voz).':'Não encontrámos vozes em português. Instale uma nas definições do aparelho (idioma e voz) e volte a abrir o site.'}
 function vParents(){
   if(!S.gateOk)return gate('Área dos pais');
   const profs=store.profiles.map(p=>'<li class="row">'+avHTML(p.a)+'<span>'+nameOf(p.a)+'</span><code>'+encodeCode(p.id,p.a,p.p)+'</code>'+(S.confirmDel===p.lid?'<button class="iconbtn" data-act="delyes" data-id="'+p.lid+'">Confirmar: apagar</button><button class="iconbtn" data-act="delno">Cancelar</button>':'<button class="iconbtn" data-act="del" data-id="'+p.lid+'">Apagar</button>')+'</li>').join('')||'<li class="muted">Nenhum perfil neste aparelho.</li>';
@@ -553,6 +559,7 @@ function vParents(){
   '<h3>Que dados guardamos</h3><ul><li>Nenhum nome, e-mail, idade ou fotografia. A criança escolhe um animal e uma cor.</li><li>O progresso fica só neste navegador. Este site não envia nada para nenhum servidor.</li><li>O código do explorador guarda um número aleatório, o animal e as estrelas. O professor usa-o para juntar a criança à turma; o nome que lhe dá fica só no aparelho do professor.</li></ul>'+
   '<h3>Paragem 1: o robô que só obedece</h3><ul><li><strong>Ideia-chave:</strong> um computador executa instruções à letra; a ordem importa; os erros são de quem escreve o programa.</li><li><strong>Duração:</strong> 15 a 20 minutos.</li><li><strong>Para conversar:</strong> que máquinas da casa seguem instruções? O Pip enganou-se ou fomos nós?</li><li><strong>Atenção:</strong> o Pip é simpático de propósito, mas o Narrador lembra que ele não pensa nem sente. Se a criança disser que o robô "ficou triste", é uma boa deixa para conversar.</li></ul>'+
   '<h3>Paragem 2: ensinar com exemplos</h3><ul><li><strong>Ideia-chave:</strong> a IA não recebe regras, encontra-as em exemplos. Com poucos exemplos, ou exemplos parecidos, encontra a regra errada.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Monstro Chefe com uma regra secreta.</li><li><strong>Para conversar:</strong> o jogo da regra secreta; porque é que a cor enganou o Pip.</li><li><strong>Atenção:</strong> os monstros separam-se pelo que comem, não por serem bons ou maus. Escolhemos isto de propósito, para não ensinar a julgar pelo aspeto; esse tema vem na paragem 3. Quando dizemos que o Pip "encontra" uma regra, ele só conta exemplos.</li></ul>'+
+  '<h3>Voz neste aparelho</h3><p>'+voiceStatus()+'</p><div class="row"><button class="btn" data-act="testvoice">Testar voz</button></div>'+
   '<h3>Perfis neste aparelho</h3><ul style="list-style:none;padding:0">'+profs+'</ul></section>'}
 
 /* ---------- professor ---------- */
@@ -616,6 +623,7 @@ app.addEventListener('click',e=>{
   const a=b.dataset.act,i=+b.dataset.i;
   switch(a){
     case 'listen':speak(LAST,true);break;
+    case 'testvoice':speak([['narr','Olá! Eu sou o Narrador.'],['pip','E eu sou o Pip!']],true);break;
     case 'voice':store.voice=!store.voice;save();if(!store.voice)try{speechSynthesis.cancel()}catch(e){};render();break;
     case 'login':S.code='';S.codeErr=false;S.gateOk=false;S.gateErr=false;S.confirmDel=null;go('login',true);break;
     case 'new':S.newA=null;S.newC=null;go('new',true);break;
@@ -672,7 +680,7 @@ app.addEventListener('click',e=>{
   }
 });
 app.addEventListener('keydown',e=>{if(e.target.id==='gate'&&e.key==='Enter'){const g=app.querySelector('[data-act="gate"]');if(g)g.click()}});
-try{speechSynthesis.getVoices()}catch(e){}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{if(S.screen==='parents')render()}}catch(e){}
 // outra aba gravou: recarregar para não escrever por cima dos dados dela
 window.addEventListener('storage',e=>{if(e.key===KEY)loadStore();else if(e.key===TKEY)loadTeach();else return;if(!/^m\d$/.test(S.screen))render()});
 render();
