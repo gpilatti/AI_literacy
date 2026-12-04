@@ -77,7 +77,7 @@ Para uma tarefa grande (uma paragem nova), o ciclo é: desenho com o `pedagogo-i
 
 ## Regras de trabalho
 
-- **Língua:** todo o texto em português europeu. Nunca usar travessões (—) em textos nem em ficheiros. Código, nomes de funções e mensagens de commit podem ficar como estão.
+- **Língua:** todo o texto em português europeu. Nunca usar travessões (carácter U+2014) em textos nem em ficheiros. Código, nomes de funções e mensagens de commit podem ficar como estão.
 - **Gustavo:** é especialista em dados, IA e governança (EU AI Act, BCBS 239, RGPD). Começar pela resposta, ser direto, não explicar o básico, dizer-lhe quando há um risco ou quando acha que ele está errado. Para factos atuais (leis, produtos, preços), pesquisar e citar fontes.
 - **Compatibilidade:** não mudar o formato do código do explorador nem as chaves do `localStorage` sem migração; há crianças e professores com códigos antigos.
 - **Sem dependências:** manter o site como ficheiros estáticos, sem build, sem CDNs externos. Se precisar de uma biblioteca, alojá-la no repositório.
