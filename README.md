@@ -2,6 +2,8 @@
 
 Jornada de literacia em inteligência artificial para crianças dos 7 aos 9 anos. A criança treina o Pip, um robô aprendiz, ao longo de sete paragens sobre como a IA funciona, os seus prós e contras e os cuidados a ter. Pode ser feita sozinha em casa ou acompanhada na sala de aula.
 
+**Apresentação em vídeo (1 minuto):** https://gpilatti.github.io/AI_literacy/apresentacao/
+
 **Estado:** protótipo. Estão prontas a entrada, o mapa, as paragens 1 e 2 e o painel do professor. As paragens 3 a 7 aparecem como "em construção".
 
 ## As sete paragens
