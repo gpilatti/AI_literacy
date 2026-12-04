@@ -256,7 +256,7 @@ function topBar(back){const p=me();
 /* ---------- ecrãs do aluno ---------- */
 function vLogin(){
   const list=store.profiles.map(p=>'<button class="prof" data-act="enter" data-id="'+p.lid+'">'+avHTML(p.a)+'<span>'+nameOf(p.a)+'</span>'+starsHTML(p.p[0]||0)+'</button>').join('');
-  return topBar()+story('Esta é a história de um robô chamado Pip, que quer aprender muitas coisas. E tu vais ser o treinador dele.','Olá, olá! Que bom que vieste! Vamos aprender juntos?')+
+  return topBar()+story('Esta é a história do Pip, um robô. Tu vais treiná-lo em sete paragens e, no fim, decidir o que ele pode fazer.','Olá, olá! Vamos começar a aventura?')+
   '<section class="panel"><h2>Quem vai explorar hoje?</h2>'+
   (list?'<div class="profiles">'+list+'</div>':'<p class="muted">Ainda não há exploradores neste aparelho.</p>')+
   '<div class="row"><button class="btn go" data-act="new">+ Novo explorador</button><button class="btn" data-act="havecode">Tenho um código</button></div></section>'+
@@ -268,7 +268,7 @@ function vNew(){
   const g=S.newA!=null?AV[S.newA].g:'m';
   const co=COL.map((c,i)=>'<button data-act="pickC" data-i="'+i+'" aria-pressed="'+(S.newC===i)+'"><span class="sw" style="background:'+c.c+'"></span>'+c[g]+'</button>').join('');
   const ready=S.newA!=null&&S.newC!=null;
-  return topBar('login')+story('Aqui ninguém escreve o nome verdadeiro. Cada explorador escolhe um animal e uma cor.', ready?'Uau, '+nameOf(S.newA*8+S.newC)+'! Adoro esse nome!':'Qual vais escolher? Estou curioso!')+
+  return topBar('login')+story('Aqui ninguém escreve o nome verdadeiro. Cada explorador escolhe um animal e uma cor.', ready?'Uau, '+nameOf(S.newA*8+S.newC)+'! Boa escolha!':'Qual vais escolher? Há oito animais e oito cores!')+
   '<section class="panel"><h3>1. Escolhe um animal</h3><div class="pick">'+an+'</div><h3>2. Escolhe uma cor</h3><div class="pick">'+co+'</div>'+
   '<div class="row"><button class="btn go" data-act="create" '+(ready?'':'disabled')+'>Começar</button></div></section>'}
 
@@ -288,9 +288,9 @@ function vMap(){
     '<button class="card" '+(open?'data-act="play"':'aria-disabled="true" tabindex="-1"')+'>'+
     '<strong style="font-family:var(--display);font-size:1.15rem">'+m.t+'</strong><span class="small muted">'+(open?m.d:'Em construção')+'</span>'+(st>0?starsHTML(st):'')+'</button></li>'}).join('');
   const code=encodeCode(p.id,p.a,p.p);
-  return topBar()+story('O mapa tem sete paragens. Em cada uma, o Pip aprende uma coisa nova sobre inteligência artificial.',
-    done?'Já fizemos '+done+' paragem! Estou tão contente por treinar contigo, '+short()+'!':'Olá, '+short()+'! Pronto para a primeira paragem? Eu vou contigo!')+
-  '<section class="panel"><h2>O teu mapa</h2><ol class="trail">'+items+'</ol></section>'+
+  return topBar()+story('Em cada paragem, descobres uma coisa sobre inteligência artificial e ganhas um carimbo. Com os sete, recebes o diploma de Guardião da IA.',
+    done?'Já fizemos '+done+(done===1?' paragem':' paragens')+'! Boa, '+short()+', vamos à próxima!':'Olá, '+short()+'! Vamos à primeira paragem? Eu vou contigo!')+
+  '<section class="panel"><h2>O teu mapa</h2><p class="muted">Caderneta: '+done+' de 7 carimbos</p><ol class="trail">'+items+'</ol></section>'+
   '<section class="panel"><h3>O teu código de explorador</h3>'+
   '<p>Mostra este código ao teu professor para ele te juntar à turma. Também serve para continuares noutro aparelho. Não tem o teu nome.</p>'+
   '<div class="bigcode" id="mycode">'+code+'</div>'+
@@ -302,13 +302,13 @@ function vMap(){
 const DIRS={U:[0,-1,'↑','cima'],R:[1,0,'→','direita'],D:[0,1,'↓','baixo'],L:[-1,0,'←','esquerda']};
 const CYC=['U','R','D','L'];
 const LEVELS=[
- {t:'Primeiro caminho',n:'O Pip só se mexe com instruções. Cada seta é um passo.',pip:'Tenho tanta vontade de chegar ao bolo! Dás-me as setas? Depois carrega em Correr.',s:[0,5],g:[3,5],r:[],p:[],max:8},
- {t:'Subir e virar',n:'Agora o bolo está mais acima. O Pip anda sempre na direção para onde a seta aponta.',pip:'Este é um bocadinho mais difícil, mas tu consegues. Eu confio nas tuas setas!',s:[0,5],g:[3,2],r:[],p:[],max:10},
- {t:'Caça ao erro',n:'Alguém escreveu este programa, mas tem uma seta errada. Carrega em Correr para ver. Depois toca na seta errada para a rodar.',pip:'Uh-oh, acho que estas setas têm uma surpresa. Ajudas-me a descobrir qual é?',s:[0,5],g:[4,3],r:[[2,5],[2,4]],p:['U','D','R','R','R','R'],max:10},
- {t:'Desafio do labirinto',n:'Último desafio. Há pedras no caminho. Os bons programadores pensam no caminho todo antes de testar.',pip:'Uau, um labirinto! Vamos com calma. Se eu bater, tentamos outra vez, está bem?',s:[0,5],g:[5,5],r:[[2,2],[2,3],[2,4],[2,5],[4,0],[4,1],[4,2],[4,3]],p:[],max:14}
+ {t:'Primeiro caminho',n:'O Pip só se mexe com instruções. Cada seta é um passo.',pip:'O bolo está ali! Dás-me as setas e carregas em Correr?',h:'Dica: conta os quadrados até ao bolo. São 3 para a direita.',s:[0,5],g:[3,5],r:[],p:[],max:8},
+ {t:'Subir e virar',n:'Agora o bolo está mais acima. O Pip anda sempre na direção para onde a seta aponta.',pip:'Este é um bocadinho mais difícil, mas tu consegues!',h:'Dica: primeiro 3 setas para cima. Depois 3 para a direita.',s:[0,5],g:[3,2],r:[],p:[],max:10},
+ {t:'Caça ao erro',n:'Este programa tem uma seta errada. Carrega em Correr e depois toca na seta errada para a rodar.',pip:'Uh-oh, há uma seta errada aqui. Descobres qual é?',h:'Dica: a segunda seta aponta para baixo. Toca nela até apontar para cima.',s:[0,5],g:[4,3],r:[[2,5],[2,4]],p:['U','D','R','R','R','R'],max:10},
+ {t:'Desafio do labirinto',n:'Último desafio: há pedras no caminho. Pensa no caminho todo antes de carregar em Correr.',pip:'Um labirinto! Se eu bater, tentamos outra vez.',h:'Dica: primeiro 4 setas para cima e 3 para a direita. Depois 4 para baixo e 2 para a direita.',s:[0,5],g:[5,5],r:[[2,2],[2,3],[2,4],[2,5],[4,0],[4,1],[4,2],[4,3]],p:[],max:14}
 ];
 const QUIZ=[
- {q:'O Pip bateu numa pedra. Porquê?',o:['Porque quis bater','Porque seguiu uma seta errada que lhe demos','Porque estava cansado'],a:1,
+ {q:'Imagina que o Pip bateu numa pedra. Porquê?',o:['Porque quis bater','Porque seguiu uma seta errada que lhe demos','Porque estava cansado'],a:1,
   why:'O Pip não quer nem se cansa. Segue as instruções, mesmo quando estão erradas.'},
  {q:'Um robô como o Pip faz...',o:['o que acha melhor','o que lhe apetece','exatamente o que lhe mandam'],a:2,
   why:'Um programa é uma lista de instruções. O computador cumpre-as à letra, nem mais nem menos.'},
@@ -323,7 +323,7 @@ function stepsBar(){let s='';for(let i=0;i<scenes();i++)s+='<span class="'+(i<=S
 
 function vM1(){
   const n=S.scene;
-  if(n===0)return topBar('map')+stepsBar()+story('O Pip é um robô. Parece simpático, e é, mas não pensa nem sente como tu. Faz exatamente o que lhe mandam, nem mais nem menos. A lista de instruções que lhe damos chama-se programa.','Hoje vais escrever os meus primeiros programas! Estou mesmo entusiasmado!')+
+  if(n===0)return topBar('map')+stepsBar()+story('O Pip é um robô. Não pensa nem sente: faz exatamente o que as setas lhe dizem.','Hoje vais escrever os meus primeiros programas! Vamos a isso!')+
     '<section class="panel"><h2>Paragem 1: O robô que só obedece</h2><p>São quatro desafios com setas e, no fim, três perguntas.</p><div class="row"><button class="btn go" data-act="next">Vamos!</button></div></section>';
   if(n>=1&&n<=LEVELS.length)return topBar('map')+stepsBar()+story(G.L.n,G.pipMsg||G.L.pip,G.mood)+vGame();
   if(n===LEVELS.length+1)return topBar('map')+stepsBar()+vQuiz();
@@ -356,12 +356,12 @@ async function run(){
     if(out||rock){const b=document.getElementById('bot');if(b)b.classList.add('bump');await sleep(420);if(gone())return;
       G.busy=false;G.err=i;G.cur=-1;S.fails++;S.streak++;G.mood='oops';
       G.msg=(rock?'O Pip bateu numa pedra':'O Pip ia sair do tabuleiro')+' na seta '+(i+1)+'. Ele fez exatamente o que estava escrito.';
-      G.pipMsg=S.streak>=3?'Já tentámos muitas vezes, és persistente! Dica: olha para o bolo e conta os quadrados até lá, primeiro para cima e depois para o lado.':OOPS[(S.streak-1)%OOPS.length];
+      G.pipMsg=S.streak>=3?L.h:OOPS[(S.streak-1)%OOPS.length];
       render();placeBot();showMsg();speak([['narr',G.msg],['pip',G.pipMsg]]);return}
     G.pos=[nx,ny];placeBot();await sleep(200);if(gone())return;
   }
   G.busy=false;G.cur=-1;
-  if(G.pos[0]===L.g[0]&&G.pos[1]===L.g[1]){G.won=true;G.mood='happy';G.msg='O programa estava certo. O Pip chegou ao bolo!';G.pipMsg=S.streak?'Conseguimos! Viste? Errar e corrigir é assim que se aprende. Obrigado, '+short()+'!':'Iupi! À primeira! Tu és um programador de mão cheia!'}
+  if(G.pos[0]===L.g[0]&&G.pos[1]===L.g[1]){G.won=true;G.mood='happy';G.msg='O Pip chegou ao bolo! A lista de setas que fizeste chama-se programa.';G.pipMsg=S.streak?'Conseguimos, '+short()+'! Errar e corrigir também é programar.':'Iupi! À primeira! Que programa de mão cheia!'}
   else{S.fails++;S.streak++;G.mood='oops';G.msg='Acabaram as instruções e o Pip parou antes do bolo.';G.pipMsg='Fiquei a meio do caminho! Faltam setas. Quantos quadrados faltam até ao bolo?'}
   render();placeBot();showMsg();speak([['narr',G.msg],['pip',G.pipMsg]])
 }
@@ -378,8 +378,8 @@ function vQuiz(){
   '</section>'}
 function vDone(){
   const p=me();const st=p.p[0];const code=encodeCode(p.id,p.a,p.p);
-  return story('Agora sabes que um computador segue as instruções à letra. Se o programa estiver errado, o erro é de quem o escreveu, e pode ser corrigido.','Fizeste um trabalho fantástico, '+short()+'! Mal posso esperar pela próxima paragem contigo!')+
-  '<section class="panel" style="align-items:center;text-align:center"><div class="stamp">Paragem 1<br>Programador<br>do Pip</div>'+starsHTML(st)+
+  return story('Agora sabes que um computador segue as instruções à letra. Se o programa estiver errado, o erro é de quem o escreveu, e pode ser corrigido.','Fizeste um trabalho fantástico, '+short()+'! Na próxima paragem não há setas, só exemplos!')+
+  '<section class="panel" style="align-items:center;text-align:center"><div class="stamp">Paragem 1<br>Primeiro<br>programa</div><p class="small muted">Carimbo 1 de 7</p>'+starsHTML(st)+
   '<p class="small muted">Uma estrela por acabar, outra por teres poucos erros, outra por acertares nas três perguntas.</p></section>'+
   '<section class="panel"><h3>Mostra ao teu professor</h3><p>O teu código novo, com as estrelas desta paragem:</p><div class="bigcode">'+code+'</div></section>'+
   '<section class="panel"><h3>Pergunta para o jantar</h3><p>Pergunta a alguém lá de casa: <strong>que máquinas da nossa casa seguem instruções?</strong> Pensem na máquina de lavar, no micro-ondas, no semáforo da rua.</p></section>'+
