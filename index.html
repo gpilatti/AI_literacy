@@ -393,7 +393,7 @@ function vQuiz(){
   const Q=QZ[S.mod][S.qi];const ans=S.answered;
   const opts=Q.o.map((o,i)=>{let c='';if(ans!==false){if(i===Q.a)c=' right';else if(i===ans)c=' wrong'}
     return '<button class="opt'+c+'" data-act="answer" data-i="'+i+'" '+(ans!==false?'disabled':'')+'>'+o+'</button>'}).join('');
-  const pipT=ans===false?'Hora das perguntas! Pensa com calma, não há pressa.':ans===Q.a?'Isso mesmo! Sabes muito sobre robôs!':'Boa tentativa! Lê a explicação, esta é complicada.';
+  const pipT=ans===false?'Hora das perguntas! Pensa com calma, não há pressa.':ans===Q.a?'Isso mesmo! Muito bem!':'Boa tentativa! Lê a explicação, esta é complicada.';
   return story('Pergunta '+(S.qi+1)+' de 3. '+Q.q,pipT,ans!==false&&ans!==Q.a?'think':'happy')+
   '<section class="panel"><h3>'+Q.q+'</h3><div class="opts">'+opts+'</div>'+
   (ans!==false?'<p class="note">'+Q.why+'</p><div class="row"><button class="btn ok" data-act="nextq">'+(S.qi<2?'Próxima pergunta →':'Ver o resultado →')+'</button></div>':'')+
@@ -437,7 +437,7 @@ const M2=[
  {t:'Os primeiros exemplos',n:'Cada monstro mostra o que come. Põe-no no cesto certo.',pip:'Estes são os meus exemplos! Toca num monstro e depois num cesto.',h:'Olha para o que o monstro tem na mão. A maçã vai para o cesto da fruta, a pedra para o cesto das pedras.'},
  {t:'Monstros novos',n:'Estes monstros são novos e não mostram o que comem. O que vai dizer o Pip?',pip:'Aposta: o que vou dizer?',h:'Olha para a regra que o Pip encontrou e depois para o monstro.'},
  {t:'Poucos exemplos',n:'Agora o Pip só tem quatro exemplos. Carrega em «Testar o Pip» para ver o que acontece.',pip:'Só quatro exemplos? Vamos testar!',h:'Procura um monstro laranja que coma fruta. Assim a cor deixa de funcionar.'},
- {t:'O Monstro Chefe',n:'O Rocão, o Monstro Chefe, tem uma regra secreta. Toca nos monstros dele para saberes o que comem.',pip:'Quando tivermos bons exemplos, desafiamos o Rocão!',h:'Pergunta por monstros diferentes: de várias cores, com e sem antenas, com e sem dentes.'}
+ {t:'O Monstro Chefe',n:'O Rocão, o Monstro Chefe, tem uma regra secreta. Toca nos monstros dele para saberes o que comem.',pip:'Quando tivermos bons exemplos, desafiamos o Rocão!',h:'Toca em monstros diferentes: de várias cores, com um olho e com três, com e sem antenas, com e sem dentes.'}
 ];
 const QUIZ2=[
  {q:'Como é que o Pip aprendeu a separar os monstros?',o:['Alguém lhe escreveu a regra','Contou o que os exemplos tinham em comum','Adivinhou à sorte'],a:1,
@@ -468,7 +468,7 @@ function bossSVG(beaten){
   '<path d="M10 116 Q6 24 60 22 Q114 24 110 116 Z" fill="#8A5CD6" stroke="var(--ink)" stroke-width="3"/>'+
   '<circle cx="42" cy="54" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><circle cx="78" cy="54" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>'+
   '<circle cx="44" cy="56" r="5" fill="#1B2A4A"/><circle cx="80" cy="56" r="5" fill="#1B2A4A"/>'+
-  (beaten?'<ellipse cx="60" cy="86" rx="9" ry="11" fill="#1B2A4A"/>'
+  (beaten?'<path d="M42 82 Q60 100 78 82" stroke="#1B2A4A" stroke-width="4" fill="none" stroke-linecap="round"/>'
    :'<path d="M36 80 Q60 106 84 80 Z" fill="#1B2A4A"/><path d="M40 81 L45 89 L50 81 L55 89 L60 81 L65 89 L70 81 L75 89 L80 81" fill="#fff"/>')+'</svg>'}
 
 let M=null;
@@ -485,7 +485,7 @@ function drop(f){const m=M.items[M.sel];
   if(f!==m.food){S.fails++;oops2('Este monstro segura '+(m.food==='F'?'uma maçã':'uma pedra')+'.','Quase! Vai para o cesto '+(m.food==='F'?'da fruta.':'das pedras.'));say2();return}
   m.in=true;M.ex.push(m);M.sel=-1;M.mood='happy';M.msg=null;M.pipMsg='Boa! Mais um exemplo.';
   if(M.i===2){M.model=train(M.ex);
-    if(predict(M.model,M.test)==='F'){S.streak=0;M.won=true;M.good=true;M.msg='A cor era só coincidência nos poucos exemplos. Exemplos diferentes mostraram a regra verdadeira.';M.pipMsg='Fruta! Agora a minha regra olha para '+PARTS[M.model.k]+'.'}
+    if(predict(M.model,M.test)==='F'){S.streak=0;M.won=true;M.good=true;M.msg='Nos poucos exemplos, a cor acertava por acaso. Um exemplo diferente mudou a contagem do Pip.';M.pipMsg='Fruta! Agora a minha regra olha para '+PARTS[M.model.k]+'.'}
     else oops2('O Pip voltou a contar e ainda diz Pedras. Experimenta outro monstro.','Continuo a dizer Pedras. Este exemplo é parecido com os outros.')}
   else S.streak=0;
   say2()}
@@ -493,20 +493,23 @@ function bet(f){const m=M.items[M.j],p=predict(M.model,m);M.bet=f;
   M.pipMsg=(p==='P'?'Pedras':'Fruta')+', porque '+SAYS[M.model.k][m.f[M.model.k]]+'!';
   M.good=f===p;M.msg=(f===p?'Acertaste no que o Pip ia dizer!':'O Pip olhou só para '+PARTS[M.model.k]+'.')+' Este monstro come mesmo '+(m.food==='F'?'fruta.':'pedras.');
   if(f===p)S.streak=0;else{S.streak++;if(S.streak>=3)M.pipMsg+=' '+M.L.h}
-  if(M.j===M.items.length-1){M.won=true;M.msg+=' O Pip usou a regra em monstros que nunca tinha visto. É isto que uma IA faz.'}
+  if(M.j===M.items.length-1){M.won=true;M.msg='O Pip usou a regra em monstros que nunca viu. É isto que uma IA faz.'}
   say2()}
 function test2(){M.tested=true;M.model=train(M.ex);const p=predict(M.model,M.test);
   M.mood='oops';M.good=false;M.pipMsg='Ups! Disse '+(p==='P'?'Pedras':'Fruta')+' porque '+SAYS[M.model.k][M.test.f[M.model.k]]+'. Mas este come fruta!';
-  M.msg='Nos quatro exemplos, a cor e os dentes separavam os monstros igualmente bem, e o Pip escolheu a cor. Dá-lhe mais exemplos: toca num monstro de reserva e depois no cesto.';say2()}
+  M.msg='Nos quatro exemplos, a cor e os dentes acertavam sempre. O Pip ficou com a cor só porque vem primeiro na lista dele.';say2()}
 function ask(k){const m=M.items[k];if(m.in)return;m.in=true;M.ex.push(m);M.model=train(M.ex);M.fight=null;M.msg=null;M.mood='happy';
-  M.pipMsg=M.ex.length<3?'Mais um! Precisamos de mais exemplos.':'Já temos '+M.ex.length+' exemplos. Desafiamos o Rocão?';render()}
+  const both=M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
+  M.pipMsg=M.ex.length<3?'Mais um! Precisamos de mais exemplos.':!both?'Todos comem o mesmo. Toca num monstro que coma outra coisa!':'Já temos '+M.ex.length+' exemplos. Desafiamos o Rocão?';
+  render();speak([['pip',M.pipMsg]])}
 function boss(){M.fight=BOSST.map(mon).map(m=>({m,p:predict(M.model,m)}));const bad=M.fight.filter(x=>x.p!==x.m.food).length;
-  if(!bad){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip acertou nos três monstros do Rocão! A regra secreta era: quem tem antenas come pedras.';M.pipMsg='Vencemos o Monstro Chefe! Obrigado pelos exemplos!'}
-  else{S.fails++;oops2('O Pip errou '+bad+' de 3. Com estes exemplos, a regra que o Pip encontrou foi: se o monstro '+SAYS[M.model.k][M.model.pv]+', diz pedras.','O Rocão ganhou esta ronda! Pergunta-lhe mais monstros e tentamos outra vez.')}
+  if(!bad){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip acertou nos três! Com exemplos diferentes, encontrou a regra secreta: quem tem antenas come pedras.';M.pipMsg='Vencemos o Monstro Chefe! Obrigado pelos exemplos!'}
+  else{if(M.lost)S.fails++;M.lost=true; // a 1.ª derrota faz parte da lição, não tira estrelas
+    oops2('O Pip errou '+bad+' de 3. Com estes exemplos, a regra que o Pip encontrou foi: se o monstro '+SAYS[M.model.k][M.model.pv]+', diz pedras.','O Rocão ganhou esta ronda! Toca em mais monstros dele e tentamos outra vez.')}
   say2()}
 
 function tallyHTML(md){if(!md)return '';
-  return '<div class="tally"><p class="small">O Pip contou quantos exemplos cada pista separa bem:</p>'+FEAT.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
+  return '<div class="tally"><p class="small">Para cada pista, o Pip contou em quantos exemplos ela acerta:</p>'+FEAT.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
     return '<div class="modbar'+(k===md.k?' pick':'')+'"><span>'+(k===md.k?'✓ ':'')+n+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="n">'+md.acc[k]+' em '+md.tot+'</span></div>'}).join('')+
   '<p class="small"><strong>Regra do Pip:</strong> se o monstro '+SAYS[md.k][md.pv]+', diz pedras.</p></div>'}
 function basketsHTML(live){
@@ -523,7 +526,7 @@ function vMon(){const L=M.L,i=M.i;let h='<section class="panel"><h3>Desafio '+S.
       :'<p>O Pip vai dizer...</p><div class="baskets"><button class="basket" data-act="bet" data-b="F">'+foodSVG('F')+'<span>Fruta</span></button><button class="basket" data-act="bet" data-b="P">'+foodSVG('P')+'<span>Pedras</span></button></div>'}
   if(i===2){h+=basketsHTML(M.tested&&!M.won)+'<p><strong>Monstro de teste:</strong></p><div class="mon big" role="img" aria-label="'+monLabel(M.test,M.tested)+'">'+monSVG(M.test,M.tested)+'</div>';
     h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>Monstros de reserva:</strong> escolhe um, depois toca no cesto certo.</p>'+monsHTML('pickm',true))}
-  if(i===3){h+='<div class="boss">'+bossSVG(M.won)+'<div><strong>Rocão, o Monstro Chefe</strong><p class="small">'+(M.won?'Vencido! Podes passar.':'Tem uma regra secreta sobre o que os monstros comem.')+'</p></div></div>';
+  if(i===3){h+='<div class="boss">'+bossSVG(M.won)+'<div><strong>Rocão, o Monstro Chefe</strong><p class="small">'+(M.won?'Descobriste a regra! O Rocão deixa-te passar.':'Tem uma regra secreta sobre o que os monstros comem.')+'</p></div></div>';
     if(!M.won)h+='<p>Toca num monstro para perguntar ao Rocão o que esse monstro come:</p>'+monsHTML('ask',false);
     h+=basketsHTML(false)+tallyHTML(M.model);
     if(M.fight)h+='<p><strong>Os três monstros do Rocão:</strong></p><div class="fight">'+M.fight.map(x=>'<div><div class="mon" role="img" aria-label="'+monLabel(x.m,true)+'. O Pip disse '+(x.p==='P'?'pedras':'fruta')+'">'+monSVG(x.m,true)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+(x.p==='P'?'Pedras':'Fruta')+'</div>').join('')+'</div>';
