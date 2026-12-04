@@ -47,4 +47,20 @@ assert.ok(ok(train(M(api.BOSS)), api.BOSST), 'chefe: e vence os três monstros')
 for (const k of [0, 1, 3]) for (const pv of [0, 1])
   assert.ok(!ok({ k, pv }, api.BOSST), 'chefe: nenhuma outra regra vence os três monstros');
 
+// 4. Paragem 3: o álbum enviesado faz a cor ganhar e deixar gatos cinzentos à porta; exemplos diferentes corrigem.
+const p34 = new Function(bloco('const ani=s=>', '/* fim do modelo 4 */') +
+  'return {ani,A3,T3,R3,BOSS3,BOSST3,nextW,gen,fmt}')();
+const A = l => l.map(p34.ani), ok3 = (md, l) => A(l).filter(m => predict(md, m) === m.food).length;
+const a3 = train(A(p34.A3));
+assert.deepStrictEqual([a3.k, a3.acc], [0, [8, 8, 5, 6]], 'paragem 3: cor e orelhas empatam, ganha a cor');
+assert.strictEqual(ok3(a3, p34.T3), 3, 'paragem 3: a portinhola acerta 3 em 6');
+assert.deepStrictEqual(A(p34.R3).map(r => ok3(train(A(p34.A3).concat([r])), p34.T3)), [3, 3, 6, 6, 3, 6], 'paragem 3: só os exemplos diferentes ajudam');
+assert.strictEqual(ok3(train(A(p34.BOSS3.slice(0, 4))), p34.BOSST3), 2, 'chefe 3: o álbum enviesado perde');
+assert.strictEqual(ok3(train(A(p34.BOSS3)), p34.BOSST3), 6, 'chefe 3: o álbum completo vence');
+
+// 5. Paragem 4: a palavra mais frequente, e as frases que o Pip escreve.
+assert.deepStrictEqual(['tem', 'na', 'dragão', 'o'].map(p34.nextW), ['quatro', 'lua', 'vive', 'dragão']);
+const frases = [['o', 'cão'], ['o', 'peixe'], ['a', 'galinha'], ['o', 'gato'], ['o', 'dragão']].map(([a, b]) => p34.fmt(p34.gen(a, b)));
+assert.deepStrictEqual(frases, ['O cão tem quatro patas.', 'O peixe vive na lua.', 'A galinha tem quatro patas.', 'O gato tem quatro patas.', 'O dragão vive na lua.']);
+
 console.log('Todos os testes passaram.');
