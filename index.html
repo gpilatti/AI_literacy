@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;te
 h2{font-size:1.6rem} h3{font-size:1.2rem}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .panel{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .btn{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:11px 18px;font-family:var(--display);font-weight:600;font-size:1.08rem;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -72,7 +72,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pip .wave{animation:wave 1.6s ease-in-out infinite;transform-origin:16px 62px}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(-24deg)}40%{transform:rotate(8deg)}}
-@media (prefers-reduced-motion:reduce){.pip .body,.pip .wave{animation:none}}
+@media (prefers-reduced-motion:reduce){.pip .body,.pip .wave{animation:none}.book summary::before{transition:none}}
 .bubble{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 16px;min-width:0;margin-bottom:22px}
 .bubble::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:var(--card);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .bubble p{font-size:1.15rem;font-family:var(--display);font-weight:500}
@@ -185,7 +185,9 @@ td.m{text-align:center}
 .sent{font-family:var(--display);font-weight:600;font-size:1.4rem;padding:10px 14px;border:2px dashed var(--ink);border-radius:12px;background:var(--paper)}
 .book{border:2px solid var(--line);border-radius:12px;padding:8px 12px}
 .book summary{font-family:var(--display);font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
-.book summary::before{content:'▸';transition:transform .2s}
+.book summary::-webkit-details-marker{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.book summary::before{content:'▸'/'';transition:transform .2s}
 .book[open] summary::before{transform:rotate(90deg)}
 .book ol{margin:4px 0 0;padding-left:24px}
 .fight{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-family:var(--display);font-weight:600}
@@ -194,6 +196,7 @@ td.m{text-align:center}
 <body>
 
 <div class="wrap" id="app"></div>
+<p id="live" class="sr-only" role="status"></p>
 
 <script>
 (function(){
@@ -277,7 +280,7 @@ function story(narr,pip,mood){LAST=[['narr',narr],['pip',pip]];
 
 /* ---------- estado ---------- */
 let S={screen:'login',mod:0,cur:null,newA:null,newC:null,code:'',codeErr:false,gateOk:false,gateErr:false,scene:0,fails:0,streak:0,quiz:0,qi:0,answered:false,confirmDel:null,turma:null,tmsg:null};
-const app=document.getElementById('app');
+const app=document.getElementById('app'),live=document.getElementById('live');
 function me(){return store.profiles.find(p=>p.lid===S.cur)}
 function short(){const p=me();return p?nameOf(p.a):''}
 function topBar(back){const p=me();
@@ -616,7 +619,7 @@ function start2(i){const C=CFG[S.mod],L=(S.mod===2?M3:M2)[i],T=C.sets.map(s=>s.m
   if(i===1){M.model=train(T[0]);M.items=T[1]}
   if(i===2){M.ex=T[2];M.items=T[3];M.tests=T[4];if(S.mod===2){M.tested=true;M.model=train(M.ex);M.old=sc(M.model,M.tests)}}
   if(i===3)M.items=T[5]}
-function say2(){render();const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'});speak([['narr',M.msg],['pip',M.pipMsg]])}
+function say2(){render();live.textContent=M.msg||'';const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'});speak([['narr',M.msg],['pip',M.pipMsg]])}
 function oops2(t,h){S.streak++;M.mood='oops';M.good=false;M.msg=t;M.pipMsg=S.streak>=3?M.L.h:h}
 function drop(f){const m=M.items[M.sel],C=M.C;
   if(!m){M.msg='Primeiro toca '+(S.mod===2?'numa fotografia.':'num monstro.');M.good=false;render();return}
@@ -657,7 +660,7 @@ function basketsHTML(live){const C=M.C;
     return '<'+tag+' class="basket"'+(live?' data-act="drop" data-b="'+f+'"':' role="img"')+' aria-label="'+C.pageAria(f)+', '+(n===1?'1 '+C.unit[0]:n+' '+C.unit[1])+'">'+C.icon(f)+'<span>'+C.page(f)+'</span><span class="in">'+in_+'</span></'+tag+'>'}).join('')+'</div>'}
 function monsHTML(act,food){const C=M.C,list=M.items.map((m,k)=>m.in?'':'<button class="mon" data-act="'+act+'" data-i="'+k+'" aria-pressed="'+(M.sel===k)+'" aria-label="'+C.label(m,food)+(act==='ask'?C.boss.askAria:'')+'">'+C.svg(m,food)+(act==='ask'&&C.askQ?'<span class="q" aria-hidden="true">?</span>':'')+'</button>').join('');
   return list?'<div class="mons">'+list+'</div>':''}
-function marks(n){return '<span aria-label="'+n+'">'+'|'.repeat(n)+'</span> ('+n+')'}
+function marks(n){return '<span aria-hidden="true">'+'|'.repeat(n)+'</span> ('+n+')'}
 function vMon(){const L=M.L,i=M.i,C=M.C;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+L.t+'</h3>';
   if(i===0){h+=monsHTML('pickm',true)+basketsHTML(!M.won);
     if(M.ex.length===M.items.length&&!M.model)h+='<div class="row"><button class="btn go" data-act="train">Treinar o Pip</button></div>';
@@ -677,7 +680,7 @@ function vMon(){const L=M.L,i=M.i,C=M.C;let h='<section class="panel"><h3>Desafi
     if(!M.won)h+='<p>'+B.prompt+'</p>'+monsHTML('ask',false);
     h+=basketsHTML(false)+tallyHTML(M.model);
     if(M.fight)h+='<p><strong>'+B.them+'</strong></p><div class="fight">'+M.fight.map(x=>'<div><div class="mon" role="img" aria-label="'+C.label(x.m,true)+'. O Pip: '+C.ans(x.p)+'">'+C.svg(x.m,true)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+C.ans(x.p)+'</div>').join('')+'</div>';
-    const ready=M.ex.length>=C.min&&M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
+    const ready=!M.fight&&M.ex.length>=C.min&&M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
     if(!M.won)h+='<div class="row"><button class="btn go" data-act="boss" '+(ready?'':'disabled')+'>'+B.btn+'</button>'+(ready?'':'<span class="small muted">'+B.need+'</span>')+'</div>'}
   if(M.msg)h+='<p class="msg '+(M.good?'good':'bad')+'" role="status">'+M.msg+'</p>';
   if(M.won)h+='<div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>';
@@ -733,11 +736,11 @@ function vWords(){const i=M.i;let h='<section class="panel"><h3>Desafio '+S.scen
 /* ---------- ecrã sobre pessoas (paragem 3) e ecrã genérico das paragens 2 a 4 ---------- */
 const BRIDGE='Se uma máquina não encontrar bem a tua cara, a culpa não é tua. A tua cara é informação tua: só um adulto de confiança decide se uma máquina a pode ver.';
 const bridgeNote=a=>['Isso mesmo! A câmara teve poucos exemplos de cabelo comprido. ','Não é bem assim. A câmara teve poucos exemplos de cabelo comprido, por isso pode errar com essas crianças. ','Não é bem assim. A câmara não gosta nem desgosta: teve poucos exemplos de cabelo comprido. '][a]+BRIDGE;
-function vBridge(){const a=S.bans,ok=a===0;
-  const o=['Pode não encontrar bem as crianças de cabelo comprido','Encontra toda a gente igualmente bem','A câmara não gosta de cabelo comprido'].map((t,k)=>'<button class="opt'+(a!=null?(k===0?' right':k===a?' wrong':''):'')+'" data-act="bans" data-i="'+k+'" '+(a!=null?'disabled':'')+'>'+t+'</button>').join('');
+function vBridge(){const a=S.bans;
+  const o=['Pode não encontrar bem as crianças de cabelo comprido','Encontra toda a gente igualmente bem','A câmara não gosta de cabelo comprido'].map((t,k)=>'<button class="opt'+(a!=null?(k===0?' right':k===a?' wrong':''):'')+'" data-act="bans" data-i="'+k+'" '+(a!=null?'disabled':'')+'>'+(a!=null?(k===0?'✓ ':k===a?'✗ ':''):'')+t+'</button>').join('');
   return story('O Pip aprendeu com fotografias de gatos. Há máquinas que aprendem com fotografias de pessoas.','Um bom álbum tem toda a gente!')+
   '<section class="panel"><h3>E com pessoas?</h3><p>Uma câmara aprendeu a encontrar caras nas fotografias. No álbum de treino, quase todas as crianças tinham cabelo curto.</p><p><strong>O que pode acontecer?</strong></p><div class="opts">'+o+'</div>'+
-  (a!=null?'<p class="note">'+bridgeNote(a)+'</p><div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>':'')+'</section>'}
+  (a!=null?'<p class="note" role="status">'+bridgeNote(a)+'</p><div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>':'')+'</section>'}
 function vMod(){const n=S.scene,top=topBar('map')+stepsBar(),I=INTRO[S.mod],q=scenes()-2;
   if(n===0)return top+story(I[0],I[1])+'<section class="panel"><h2>'+I[2]+'</h2><p>'+I[3]+'</p><div class="row"><button class="btn go" data-act="next">Vamos!</button></div></section>';
   if(n<=4)return top+story(M.L.n,M.pipMsg||M.L.pip,M.mood)+(S.mod===3?vWords():vMon());
@@ -810,7 +813,7 @@ function render(){
   const v={login:vLogin,new:vNew,code:vCode,map:vMap,m1:vM1,m2:vMod,m3:vMod,m4:vMod,parents:vParents,teacher:vTeacher,turma:vTurma}[S.screen]();
   // guardar o foco: innerHTML apaga o botão onde o teclado estava
   const f=document.activeElement,had=app.contains(f),d=had?f.dataset:{};
-  const key=d.act?'[data-act="'+d.act+'"]'+(d.i!=null?'[data-i="'+d.i+'"]':'')+(d.b?'[data-b="'+d.b+'"]':''):null;
+  const key=d.act?'[data-act="'+d.act+'"]'+(d.i!=null?'[data-i="'+d.i+'"]':'')+(d.b?'[data-b="'+d.b+'"]':'')+(d.w?'[data-w="'+d.w+'"]':''):null;
   app.innerHTML=v;if(S.screen==='m1'&&G&&S.scene>=1&&S.scene<=LEVELS.length)placeBot();
   if(had){const n=key&&app.querySelector(key);if(n&&!n.disabled)n.focus();else{const h=app.querySelector('.panel h2,.panel h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 }
