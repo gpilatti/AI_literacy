@@ -2,7 +2,7 @@
 
 Jornada de literacia em inteligência artificial para crianças dos 7 aos 9 anos. A criança treina o Pip, um robô aprendiz, ao longo de sete paragens sobre como a IA funciona, os seus prós e contras e os cuidados a ter. Pode ser feita sozinha em casa ou acompanhada na sala de aula.
 
-**Estado:** protótipo. Estão prontas a entrada, o mapa, a paragem 1 e o painel do professor. As paragens 2 a 7 aparecem como "em construção".
+**Estado:** protótipo. Estão prontas a entrada, o mapa, as paragens 1 e 2 e o painel do professor. As paragens 3 a 7 aparecem como "em construção".
 
 ## As sete paragens
 
@@ -23,6 +23,10 @@ Jornada de literacia em inteligência artificial para crianças dos 7 aos 9 anos
 - **Código do explorador.** Cada criança tem um código de 9 caracteres, por exemplo `K7PM-3QAZX`. Os 4 primeiros são um número aleatório que a identifica; os restantes guardam o animal e as estrelas. Serve para continuar noutro aparelho e para o professor a juntar à turma.
 - **Painel do professor.** O professor cria turmas, junta alunos pelo código e dá-lhes um nome ou número que fica só no aparelho dele. Vê o progresso por paragem e quem tem uma paragem a rever. Para atualizar, cola os códigos novos.
 - **Área dos pais.** Notas de cada paragem e gestão dos perfis do aparelho.
+
+## Testes
+
+`node tests/codigo.test.js` confirma que os códigos do explorador já distribuídos continuam válidos e que os monstros da paragem 2 ensinam o que devem.
 
 ## Privacidade
 
