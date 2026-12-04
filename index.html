@@ -58,7 +58,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .brand svg{width:44px;height:44px}
 .chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:4px 12px 4px 4px;font-family:var(--display);font-weight:600}
 .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;border:3px solid var(--ring,var(--line));background:var(--card);flex:none}
-.iconbtn{border:2px solid var(--ink);background:var(--card);border-radius:12px;padding:6px 10px;font-weight:700;font-size:.95rem}
+.iconbtn{border:2px solid var(--ink);background:var(--card);border-radius:12px;padding:6px 12px;min-height:44px;min-width:44px;font-weight:700;font-size:.95rem}
+@media (max-width:520px){.top .lbl{display:none}}
 
 /* Narrador e Pip */
 .story{display:flex;flex-direction:column;gap:10px}
@@ -75,7 +76,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .bubble{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 16px;min-width:0;margin-bottom:22px}
 .bubble::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:var(--card);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .bubble p{font-size:1.15rem;font-family:var(--display);font-weight:500}
-.listen{align-self:flex-start;border:2px solid var(--ink);background:var(--sun);color:#1B2A4A;border-radius:999px;padding:4px 14px;font-weight:700;font-size:.95rem}
+.listen{align-self:flex-start;border:2px solid var(--ink);background:var(--sun);color:#1B2A4A;border-radius:999px;padding:4px 16px;min-height:44px;font-weight:700;font-size:.95rem}
 
 .profiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .prof{border:2px solid var(--ink);background:var(--card);border-radius:16px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:1.05rem;box-shadow:0 4px 0 var(--ink)}
@@ -104,8 +105,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .slots span{width:38px;height:48px;border:2px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.4rem;background:var(--card)}
 .slots span.empty{border-style:dashed;border-color:var(--soft)}
 .slots i{font-style:normal;font-weight:700;color:var(--soft)}
-.keys{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-.keys button{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 0;font-family:var(--display);font-weight:700;font-size:1.2rem}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.keys button{border:2px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 0;min-height:48px;font-family:var(--display);font-weight:700;font-size:1.2rem}
 
 .steps{display:flex;gap:6px}
 .steps span{flex:1;height:8px;border-radius:4px;background:var(--line)}
@@ -242,14 +243,14 @@ function story(narr,pip,mood){LAST=[['narr',narr],['pip',pip]];
   '<button class="listen" data-act="listen">🔊 Ouvir</button></div>'}
 
 /* ---------- estado ---------- */
-let S={screen:'login',cur:null,newA:null,newC:null,code:'',codeErr:false,gateOk:false,scene:0,fails:0,streak:0,quiz:0,qi:0,answered:false,confirmDel:null,turma:null,tmsg:null};
+let S={screen:'login',cur:null,newA:null,newC:null,code:'',codeErr:false,gateOk:false,gateErr:false,scene:0,fails:0,streak:0,quiz:0,qi:0,answered:false,confirmDel:null,turma:null,tmsg:null};
 const app=document.getElementById('app');
 function me(){return store.profiles.find(p=>p.lid===S.cur)}
 function short(){const p=me();return p?nameOf(p.a):''}
 function topBar(back){const p=me();
   return '<div class="top"><div class="brand">'+pipSVG()+'<span>Treinadores do Pip</span></div><div class="row">'+
   (back?'<button class="iconbtn" data-act="'+back+'">← '+(back==='map'?'Mapa':'Voltar')+'</button>':'')+
-  '<button class="iconbtn" data-act="voice" aria-pressed="'+store.voice+'">'+(store.voice?'🔊 Vozes ligadas':'🔇 Vozes desligadas')+'</button>'+
+  '<button class="iconbtn" data-act="voice" aria-pressed="'+store.voice+'" aria-label="Vozes">'+(store.voice?'🔊<span class="lbl"> Vozes ligadas</span>':'🔇<span class="lbl"> Vozes desligadas</span>')+'</button>'+
   (p&&S.screen!=='login'&&!S.screen.startsWith('t')?'<span class="chip">'+avHTML(p.a)+nameOf(p.a)+'</span>':'')+'</div></div>'}
 
 /* ---------- ecrãs do aluno ---------- */
@@ -336,7 +337,7 @@ function vGame(){
   const pad=CYC.map(d=>'<button class="arrow" data-act="add" data-d="'+d+'" aria-label="Juntar seta para '+DIRS[d][3]+'" '+(G.busy||G.prog.length>=L.max?'disabled':'')+'>'+DIRS[d][2]+'</button>').join('');
   const dis=G.busy||!G.prog.length?'disabled':'';
   return '<section class="panel"><h3>Desafio '+S.scene+' de '+LEVELS.length+': '+L.t+'</h3><div class="game">'+
-  '<div class="board" id="board">'+cells+'<div class="bot" id="bot">'+pipSVG(G.mood)+'</div></div>'+
+  '<div class="board" id="board" role="img" aria-label="Tabuleiro de 6 por 6. O Pip começa no canto de baixo, à esquerda. O bolo está '+L.g[0]+' quadrados para a direita e '+(5-L.g[1])+' para cima.'+(L.r.length?' Há '+L.r.length+' pedras.':'')+'">'+cells+'<div class="bot" id="bot">'+pipSVG(G.mood)+'</div></div>'+
   '<div style="display:flex;flex-direction:column;gap:12px;min-width:0"><div><p class="small muted">Programa ('+G.prog.length+' de '+L.max+' setas). Toca numa seta para a rodar.</p><div class="prog">'+prog+'</div></div>'+
   '<div class="pad">'+pad+'</div>'+
   '<div class="row"><button class="btn go" data-act="run" '+dis+'>▶ Correr</button><button class="btn" data-act="back1" '+dis+'>Apagar última</button><button class="btn" data-act="clear" '+dis+'>Limpar</button></div>'+
@@ -346,24 +347,26 @@ function vGame(){
 function placeBot(){const b=document.getElementById('bot');if(b)b.style.transform='translate('+G.pos[0]*100+'%,'+G.pos[1]*100+'%)'}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function run(){
-  const L=G.L;G.busy=true;G.msg=null;G.err=-1;G.mood='think';G.pipMsg='Lá vou eu! Passo a passo...';G.pos=L.s.slice();render();placeBot();await sleep(250);
+  const g=G,L=G.L;const gone=()=>G!==g||S.screen!=='m1';G.busy=true;G.msg=null;G.err=-1;G.mood='think';G.pipMsg='Lá vou eu! Passo a passo...';G.pos=L.s.slice();render();placeBot();await sleep(250);if(gone())return;
   for(let i=0;i<G.prog.length;i++){
     G.cur=i;const d=DIRS[G.prog[i]];const nx=G.pos[0]+d[0],ny=G.pos[1]+d[1];
     document.querySelectorAll('.prog .arrow').forEach((a,k)=>a.classList.toggle('now',k===i));
-    await sleep(380);
+    await sleep(380);if(gone())return;
     const out=nx<0||ny<0||nx>5||ny>5, rock=L.r.some(r=>r[0]===nx&&r[1]===ny);
-    if(out||rock){const b=document.getElementById('bot');if(b)b.classList.add('bump');await sleep(420);
+    if(out||rock){const b=document.getElementById('bot');if(b)b.classList.add('bump');await sleep(420);if(gone())return;
       G.busy=false;G.err=i;G.cur=-1;S.fails++;S.streak++;G.mood='oops';
       G.msg=(rock?'O Pip bateu numa pedra':'O Pip ia sair do tabuleiro')+' na seta '+(i+1)+'. Ele fez exatamente o que estava escrito.';
       G.pipMsg=S.streak>=3?'Já tentámos muitas vezes, és persistente! Dica: olha para o bolo e conta os quadrados até lá, primeiro para cima e depois para o lado.':OOPS[(S.streak-1)%OOPS.length];
-      render();placeBot();speak([['narr',G.msg],['pip',G.pipMsg]]);return}
-    G.pos=[nx,ny];placeBot();await sleep(200);
+      render();placeBot();showMsg();speak([['narr',G.msg],['pip',G.pipMsg]]);return}
+    G.pos=[nx,ny];placeBot();await sleep(200);if(gone())return;
   }
   G.busy=false;G.cur=-1;
   if(G.pos[0]===L.g[0]&&G.pos[1]===L.g[1]){G.won=true;G.mood='happy';G.msg='O programa estava certo. O Pip chegou ao bolo!';G.pipMsg=S.streak?'Conseguimos! Viste? Errar e corrigir é assim que se aprende. Obrigado, '+short()+'!':'Iupi! À primeira! Tu és um programador de mão cheia!'}
   else{S.fails++;S.streak++;G.mood='oops';G.msg='Acabaram as instruções e o Pip parou antes do bolo.';G.pipMsg='Fiquei a meio do caminho! Faltam setas. Quantos quadrados faltam até ao bolo?'}
-  render();placeBot();speak([['narr',G.msg],['pip',G.pipMsg]])
+  render();placeBot();showMsg();speak([['narr',G.msg],['pip',G.pipMsg]])
 }
+// no telemóvel o resultado fica abaixo do tabuleiro; trazê-lo para o ecrã
+function showMsg(){const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'})}
 function vQuiz(){
   const Q=QUIZ[S.qi];const ans=S.answered;
   const opts=Q.o.map((o,i)=>{let c='';if(ans!==false){if(i===Q.a)c=' right';else if(i===ans)c=' wrong'}
@@ -434,7 +437,7 @@ function render(){
   const v={login:vLogin,new:vNew,code:vCode,map:vMap,m1:vM1,parents:vParents,teacher:vTeacher,turma:vTurma}[S.screen]();
   app.innerHTML=v;if(S.screen==='m1'&&G&&S.scene>=1&&S.scene<=LEVELS.length)placeBot();
 }
-function go(screen,talk){S.screen=screen;S.tmsg=null;render();window.scrollTo(0,0);if(talk)speak(LAST)}
+function go(screen,talk){S.screen=screen;S.tmsg=null;S.confirmDel=null;render();window.scrollTo(0,0);if(talk)speak(LAST)}
 function finishModule(){const p=me();const st=1+(S.fails<=3?1:0)+(S.quiz===3?1:0);p.p[0]=Math.max(p.p[0]||0,st);save()}
 
 app.addEventListener('click',e=>{
