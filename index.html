@@ -283,7 +283,7 @@ function vLogin(){
   (list?'<div class="profiles">'+list+'</div>':'<p class="muted">Ainda não há exploradores neste aparelho.</p>')+
   '<div class="row"><button class="btn go" data-act="new">+ Novo explorador</button><button class="btn" data-act="havecode">Tenho um código</button></div></section>'+
   '<div class="roles"><button class="btn" data-act="teacher">Sou professor</button><button class="btn" data-act="parents">Sou pai ou mãe</button></div>'+
-  '<p class="proto">Protótipo: as paragens 1 e 2 estão prontas. Não pedimos nomes nem emails.</p>'}
+  '<p class="proto">Protótipo: as paragens 1 e 2 estão prontas. Não pedimos nomes nem e-mails.</p>'}
 
 function vNew(){
   const an=AV.map((a,i)=>'<button data-act="pickA" data-i="'+i+'" aria-pressed="'+(S.newA===i)+'"><span class="big">'+a.e+'</span>'+a.n+'</button>').join('');
@@ -404,7 +404,7 @@ const DONE=[
   jantar:'Pergunta a alguém lá de casa: <strong>que máquinas da nossa casa seguem instruções?</strong> Pensem na máquina de lavar, no micro-ondas, no semáforo da rua.'},
  {n:'Ninguém escreveu a regra para o Pip: ele encontrou-a a contar exemplos. Com poucos exemplos, pode encontrar a regra errada.',
   pip:'Obrigado pelos exemplos, X! Até à próxima paragem!',stamp:'Paragem 2<br>Treino com<br>exemplos',
-  jantar:'Joguem à <strong>regra secreta</strong>. Alguém pensa numa regra e diz só «sim» ou «não» a coisas da casa. Quantos exemplos precisas para a descobrir?'}
+  jantar:'Joguem à <strong>regra secreta</strong>. Alguém pensa numa regra. Os outros dizem coisas da casa e essa pessoa só responde «sim» ou «não». Quantos exemplos são precisos para descobrir a regra?'}
 ];
 function vDone(){
   const p=me(),D=DONE[S.mod];const st=p.p[S.mod];const code=encodeCode(p.id,p.a,p.p);
@@ -434,15 +434,15 @@ const BOSS='0010P 0101F 1011P 0100F 1111P 1000F 0001F 1110P'.split(' '),BOSST='1
 /* fim do modelo */
 
 const M2=[
- {t:'Os primeiros exemplos',n:'Cada monstro mostra o que come. Põe-no no cesto certo.',pip:'Estes são os meus exemplos! Toca num monstro e depois num cesto.',h:'Olha para o que o monstro tem na mão. A maçã vai para a fruta, a pedra vai para as pedras.'},
- {t:'Monstros novos',n:'Estes monstros são novos e não mostram o que comem. O que vai dizer o Pip?',pip:'Aposta: o que vou dizer?',h:'Olha para a regra que o Pip contou e depois para o monstro.'},
- {t:'Poucos exemplos',n:'Agora o Pip só tem quatro exemplos. Carrega em Testar para ver o que acontece.',pip:'Só quatro exemplos? Vamos testar!',h:'Procura um monstro laranja que coma fruta. Assim a cor deixa de funcionar.'},
+ {t:'Os primeiros exemplos',n:'Cada monstro mostra o que come. Põe-no no cesto certo.',pip:'Estes são os meus exemplos! Toca num monstro e depois num cesto.',h:'Olha para o que o monstro tem na mão. A maçã vai para o cesto da fruta, a pedra para o cesto das pedras.'},
+ {t:'Monstros novos',n:'Estes monstros são novos e não mostram o que comem. O que vai dizer o Pip?',pip:'Aposta: o que vou dizer?',h:'Olha para a regra que o Pip encontrou e depois para o monstro.'},
+ {t:'Poucos exemplos',n:'Agora o Pip só tem quatro exemplos. Carrega em «Testar o Pip» para ver o que acontece.',pip:'Só quatro exemplos? Vamos testar!',h:'Procura um monstro laranja que coma fruta. Assim a cor deixa de funcionar.'},
  {t:'O Monstro Chefe',n:'O Rocão, o Monstro Chefe, tem uma regra secreta. Toca nos monstros dele para saberes o que comem.',pip:'Quando tivermos bons exemplos, desafiamos o Rocão!',h:'Pergunta por monstros diferentes: de várias cores, com e sem antenas, com e sem dentes.'}
 ];
 const QUIZ2=[
  {q:'Como é que o Pip aprendeu a separar os monstros?',o:['Alguém lhe escreveu a regra','Contou o que os exemplos tinham em comum','Adivinhou à sorte'],a:1,
   why:'Ninguém lhe deu a regra. O Pip contou os exemplos e procurou o que se repetia.'},
- {q:'O Pip viu só 4 monstros e aprendeu a regra errada. O que ajuda mais?',o:['Dar-lhe exemplos novos e diferentes','Ralhar com o Pip','Mostrar-lhe os mesmos exemplos outra vez'],a:0,
+ {q:'O Pip viu só quatro monstros e aprendeu a regra errada. O que ajuda mais?',o:['Dar-lhe exemplos novos e diferentes','Ralhar com o Pip','Mostrar-lhe os mesmos exemplos outra vez'],a:0,
   why:'Com poucos exemplos, uma coisa pode repetir-se por acaso. Ralhar não muda nada: o Pip não sente.'},
  {q:'Quando o Pip diz «Pedras», ele...',o:['sabe de certeza o que o monstro come','faz a melhor aposta com os exemplos que viu','sente o que o monstro quer'],a:1,
   why:'O Pip não sabe nem sente. Aposta com base nos exemplos, por isso às vezes erra.'}
@@ -486,7 +486,7 @@ function drop(f){const m=M.items[M.sel];
   m.in=true;M.ex.push(m);M.sel=-1;M.mood='happy';M.msg=null;M.pipMsg='Boa! Mais um exemplo.';
   if(M.i===2){M.model=train(M.ex);
     if(predict(M.model,M.test)==='F'){S.streak=0;M.won=true;M.good=true;M.msg='A cor era só coincidência nos poucos exemplos. Exemplos diferentes mostraram a regra verdadeira.';M.pipMsg='Fruta! Agora a minha regra olha para '+PARTS[M.model.k]+'.'}
-    else oops2('O Pip voltou a contar e ainda diz Pedras. Experimenta outro monstro.','Ainda disse Pedras. Este exemplo é parecido com os outros.')}
+    else oops2('O Pip voltou a contar e ainda diz Pedras. Experimenta outro monstro.','Continuo a dizer Pedras. Este exemplo é parecido com os outros.')}
   else S.streak=0;
   say2()}
 function bet(f){const m=M.items[M.j],p=predict(M.model,m);M.bet=f;
@@ -497,21 +497,21 @@ function bet(f){const m=M.items[M.j],p=predict(M.model,m);M.bet=f;
   say2()}
 function test2(){M.tested=true;M.model=train(M.ex);const p=predict(M.model,M.test);
   M.mood='oops';M.good=false;M.pipMsg='Ups! Disse '+(p==='P'?'Pedras':'Fruta')+' porque '+SAYS[M.model.k][M.test.f[M.model.k]]+'. Mas este come fruta!';
-  M.msg='Nos quatro exemplos, a cor e os dentes separavam igual, e o Pip escolheu a cor. Dá-lhe mais exemplos: toca num monstro de reserva e depois no cesto.';say2()}
+  M.msg='Nos quatro exemplos, a cor e os dentes separavam os monstros igualmente bem, e o Pip escolheu a cor. Dá-lhe mais exemplos: toca num monstro de reserva e depois no cesto.';say2()}
 function ask(k){const m=M.items[k];if(m.in)return;m.in=true;M.ex.push(m);M.model=train(M.ex);M.fight=null;M.msg=null;M.mood='happy';
   M.pipMsg=M.ex.length<3?'Mais um! Precisamos de mais exemplos.':'Já temos '+M.ex.length+' exemplos. Desafiamos o Rocão?';render()}
 function boss(){M.fight=BOSST.map(mon).map(m=>({m,p:predict(M.model,m)}));const bad=M.fight.filter(x=>x.p!==x.m.food).length;
   if(!bad){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip acertou nos três monstros do Rocão! A regra secreta era: quem tem antenas come pedras.';M.pipMsg='Vencemos o Monstro Chefe! Obrigado pelos exemplos!'}
-  else{S.fails++;oops2('O Pip errou '+bad+' de 3. Com estes exemplos, a regra que contou foi: se o monstro '+SAYS[M.model.k][M.model.pv]+', diz pedras.','O Rocão ganhou esta ronda! Pergunta-lhe mais monstros e tentamos outra vez.')}
+  else{S.fails++;oops2('O Pip errou '+bad+' de 3. Com estes exemplos, a regra que o Pip encontrou foi: se o monstro '+SAYS[M.model.k][M.model.pv]+', diz pedras.','O Rocão ganhou esta ronda! Pergunta-lhe mais monstros e tentamos outra vez.')}
   say2()}
 
 function tallyHTML(md){if(!md)return '';
-  return '<div class="tally"><p class="small">O Pip contou quantos exemplos cada parte do corpo separa bem:</p>'+FEAT.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
+  return '<div class="tally"><p class="small">O Pip contou quantos exemplos cada pista separa bem:</p>'+FEAT.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
     return '<div class="modbar'+(k===md.k?' pick':'')+'"><span>'+(k===md.k?'✓ ':'')+n+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="n">'+md.acc[k]+' em '+md.tot+'</span></div>'}).join('')+
   '<p class="small"><strong>Regra do Pip:</strong> se o monstro '+SAYS[md.k][md.pv]+', diz pedras.</p></div>'}
 function basketsHTML(live){
   return '<div class="baskets">'+['F','P'].map(f=>{const tag=live?'button':'div',in_=M.ex.filter(m=>m.food===f).map(m=>monSVG(m,true)).join('');
-    return '<'+tag+' class="basket"'+(live?' data-act="drop" data-b="'+f+'"':'')+' aria-label="Cesto: come '+(f==='F'?'fruta':'pedras')+', '+M.ex.filter(m=>m.food===f).length+' monstros">'+foodSVG(f)+'<span>Come '+(f==='F'?'fruta':'pedras')+'</span><span class="in">'+in_+'</span></'+tag+'>'}).join('')+'</div>'}
+    return '<'+tag+' class="basket"'+(live?' data-act="drop" data-b="'+f+'"':'')+' aria-label="Cesto: come '+(f==='F'?'fruta':'pedras')+', '+((n=>n===1?'1 monstro':n+' monstros')(M.ex.filter(m=>m.food===f).length))+'">'+foodSVG(f)+'<span>Come '+(f==='F'?'fruta':'pedras')+'</span><span class="in">'+in_+'</span></'+tag+'>'}).join('')+'</div>'}
 function monsHTML(act,food){const list=M.items.map((m,k)=>m.in?'':'<button class="mon" data-act="'+act+'" data-i="'+k+'" aria-pressed="'+(M.sel===k)+'" aria-label="'+monLabel(m,food)+(act==='ask'?'. Toca para perguntar ao Rocão o que come':'')+'">'+monSVG(m,food)+(act==='ask'?'<span class="q" aria-hidden="true">?</span>':'')+'</button>').join('');
   return list?'<div class="mons">'+list+'</div>':''}
 function vMon(){const L=M.L,i=M.i;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+L.t+'</h3>';
@@ -524,11 +524,11 @@ function vMon(){const L=M.L,i=M.i;let h='<section class="panel"><h3>Desafio '+S.
   if(i===2){h+=basketsHTML(M.tested&&!M.won)+'<p><strong>Monstro de teste:</strong></p><div class="mon big" role="img" aria-label="'+monLabel(M.test,M.tested)+'">'+monSVG(M.test,M.tested)+'</div>';
     h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>Monstros de reserva:</strong> escolhe um, depois toca no cesto certo.</p>'+monsHTML('pickm',true))}
   if(i===3){h+='<div class="boss">'+bossSVG(M.won)+'<div><strong>Rocão, o Monstro Chefe</strong><p class="small">'+(M.won?'Vencido! Podes passar.':'Tem uma regra secreta sobre o que os monstros comem.')+'</p></div></div>';
-    if(!M.won)h+='<p>Toca num monstro para perguntar ao Rocão o que ele come:</p>'+monsHTML('ask',false);
+    if(!M.won)h+='<p>Toca num monstro para perguntar ao Rocão o que esse monstro come:</p>'+monsHTML('ask',false);
     h+=basketsHTML(false)+tallyHTML(M.model);
     if(M.fight)h+='<p><strong>Os três monstros do Rocão:</strong></p><div class="fight">'+M.fight.map(x=>'<div><div class="mon" role="img" aria-label="'+monLabel(x.m,true)+'. O Pip disse '+(x.p==='P'?'pedras':'fruta')+'">'+monSVG(x.m,true)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+(x.p==='P'?'Pedras':'Fruta')+'</div>').join('')+'</div>';
     const ready=M.ex.length>=3&&M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
-    if(!M.won)h+='<div class="row"><button class="btn go" data-act="boss" '+(ready?'':'disabled')+'>Desafiar o Rocão</button>'+(ready?'':'<span class="small muted">Precisas de 3 exemplos ou mais, com fruta e com pedras.</span>')+'</div>'}
+    if(!M.won)h+='<div class="row"><button class="btn go" data-act="boss" '+(ready?'':'disabled')+'>Desafiar o Rocão</button>'+(ready?'':'<span class="small muted">Precisas de três exemplos ou mais, com fruta e com pedras.</span>')+'</div>'}
   if(M.msg)h+='<p class="msg '+(M.good?'good':'bad')+'" role="status">'+M.msg+'</p>';
   if(M.won)h+='<div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>';
   return h+'</section>'}
@@ -546,7 +546,7 @@ function vParents(){
   const profs=store.profiles.map(p=>'<li class="row">'+avHTML(p.a)+'<span>'+nameOf(p.a)+'</span><code>'+encodeCode(p.id,p.a,p.p)+'</code>'+(S.confirmDel===p.lid?'<button class="iconbtn" data-act="delyes" data-id="'+p.lid+'">Confirmar: apagar</button><button class="iconbtn" data-act="delno">Cancelar</button>':'<button class="iconbtn" data-act="del" data-id="'+p.lid+'">Apagar</button>')+'</li>').join('')||'<li class="muted">Nenhum perfil neste aparelho.</li>';
   return topBar('login')+'<section class="panel parents"><h2>Área dos pais</h2>'+
   '<p>A jornada tem sete paragens sobre como a IA funciona, os seus prós e contras e os cuidados a ter. A criança pode fazê-la sozinha: há duas vozes, o Narrador explica e o Pip anima, e cada desafio dá resposta imediata.</p>'+
-  '<h3>Que dados guardamos</h3><ul><li>Nenhum nome, email, idade ou fotografia. A criança escolhe um animal e uma cor.</li><li>O progresso fica só neste navegador. Este site não envia nada para nenhum servidor.</li><li>O código do explorador guarda um número aleatório, o animal e as estrelas. O professor usa-o para juntar a criança à turma; o nome que lhe dá fica só no aparelho do professor.</li></ul>'+
+  '<h3>Que dados guardamos</h3><ul><li>Nenhum nome, e-mail, idade ou fotografia. A criança escolhe um animal e uma cor.</li><li>O progresso fica só neste navegador. Este site não envia nada para nenhum servidor.</li><li>O código do explorador guarda um número aleatório, o animal e as estrelas. O professor usa-o para juntar a criança à turma; o nome que lhe dá fica só no aparelho do professor.</li></ul>'+
   '<h3>Paragem 1: o robô que só obedece</h3><ul><li><strong>Ideia-chave:</strong> um computador executa instruções à letra; a ordem importa; os erros são de quem escreve o programa.</li><li><strong>Duração:</strong> 15 a 20 minutos.</li><li><strong>Para conversar:</strong> que máquinas da casa seguem instruções? O Pip enganou-se ou fomos nós?</li><li><strong>Atenção:</strong> o Pip é simpático de propósito, mas o Narrador lembra que ele não pensa nem sente. Se a criança disser que o robô "ficou triste", é uma boa deixa para conversar.</li></ul>'+
   '<h3>Paragem 2: ensinar com exemplos</h3><ul><li><strong>Ideia-chave:</strong> a IA não recebe regras, encontra-as em exemplos. Com poucos exemplos, ou exemplos parecidos, encontra a regra errada.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Monstro Chefe com uma regra secreta.</li><li><strong>Para conversar:</strong> o jogo da regra secreta; porque é que a cor enganou o Pip.</li><li><strong>Atenção:</strong> os monstros separam-se pelo que comem, não por serem bons ou maus. Escolhemos isto de propósito, para não ensinar a julgar pelo aspeto; esse tema vem na paragem 3. Quando dizemos que o Pip "encontra" uma regra, ele só conta exemplos.</li></ul>'+
   '<h3>Perfis neste aparelho</h3><ul style="list-style:none;padding:0">'+profs+'</ul></section>'}
@@ -564,7 +564,7 @@ function vTeacher(){
   return topBar('login')+'<section class="panel"><h2>As minhas turmas</h2>'+
   (list?'<div class="profiles">'+list+'</div>':'<p class="muted">Ainda não criou nenhuma turma.</p>')+
   '<div class="row"><input type="text" id="tname" placeholder="Nome da turma, ex.: 3.º B" maxlength="40"><button class="btn go" data-act="newT">Criar turma</button><button class="btn" data-act="exT">Ver turma de exemplo</button></div></section>'+
-  '<section class="panel"><h3>Como funciona</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Cada aluno vê no mapa um código de explorador com 9 caracteres, por exemplo <code>K7PM-3QAZX</code>.</li><li>Junta o aluno escrevendo o código e um nome ou o número da turma. Esse nome fica só neste aparelho.</li><li>O código muda quando o aluno ganha estrelas. Para atualizar, cole os códigos novos: os quatro primeiros caracteres identificam o aluno.</li><li>Nada é enviado para servidores. Use sempre o mesmo navegador para ver a turma.</li></ul></section>'}
+  '<section class="panel"><h3>Como funciona</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Cada aluno vê no mapa um código de explorador com 9 caracteres, por exemplo <code>K7PM-3QAZX</code>.</li><li>Junte o aluno escrevendo o código e um nome ou o número da turma. Esse nome fica só neste aparelho.</li><li>O código muda quando o aluno ganha estrelas. Para atualizar, cole os códigos novos: os quatro primeiros caracteres identificam o aluno.</li><li>Nada é enviado para servidores. Use sempre o mesmo navegador para ver a turma.</li></ul></section>'}
 function vTurma(){
   const t=curT();if(!t)return vTeacher();const n=t.alunos.length;
   const done=t.alunos.filter(allDone).length,apoio=t.alunos.filter(a=>a.p.some(x=>x===1)).length;
@@ -591,7 +591,7 @@ function upsert(t,d,nome){const ex=t.alunos.find(a=>a.sid===d.sid);const at=toda
   const twin=t.alunos.find(a=>a.sid!==d.sid&&a.a===d.a&&[...a.sid].filter((c,i)=>c!==d.sid[i]).length===1);
   return twin?'twin:'+twin.sid:'new'}
 function today(){return new Date().toLocaleDateString('en-CA')}
-function upMsg(r,sid){return r==='upd'?'Aluno atualizado com as estrelas novas.':r==='new'?'Aluno junto à turma.':'Aluno junto, mas o código '+sid+' só difere num carácter de '+r.slice(5)+'. Se for o mesmo aluno, retire o que estiver errado.'}
+function upMsg(r,sid){return r==='upd'?'Aluno atualizado com as estrelas novas.':r==='new'?'Aluno junto à turma.':'Aluno junto, mas o código '+sid+' difere só num carácter do código '+r.slice(5)+'. Se for o mesmo aluno, retire a linha errada.'}
 
 /* ---------- render e ações ---------- */
 function render(){
