@@ -20,18 +20,18 @@ html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-b
 /* Layout: caderno quadriculado; uma coluna central; o Narrador numa faixa de livro, o Pip num balão; a atividade por baixo */
 :root{
   --paper:#EEF4FB; --card:#FFFFFF; --ink:#1B2A4A; --soft:#5A6B8C; --line:#C9D6E8;
-  --accent:#E8553A; --accent-ink:#FFFFFF; --mint:#1F9E86; --sun:#F6C445; --rock:#8C95A6; --bad:#C8402C;
+  --accent:#E8553A; --accent-ink:#FFFFFF; --mint:#1F9E86; --mint-ink:#FFFFFF; --sun:#F6C445; --rock:#8C95A6; --bad:#C8402C;
   --pip:#7CC4F2; --cheek:#F59AB0; --narr:#FFF6DA;
   --display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
   --body:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#111A2C; --card:#1A2541; --ink:#E6EDF8; --soft:#9DADC9; --line:#2A3854;
-  --accent:#FF7A5C; --accent-ink:#1B1010; --mint:#43D1B5; --sun:#F6C445; --rock:#7A859A; --bad:#FF7A6A;
+  --accent:#FF7A5C; --accent-ink:#1B1010; --mint:#43D1B5; --mint-ink:#0E2420; --sun:#F6C445; --rock:#7A859A; --bad:#FF7A6A;
   --pip:#4FA6DB; --cheek:#E77F99; --narr:#2B2A22; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#111A2C; --card:#1A2541; --ink:#E6EDF8; --soft:#9DADC9; --line:#2A3854;
-  --accent:#FF7A5C; --accent-ink:#1B1010; --mint:#43D1B5; --sun:#F6C445; --rock:#7A859A; --bad:#FF7A6A;
+  --accent:#FF7A5C; --accent-ink:#1B1010; --mint:#43D1B5; --mint-ink:#0E2420; --sun:#F6C445; --rock:#7A859A; --bad:#FF7A6A;
   --pip:#4FA6DB; --cheek:#E77F99; --narr:#2B2A22; color-scheme:dark}
 
 html,body{min-height:100%}
@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .btn{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:11px 18px;font-family:var(--display);font-weight:600;font-size:1.08rem;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.go{background:var(--accent);color:var(--accent-ink)}
-.btn.ok{background:var(--mint);color:#fff}
+.btn.ok{background:var(--mint);color:var(--mint-ink)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .muted{color:var(--soft)} .small{font-size:.9rem}
@@ -92,7 +92,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .stop:not(:last-child)::after{content:"";position:absolute;left:31px;top:66px;bottom:-14px;border-left:4px dashed var(--soft)}
 .dot{width:64px;height:64px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.5rem;background:var(--card);position:relative;z-index:1}
 .stop.open .dot{background:var(--accent);color:var(--accent-ink)}
-.stop.done .dot{background:var(--mint);color:#fff}
+.stop.done .dot{background:var(--mint);color:var(--mint-ink)}
 .stop.locked{opacity:.55}
 .stop .card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:10px 14px}
 .stop .card:focus-visible{outline:3px solid var(--accent)}
@@ -129,11 +129,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pad{display:grid;grid-template-columns:repeat(4,56px);gap:8px}
 .pad .arrow{width:56px;height:56px;font-size:1.8rem;background:var(--card);box-shadow:0 3px 0 var(--ink)}
 .msg{font-family:var(--display);font-weight:600;font-size:1.08rem;padding:10px 14px;border-radius:12px;border:2px solid var(--ink)}
-.msg.good{background:var(--mint);color:#fff}
+.msg.good{background:var(--mint);color:var(--mint-ink)}
 .msg.bad{background:var(--card);border-color:var(--accent);color:var(--ink)}
 .opts{display:flex;flex-direction:column;gap:10px}
 .opt{text-align:left;border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:12px 16px;font-size:1.1rem}
-.opt.right{background:var(--mint);color:#fff}
+.opt.right{background:var(--mint);color:var(--mint-ink)}
 .opt.wrong{border-color:var(--bad);color:var(--bad)}
 .stamp{width:150px;height:150px;border-radius:50%;border:5px double var(--accent);color:var(--accent);display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:700;rotate:-8deg;align-self:center;line-height:1.1;padding:10px}
 .note{border-left:4px solid var(--mint);padding-left:12px}
@@ -150,7 +150,7 @@ textarea{width:100%;min-height:110px;font-family:ui-monospace,Menlo,monospace;fo
 .tile b{display:block;font-family:var(--display);font-size:1.8rem;font-variant-numeric:tabular-nums}
 .tile span{font-size:.9rem;color:var(--soft)}
 .modbars{display:flex;flex-direction:column;gap:6px}
-.modbar{display:grid;grid-template-columns:minmax(0,1fr) 140px 52px;gap:10px;align-items:center;font-size:.92rem}
+.modbar{display:grid;grid-template-columns:minmax(0,1fr) 120px 64px;gap:10px;align-items:center;font-size:.92rem}
 .modbar .track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .modbar .fill{height:100%;background:var(--mint)}
 .modbar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
@@ -162,6 +162,26 @@ td.m{text-align:center}
 .flag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.8rem;font-weight:700;background:var(--sun);color:#1B2A4A}
 .ex{display:inline-block;border:1px dashed var(--soft);border-radius:6px;padding:0 6px;font-size:.8rem;color:var(--soft)}
 .err{color:var(--bad);font-weight:700}
+
+/* paragem 2: monstros, cestos e o Monstro Chefe */
+.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.mon{position:relative;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:4px;min-height:84px;display:grid;place-items:center}
+.mon svg{width:100%;max-width:84px;height:auto}
+.mon[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--accent)}
+.mon .q{position:absolute;top:2px;right:6px;font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--accent)}
+.mon.big{max-width:180px;align-self:center;border-color:var(--ink);cursor:default}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.basket{border:3px dashed var(--ink);border-radius:16px;background:var(--paper);padding:8px;min-height:120px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--ink)}
+.basket>svg{width:40px;height:40px}
+.basket .in{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.basket .in svg{width:40px;height:40px}
+.tally{display:flex;flex-direction:column;gap:6px;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.tally .pick{font-weight:700}
+.tally .pick .fill{background:var(--accent)}
+.boss{display:flex;gap:12px;align-items:center;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;background:var(--narr)}
+.boss svg{width:110px;height:110px;flex:none}
+.boss strong{font-family:var(--display);font-size:1.25rem}
+.fight{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-family:var(--display);font-weight:600}
 </style>
 </head>
 <body>
@@ -201,6 +221,7 @@ const MODS=[
  {t:'Os meus dados são meus',s:'Dados',d:'O semáforo da informação.'},
  {t:'Conselho dos Guardiões',s:'Guardiões',d:'Prós, contras e as nossas regras.'}
 ];
+const READY=2; // paragens já feitas; as outras aparecem como "Em construção"
 
 /* ---------- código do explorador: 9 caracteres = id (20 bits) + animal (6) + estrelas (14) + controlo (5) ---------- */
 const ALPH='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -219,10 +240,11 @@ function newId(){try{const b=new Uint32Array(1);crypto.getRandomValues(b);return
 const KEY='pip-jornada-v2',TKEY='pip-professor-v1';
 let store={profiles:[],voice:true};
 let teach={turmas:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.profiles))store=Object.assign(store,s)}catch(e){}
-try{const o=JSON.parse(localStorage.getItem('pip-jornada-v1')||'null');if(o&&Array.isArray(o.profiles)&&!store.profiles.length){store.profiles=o.profiles.map(p=>({id:newId(),a:p.a,p:p.p,lid:p.id}))}}catch(e){}
+function loadStore(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.profiles))store=Object.assign({profiles:[],voice:true},s)}catch(e){}}
+function loadTeach(){try{const t=JSON.parse(localStorage.getItem(TKEY)||'null');if(t&&Array.isArray(t.turmas))teach=t}catch(e){}}
+loadStore();loadTeach();
+try{const o=JSON.parse(localStorage.getItem('pip-jornada-v1')||'null');if(o&&Array.isArray(o.profiles)&&!store.profiles.length){store.profiles=o.profiles.map(p=>({id:newId(),a:p.a,p:p.p,lid:p.id}));save()}localStorage.removeItem('pip-jornada-v1')}catch(e){}
 store.profiles.forEach(p=>{if(!p.lid)p.lid='p'+p.id.toString(36)});
-try{const t=JSON.parse(localStorage.getItem(TKEY)||'null');if(t&&Array.isArray(t.turmas))teach=t}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(teach))}catch(e){}}
 function nameOf(a){const an=AV[Math.floor(a/8)%8],c=COL[a%8];return an.n+' '+c[an.g]}
@@ -243,7 +265,7 @@ function story(narr,pip,mood){LAST=[['narr',narr],['pip',pip]];
   '<button class="listen" data-act="listen">🔊 Ouvir</button></div>'}
 
 /* ---------- estado ---------- */
-let S={screen:'login',cur:null,newA:null,newC:null,code:'',codeErr:false,gateOk:false,gateErr:false,scene:0,fails:0,streak:0,quiz:0,qi:0,answered:false,confirmDel:null,turma:null,tmsg:null};
+let S={screen:'login',mod:0,cur:null,newA:null,newC:null,code:'',codeErr:false,gateOk:false,gateErr:false,scene:0,fails:0,streak:0,quiz:0,qi:0,answered:false,confirmDel:null,turma:null,tmsg:null};
 const app=document.getElementById('app');
 function me(){return store.profiles.find(p=>p.lid===S.cur)}
 function short(){const p=me();return p?nameOf(p.a):''}
@@ -255,13 +277,13 @@ function topBar(back){const p=me();
 
 /* ---------- ecrãs do aluno ---------- */
 function vLogin(){
-  const list=store.profiles.map(p=>'<button class="prof" data-act="enter" data-id="'+p.lid+'">'+avHTML(p.a)+'<span>'+nameOf(p.a)+'</span>'+starsHTML(p.p[0]||0)+'</button>').join('');
+  const list=store.profiles.map(p=>'<button class="prof" data-act="enter" data-id="'+p.lid+'">'+avHTML(p.a)+'<span>'+nameOf(p.a)+'</span><span class="small muted">'+p.p.filter(x=>x>0).length+' de 7 carimbos</span></button>').join('');
   return topBar()+story('Esta é a história do Pip, um robô. Tu vais treiná-lo em sete paragens e, no fim, decidir o que ele pode fazer.','Olá, olá! Vamos começar a aventura?')+
   '<section class="panel"><h2>Quem vai explorar hoje?</h2>'+
   (list?'<div class="profiles">'+list+'</div>':'<p class="muted">Ainda não há exploradores neste aparelho.</p>')+
   '<div class="row"><button class="btn go" data-act="new">+ Novo explorador</button><button class="btn" data-act="havecode">Tenho um código</button></div></section>'+
   '<div class="roles"><button class="btn" data-act="teacher">Sou professor</button><button class="btn" data-act="parents">Sou pai ou mãe</button></div>'+
-  '<p class="proto">Protótipo: só a paragem 1 está pronta. Não pedimos nomes nem emails.</p>'}
+  '<p class="proto">Protótipo: as paragens 1 e 2 estão prontas. Não pedimos nomes nem emails.</p>'}
 
 function vNew(){
   const an=AV.map((a,i)=>'<button data-act="pickA" data-i="'+i+'" aria-pressed="'+(S.newA===i)+'"><span class="big">'+a.e+'</span>'+a.n+'</button>').join('');
@@ -282,11 +304,11 @@ function vCode(){
 
 function vMap(){
   const p=me();const done=p.p.filter(x=>x>0).length;
-  const items=MODS.map((m,i)=>{const st=p.p[i]||0,open=i===0;
+  const items=MODS.map((m,i)=>{const st=p.p[i]||0,open=i<READY&&(i===0||p.p[i-1]>0);
     const cls=st>0?'done':open?'open':'locked';
     return '<li class="stop '+cls+'"><span class="dot">'+(st>0?'✓':i+1)+'</span>'+
-    '<button class="card" '+(open?'data-act="play"':'aria-disabled="true" tabindex="-1"')+'>'+
-    '<strong style="font-family:var(--display);font-size:1.15rem">'+m.t+'</strong><span class="small muted">'+(open?m.d:'Em construção')+'</span>'+(st>0?starsHTML(st):'')+'</button></li>'}).join('');
+    '<button class="card" '+(open?'data-act="play" data-i="'+i+'"':'aria-disabled="true" tabindex="-1"')+'>'+
+    '<strong style="font-family:var(--display);font-size:1.15rem">'+m.t+'</strong><span class="small muted">'+(open?m.d:i<READY?'Acaba a paragem anterior para abrir.':'Em construção')+'</span>'+(st>0?starsHTML(st):'')+'</button></li>'}).join('');
   const code=encodeCode(p.id,p.a,p.p);
   return topBar()+story('Em cada paragem, descobres uma coisa sobre inteligência artificial e ganhas um carimbo. Com os sete, recebes o diploma de Guardião da IA.',
     done?'Já fizemos '+done+(done===1?' paragem':' paragens')+'! Boa, '+short()+', vamos à próxima!':'Olá, '+short()+'! Vamos à primeira paragem? Eu vou contigo!')+
@@ -368,7 +390,7 @@ async function run(){
 // no telemóvel o resultado fica abaixo do tabuleiro; trazê-lo para o ecrã
 function showMsg(){const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'})}
 function vQuiz(){
-  const Q=QUIZ[S.qi];const ans=S.answered;
+  const Q=QZ[S.mod][S.qi];const ans=S.answered;
   const opts=Q.o.map((o,i)=>{let c='';if(ans!==false){if(i===Q.a)c=' right';else if(i===ans)c=' wrong'}
     return '<button class="opt'+c+'" data-act="answer" data-i="'+i+'" '+(ans!==false?'disabled':'')+'>'+o+'</button>'}).join('');
   const pipT=ans===false?'Hora das perguntas! Pensa com calma, não há pressa.':ans===Q.a?'Isso mesmo! Sabes muito sobre robôs!':'Boa tentativa! Lê a explicação, esta é complicada.';
@@ -376,14 +398,146 @@ function vQuiz(){
   '<section class="panel"><h3>'+Q.q+'</h3><div class="opts">'+opts+'</div>'+
   (ans!==false?'<p class="note">'+Q.why+'</p><div class="row"><button class="btn ok" data-act="nextq">'+(S.qi<2?'Próxima pergunta →':'Ver o resultado →')+'</button></div>':'')+
   '</section>'}
+const DONE=[
+ {n:'Agora sabes que um computador segue as instruções à letra. Se o programa estiver errado, o erro é de quem o escreveu, e pode ser corrigido.',
+  pip:'Fizeste um trabalho fantástico, X! Na próxima paragem não há setas, só exemplos!',stamp:'Paragem 1<br>Primeiro<br>programa',
+  jantar:'Pergunta a alguém lá de casa: <strong>que máquinas da nossa casa seguem instruções?</strong> Pensem na máquina de lavar, no micro-ondas, no semáforo da rua.'},
+ {n:'Ninguém escreveu a regra para o Pip: ele encontrou-a a contar exemplos. Com poucos exemplos, pode encontrar a regra errada.',
+  pip:'Obrigado pelos exemplos, X! Até à próxima paragem!',stamp:'Paragem 2<br>Treino com<br>exemplos',
+  jantar:'Joguem à <strong>regra secreta</strong>. Alguém pensa numa regra e diz só «sim» ou «não» a coisas da casa. Quantos exemplos precisas para a descobrir?'}
+];
 function vDone(){
-  const p=me();const st=p.p[0];const code=encodeCode(p.id,p.a,p.p);
-  return story('Agora sabes que um computador segue as instruções à letra. Se o programa estiver errado, o erro é de quem o escreveu, e pode ser corrigido.','Fizeste um trabalho fantástico, '+short()+'! Na próxima paragem não há setas, só exemplos!')+
-  '<section class="panel" style="align-items:center;text-align:center"><div class="stamp">Paragem 1<br>Primeiro<br>programa</div><p class="small muted">Carimbo 1 de 7</p>'+starsHTML(st)+
+  const p=me(),D=DONE[S.mod];const st=p.p[S.mod];const code=encodeCode(p.id,p.a,p.p);
+  return story(D.n,D.pip.replace('X',short()))+
+  '<section class="panel" style="align-items:center;text-align:center"><div class="stamp">'+D.stamp+'</div><p class="small muted">Carimbo '+(S.mod+1)+' de 7</p>'+starsHTML(st)+
   '<p class="small muted">Uma estrela por acabar, outra por teres poucos erros, outra por acertares nas três perguntas.</p></section>'+
   '<section class="panel"><h3>Mostra ao teu professor</h3><p>O teu código novo, com as estrelas desta paragem:</p><div class="bigcode">'+code+'</div></section>'+
-  '<section class="panel"><h3>Pergunta para o jantar</h3><p>Pergunta a alguém lá de casa: <strong>que máquinas da nossa casa seguem instruções?</strong> Pensem na máquina de lavar, no micro-ondas, no semáforo da rua.</p></section>'+
-  '<div class="row"><button class="btn go" data-act="map">Voltar ao mapa</button><button class="btn" data-act="play">Jogar outra vez</button></div>'}
+  '<section class="panel"><h3>Pergunta para o jantar</h3><p>'+D.jantar+'</p></section>'+
+  '<div class="row"><button class="btn go" data-act="map">Voltar ao mapa</button><button class="btn" data-act="play" data-i="'+S.mod+'">Jogar outra vez</button></div>'}
+
+/* ---------- paragem 2: o modelo do Pip (contar exemplos) ---------- */
+// um monstro: f=[cor (0 laranja, 1 azul), olhos (0 um, 1 três), antenas (0/1), dentes (0/1)], food 'F' fruta ou 'P' pedras
+const mon=s=>({f:[...s.slice(0,4)].map(Number),food:s[4]});
+const FEAT=['Cor','Olhos','Antenas','Dentes'],PARTS=['a cor','os olhos','as antenas','os dentes'];
+const SAYS=[['é laranja','é azul'],['tem um olho','tem três olhos'],['não tem antenas','tem antenas'],['não tem dentes','tem dentes']];
+// para cada característica conta quantos exemplos ela separa bem; ganha a que separa mais (em empate, a primeira da lista)
+function train(ex){let best=null;
+  const acc=FEAT.map((_,k)=>{const n1=ex.filter(m=>(m.f[k]===1)===(m.food==='P')).length,n=Math.max(n1,ex.length-n1);
+    if(!best||n>best.n)best={k,n,pv:n1>=ex.length-n1?1:0};return n});
+  return Object.assign(best,{acc,tot:ex.length})}
+function predict(md,m){return m.f[md.k]===md.pv?'P':'F'}
+const D1='0011P 1101P 0111P 0000F 1010F 1100F'.split(' ');
+const D2='1011P 0100F 0010F 1111P'.split(' ');
+const D3='0001P 0101P 1000F 1100F'.split(' '),D3T='0000F',D3R='0111P 0100F 1110F 1001P'.split(' ');
+// ordem escolhida para que os 3 e os 4 primeiros monstros ainda não cheguem para vencer o chefe
+const BOSS='0010P 0101F 1011P 0100F 1111P 1000F 0001F 1110P'.split(' '),BOSST='1010P 1101F 0111P'.split(' ');
+/* fim do modelo */
+
+const M2=[
+ {t:'Os primeiros exemplos',n:'Cada monstro mostra o que come. Põe-no no cesto certo.',pip:'Estes são os meus exemplos! Toca num monstro e depois num cesto.',h:'Olha para o que o monstro tem na mão. A maçã vai para a fruta, a pedra vai para as pedras.'},
+ {t:'Monstros novos',n:'Estes monstros são novos e não mostram o que comem. O que vai dizer o Pip?',pip:'Aposta: o que vou dizer?',h:'Olha para a regra que o Pip contou e depois para o monstro.'},
+ {t:'Poucos exemplos',n:'Agora o Pip só tem quatro exemplos. Carrega em Testar para ver o que acontece.',pip:'Só quatro exemplos? Vamos testar!',h:'Procura um monstro laranja que coma fruta. Assim a cor deixa de funcionar.'},
+ {t:'O Monstro Chefe',n:'O Rocão, o Monstro Chefe, tem uma regra secreta. Toca nos monstros dele para saberes o que comem.',pip:'Quando tivermos bons exemplos, desafiamos o Rocão!',h:'Pergunta por monstros diferentes: de várias cores, com e sem antenas, com e sem dentes.'}
+];
+const QUIZ2=[
+ {q:'Como é que o Pip aprendeu a separar os monstros?',o:['Alguém lhe escreveu a regra','Contou o que os exemplos tinham em comum','Adivinhou à sorte'],a:1,
+  why:'Ninguém lhe deu a regra. O Pip contou os exemplos e procurou o que se repetia.'},
+ {q:'O Pip viu só 4 monstros e aprendeu a regra errada. O que ajuda mais?',o:['Dar-lhe exemplos novos e diferentes','Ralhar com o Pip','Mostrar-lhe os mesmos exemplos outra vez'],a:0,
+  why:'Com poucos exemplos, uma coisa pode repetir-se por acaso. Ralhar não muda nada: o Pip não sente.'},
+ {q:'Quando o Pip diz «Pedras», ele...',o:['sabe de certeza o que o monstro come','faz a melhor aposta com os exemplos que viu','sente o que o monstro quer'],a:1,
+  why:'O Pip não sabe nem sente. Aposta com base nos exemplos, por isso às vezes erra.'}
+];
+const QZ=[QUIZ,QUIZ2];
+
+function monLabel(m,food){return 'Monstro '+['laranja','azul'][m.f[0]]+', '+['um olho','três olhos'][m.f[1]]+', '+['sem antenas','com antenas'][m.f[2]]+', '+['sem dentes','com dentes'][m.f[3]]+
+  (food?', come '+(m.food==='F'?'fruta':'pedras'):'')}
+function foodSVG(f){return f==='F'?'<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="11.5" r="7" fill="#E04B3A" stroke="var(--ink)" stroke-width="1.5"/><path d="M10 5 q1 -3 4 -3" stroke="var(--ink)" stroke-width="1.5" fill="none"/></svg>'
+  :'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15 q0 -8 7 -9 q7 0 8 8 q-7 3 -15 1z" fill="var(--rock)" stroke="var(--ink)" stroke-width="1.5"/></svg>'}
+function monSVG(m,food){
+  const c=m.f[0]?'#3B7DDD':'#F08A24',eyes=m.f[1]?[[34,42],[50,34],[66,42]]:[[50,40]];
+  let s='<svg viewBox="0 0 100 100" aria-hidden="true">';
+  if(m.f[2])s+='<path d="M38 26 L30 8 M62 26 L70 8" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="8" r="5" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/><circle cx="70" cy="8" r="5" fill="var(--sun)" stroke="var(--ink)" stroke-width="2"/>';
+  s+='<path d="M16 94 Q12 22 50 20 Q88 22 84 94 Z" fill="'+c+'" stroke="var(--ink)" stroke-width="3"/>';
+  eyes.forEach(([x,y])=>{s+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="'+x+'" cy="'+(y+1)+'" r="3.5" fill="#1B2A4A"/>'});
+  s+=m.f[3]?'<path d="M34 60 Q50 82 66 60 Z" fill="#1B2A4A"/><path d="M36 61 L40 67 L44 61 L48 67 L52 61 L56 67 L60 61 L64 61" fill="#fff" stroke="#fff" stroke-width="1"/>'
+    :'<path d="M36 62 Q50 76 64 62" stroke="#1B2A4A" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  if(food)s+='<g transform="translate(70 66) scale(1.4)">'+foodSVG(m.food).replace(/<\/?svg[^>]*>/g,'')+'</g>';
+  return s+'</svg>'}
+function bossSVG(beaten){
+  return '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M30 22 L38 6 L50 18 L60 2 L70 18 L82 6 L90 22 Z" fill="var(--sun)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M10 116 Q6 24 60 22 Q114 24 110 116 Z" fill="#8A5CD6" stroke="var(--ink)" stroke-width="3"/>'+
+  '<circle cx="42" cy="54" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><circle cx="78" cy="54" r="11" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/>'+
+  '<circle cx="44" cy="56" r="5" fill="#1B2A4A"/><circle cx="80" cy="56" r="5" fill="#1B2A4A"/>'+
+  (beaten?'<ellipse cx="60" cy="86" rx="9" ry="11" fill="#1B2A4A"/>'
+   :'<path d="M36 80 Q60 106 84 80 Z" fill="#1B2A4A"/><path d="M40 81 L45 89 L50 81 L55 89 L60 81 L65 89 L70 81 L75 89 L80 81" fill="#fff"/>')+'</svg>'}
+
+let M=null;
+function start2(i){const L=M2[i];S.streak=0;
+  M={i,L,sel:-1,ex:[],items:[],model:null,msg:null,good:false,won:false,mood:'happy',pipMsg:null,j:0,bet:null,tested:false,fight:null};
+  if(i===0)M.items=D1.map(mon);
+  if(i===1){M.model=train(D1.map(mon));M.items=D2.map(mon)}
+  if(i===2){M.ex=D3.map(mon);M.test=mon(D3T);M.items=D3R.map(mon)}
+  if(i===3)M.items=BOSS.map(mon)}
+function say2(){render();const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'});speak([['narr',M.msg],['pip',M.pipMsg]])}
+function oops2(t,h){S.streak++;M.mood='oops';M.good=false;M.msg=t;M.pipMsg=S.streak>=3?M.L.h:h}
+function drop(f){const m=M.items[M.sel];
+  if(!m){M.msg='Primeiro toca num monstro.';M.good=false;render();return}
+  if(f!==m.food){S.fails++;oops2('Este monstro segura '+(m.food==='F'?'uma maçã':'uma pedra')+'.','Quase! Vai para o cesto '+(m.food==='F'?'da fruta.':'das pedras.'));say2();return}
+  m.in=true;M.ex.push(m);M.sel=-1;M.mood='happy';M.msg=null;M.pipMsg='Boa! Mais um exemplo.';
+  if(M.i===2){M.model=train(M.ex);
+    if(predict(M.model,M.test)==='F'){S.streak=0;M.won=true;M.good=true;M.msg='A cor era só coincidência nos poucos exemplos. Exemplos diferentes mostraram a regra verdadeira.';M.pipMsg='Fruta! Agora a minha regra olha para '+PARTS[M.model.k]+'.'}
+    else oops2('O Pip voltou a contar e ainda diz Pedras. Experimenta outro monstro.','Ainda disse Pedras. Este exemplo é parecido com os outros.')}
+  else S.streak=0;
+  say2()}
+function bet(f){const m=M.items[M.j],p=predict(M.model,m);M.bet=f;
+  M.pipMsg=(p==='P'?'Pedras':'Fruta')+', porque '+SAYS[M.model.k][m.f[M.model.k]]+'!';
+  M.good=f===p;M.msg=(f===p?'Acertaste no que o Pip ia dizer!':'O Pip olhou só para '+PARTS[M.model.k]+'.')+' Este monstro come mesmo '+(m.food==='F'?'fruta.':'pedras.');
+  if(f===p)S.streak=0;else{S.streak++;if(S.streak>=3)M.pipMsg+=' '+M.L.h}
+  if(M.j===M.items.length-1){M.won=true;M.msg+=' O Pip usou a regra em monstros que nunca tinha visto. É isto que uma IA faz.'}
+  say2()}
+function test2(){M.tested=true;M.model=train(M.ex);const p=predict(M.model,M.test);
+  M.mood='oops';M.good=false;M.pipMsg='Ups! Disse '+(p==='P'?'Pedras':'Fruta')+' porque '+SAYS[M.model.k][M.test.f[M.model.k]]+'. Mas este come fruta!';
+  M.msg='Nos quatro exemplos, a cor e os dentes separavam igual, e o Pip escolheu a cor. Dá-lhe mais exemplos: toca num monstro de reserva e depois no cesto.';say2()}
+function ask(k){const m=M.items[k];if(m.in)return;m.in=true;M.ex.push(m);M.model=train(M.ex);M.fight=null;M.msg=null;M.mood='happy';
+  M.pipMsg=M.ex.length<3?'Mais um! Precisamos de mais exemplos.':'Já temos '+M.ex.length+' exemplos. Desafiamos o Rocão?';render()}
+function boss(){M.fight=BOSST.map(mon).map(m=>({m,p:predict(M.model,m)}));const bad=M.fight.filter(x=>x.p!==x.m.food).length;
+  if(!bad){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip acertou nos três monstros do Rocão! A regra secreta era: quem tem antenas come pedras.';M.pipMsg='Vencemos o Monstro Chefe! Obrigado pelos exemplos!'}
+  else{S.fails++;oops2('O Pip errou '+bad+' de 3. Com estes exemplos, a regra que contou foi: se o monstro '+SAYS[M.model.k][M.model.pv]+', diz pedras.','O Rocão ganhou esta ronda! Pergunta-lhe mais monstros e tentamos outra vez.')}
+  say2()}
+
+function tallyHTML(md){if(!md)return '';
+  return '<div class="tally"><p class="small">O Pip contou quantos exemplos cada parte do corpo separa bem:</p>'+FEAT.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
+    return '<div class="modbar'+(k===md.k?' pick':'')+'"><span>'+(k===md.k?'✓ ':'')+n+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="n">'+md.acc[k]+' em '+md.tot+'</span></div>'}).join('')+
+  '<p class="small"><strong>Regra do Pip:</strong> se o monstro '+SAYS[md.k][md.pv]+', diz pedras.</p></div>'}
+function basketsHTML(live){
+  return '<div class="baskets">'+['F','P'].map(f=>{const tag=live?'button':'div',in_=M.ex.filter(m=>m.food===f).map(m=>monSVG(m,true)).join('');
+    return '<'+tag+' class="basket"'+(live?' data-act="drop" data-b="'+f+'"':'')+' aria-label="Cesto: come '+(f==='F'?'fruta':'pedras')+', '+M.ex.filter(m=>m.food===f).length+' monstros">'+foodSVG(f)+'<span>Come '+(f==='F'?'fruta':'pedras')+'</span><span class="in">'+in_+'</span></'+tag+'>'}).join('')+'</div>'}
+function monsHTML(act,food){const list=M.items.map((m,k)=>m.in?'':'<button class="mon" data-act="'+act+'" data-i="'+k+'" aria-pressed="'+(M.sel===k)+'" aria-label="'+monLabel(m,food)+(act==='ask'?'. Toca para perguntar ao Rocão o que come':'')+'">'+monSVG(m,food)+(act==='ask'?'<span class="q" aria-hidden="true">?</span>':'')+'</button>').join('');
+  return list?'<div class="mons">'+list+'</div>':''}
+function vMon(){const L=M.L,i=M.i;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+L.t+'</h3>';
+  if(i===0){h+=monsHTML('pickm',true)+basketsHTML(!M.won);
+    if(M.ex.length===M.items.length&&!M.model)h+='<div class="row"><button class="btn go" data-act="train">Treinar o Pip</button></div>';
+    h+=tallyHTML(M.model)}
+  if(i===1){const m=M.items[M.j];h+=tallyHTML(M.model)+'<p class="small muted">Monstro '+(M.j+1)+' de '+M.items.length+'</p><div class="mon big" role="img" aria-label="'+monLabel(m,M.bet)+'">'+monSVG(m,!!M.bet)+'</div>';
+    h+=M.bet?(!M.won?'<div class="row"><button class="btn" data-act="nextmon">Próximo monstro →</button></div>':'')
+      :'<p>O Pip vai dizer...</p><div class="baskets"><button class="basket" data-act="bet" data-b="F">'+foodSVG('F')+'<span>Fruta</span></button><button class="basket" data-act="bet" data-b="P">'+foodSVG('P')+'<span>Pedras</span></button></div>'}
+  if(i===2){h+=basketsHTML(M.tested&&!M.won)+'<p><strong>Monstro de teste:</strong></p><div class="mon big" role="img" aria-label="'+monLabel(M.test,M.tested)+'">'+monSVG(M.test,M.tested)+'</div>';
+    h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>Monstros de reserva:</strong> escolhe um, depois toca no cesto certo.</p>'+monsHTML('pickm',true))}
+  if(i===3){h+='<div class="boss">'+bossSVG(M.won)+'<div><strong>Rocão, o Monstro Chefe</strong><p class="small">'+(M.won?'Vencido! Podes passar.':'Tem uma regra secreta sobre o que os monstros comem.')+'</p></div></div>';
+    if(!M.won)h+='<p>Toca num monstro para perguntar ao Rocão o que ele come:</p>'+monsHTML('ask',false);
+    h+=basketsHTML(false)+tallyHTML(M.model);
+    if(M.fight)h+='<p><strong>Os três monstros do Rocão:</strong></p><div class="fight">'+M.fight.map(x=>'<div><div class="mon" role="img" aria-label="'+monLabel(x.m,true)+'. O Pip disse '+(x.p==='P'?'pedras':'fruta')+'">'+monSVG(x.m,true)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+(x.p==='P'?'Pedras':'Fruta')+'</div>').join('')+'</div>';
+    const ready=M.ex.length>=3&&M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
+    if(!M.won)h+='<div class="row"><button class="btn go" data-act="boss" '+(ready?'':'disabled')+'>Desafiar o Rocão</button>'+(ready?'':'<span class="small muted">Precisas de 3 exemplos ou mais, com fruta e com pedras.</span>')+'</div>'}
+  if(M.msg)h+='<p class="msg '+(M.good?'good':'bad')+'" role="status">'+M.msg+'</p>';
+  if(M.won)h+='<div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>';
+  return h+'</section>'}
+function vM2(){const n=S.scene,top=topBar('map')+stepsBar();
+  if(n===0)return top+story('Na paragem 1, deste setas ao Pip, passo a passo. Hoje não há setas: vais ensiná-lo só com exemplos.','Vamos ao planeta dos monstros! Uns comem fruta, outros comem pedras.')+
+    '<section class="panel"><h2>Paragem 2: Ensinar com exemplos</h2><p>São quatro desafios com monstros. O último é o Monstro Chefe! No fim, há três perguntas.</p><div class="row"><button class="btn go" data-act="next">Vamos!</button></div></section>';
+  if(n<=4)return top+story(M.L.n,M.pipMsg||M.L.pip,M.mood)+vMon();
+  if(n===5)return top+vQuiz();
+  return top+vDone()}
 
 /* ---------- pais ---------- */
 function gate(title){return topBar('login')+'<section class="panel"><h2>'+title+'</h2><p>Para entrar, responde: quanto é 8 × 7?</p><div class="row"><input type="number" id="gate" inputmode="numeric" aria-label="Resposta"><button class="btn go" data-act="gate">Entrar</button></div>'+(S.gateErr?'<p class="err">Resposta errada.</p>':'')+'</section>'}
@@ -394,32 +548,34 @@ function vParents(){
   '<p>A jornada tem sete paragens sobre como a IA funciona, os seus prós e contras e os cuidados a ter. A criança pode fazê-la sozinha: há duas vozes, o Narrador explica e o Pip anima, e cada desafio dá resposta imediata.</p>'+
   '<h3>Que dados guardamos</h3><ul><li>Nenhum nome, email, idade ou fotografia. A criança escolhe um animal e uma cor.</li><li>O progresso fica só neste navegador. Este site não envia nada para nenhum servidor.</li><li>O código do explorador guarda um número aleatório, o animal e as estrelas. O professor usa-o para juntar a criança à turma; o nome que lhe dá fica só no aparelho do professor.</li></ul>'+
   '<h3>Paragem 1: o robô que só obedece</h3><ul><li><strong>Ideia-chave:</strong> um computador executa instruções à letra; a ordem importa; os erros são de quem escreve o programa.</li><li><strong>Duração:</strong> 15 a 20 minutos.</li><li><strong>Para conversar:</strong> que máquinas da casa seguem instruções? O Pip enganou-se ou fomos nós?</li><li><strong>Atenção:</strong> o Pip é simpático de propósito, mas o Narrador lembra que ele não pensa nem sente. Se a criança disser que o robô "ficou triste", é uma boa deixa para conversar.</li></ul>'+
+  '<h3>Paragem 2: ensinar com exemplos</h3><ul><li><strong>Ideia-chave:</strong> a IA não recebe regras, encontra-as em exemplos. Com poucos exemplos, ou exemplos parecidos, encontra a regra errada.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Monstro Chefe com uma regra secreta.</li><li><strong>Para conversar:</strong> o jogo da regra secreta; porque é que a cor enganou o Pip.</li><li><strong>Atenção:</strong> os monstros separam-se pelo que comem, não por serem bons ou maus. Escolhemos isto de propósito, para não ensinar a julgar pelo aspeto; esse tema vem na paragem 3. Quando dizemos que o Pip "encontra" uma regra, ele só conta exemplos.</li></ul>'+
   '<h3>Perfis neste aparelho</h3><ul style="list-style:none;padding:0">'+profs+'</ul></section>'}
 
 /* ---------- professor ---------- */
 function exampleTurma(){const al=[];const sample=[[3,2,0,0,0,0,0],[2,1,0,0,0,0,0],[1,0,0,0,0,0,0],[3,0,0,0,0,0,0],[0,0,0,0,0,0,0],[2,0,0,0,0,0,0]];
-  sample.forEach((p,i)=>{const id=newId(),a=(i*11)%64;const d=decodeCode(encodeCode(id,a,p));al.push({sid:d.sid,nome:'N.º '+(i+1),a,p,at:new Date().toISOString().slice(0,10)})});
+  sample.forEach((p,i)=>{const id=newId(),a=(i*11)%64;const d=decodeCode(encodeCode(id,a,p));al.push({sid:d.sid,nome:'N.º '+(i+1),a,p,at:today()})});
   return {id:'t'+Date.now().toString(36),nome:'Turma de exemplo',ex:true,alunos:al}}
+function allDone(a){return a.p.slice(0,READY).every(x=>x>0)}
 function curT(){return teach.turmas.find(t=>t.id===S.turma)}
 function vTeacher(){
   if(!S.gateOk)return gate('Área do professor');
-  const list=teach.turmas.map(t=>{const n=t.alunos.length,done=t.alunos.filter(a=>a.p[0]>0).length;
-    return '<button class="prof" data-act="openT" data-id="'+t.id+'" style="align-items:flex-start;text-align:left"><span>'+esc(t.nome)+(t.ex?' <span class="ex">exemplo</span>':'')+'</span><span class="small muted">'+n+' alunos · '+done+' terminaram a paragem 1</span></button>'}).join('');
+  const list=teach.turmas.map(t=>{const n=t.alunos.length,done=t.alunos.filter(allDone).length;
+    return '<button class="prof" data-act="openT" data-id="'+t.id+'" style="align-items:flex-start;text-align:left"><span>'+esc(t.nome)+(t.ex?' <span class="ex">exemplo</span>':'')+'</span><span class="small muted">'+n+' alunos · '+done+' terminaram as '+READY+' paragens prontas</span></button>'}).join('');
   return topBar('login')+'<section class="panel"><h2>As minhas turmas</h2>'+
   (list?'<div class="profiles">'+list+'</div>':'<p class="muted">Ainda não criou nenhuma turma.</p>')+
   '<div class="row"><input type="text" id="tname" placeholder="Nome da turma, ex.: 3.º B" maxlength="40"><button class="btn go" data-act="newT">Criar turma</button><button class="btn" data-act="exT">Ver turma de exemplo</button></div></section>'+
   '<section class="panel"><h3>Como funciona</h3><ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px"><li>Cada aluno vê no mapa um código de explorador com 9 caracteres, por exemplo <code>K7PM-3QAZX</code>.</li><li>Junta o aluno escrevendo o código e um nome ou o número da turma. Esse nome fica só neste aparelho.</li><li>O código muda quando o aluno ganha estrelas. Para atualizar, cole os códigos novos: os quatro primeiros caracteres identificam o aluno.</li><li>Nada é enviado para servidores. Use sempre o mesmo navegador para ver a turma.</li></ul></section>'}
 function vTurma(){
   const t=curT();if(!t)return vTeacher();const n=t.alunos.length;
-  const done=t.alunos.filter(a=>a.p[0]>0).length,apoio=t.alunos.filter(a=>a.p.some(x=>x===1)).length;
+  const done=t.alunos.filter(allDone).length,apoio=t.alunos.filter(a=>a.p.some(x=>x===1)).length;
   const avg=n?(t.alunos.reduce((s,a)=>s+a.p.filter(x=>x>0).length,0)/n):0;
   const bars=MODS.map((m,i)=>{const c=t.alunos.filter(a=>a.p[i]>0).length;const pct=n?Math.round(c/n*100):0;
     return '<div class="modbar"><span>'+(i+1)+'. '+m.t+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="n">'+c+'/'+n+'</span></div>'}).join('');
   const rows=t.alunos.map((a,k)=>'<tr><td><span class="row" style="flex-wrap:nowrap;gap:8px">'+avHTML(a.a)+'<span>'+esc(a.nome)+'</span></span></td><td><code>'+a.sid+'</code></td>'+
     MODS.map((m,i)=>'<td class="m">'+(a.p[i]?starsHTML(a.p[i]):'<span class="muted">·</span>')+'</td>').join('')+
-    '<td>'+(a.p.some(x=>x===1)?'<span class="flag">Rever</span>':'')+'</td><td class="small muted">'+a.at+'</td><td><button class="iconbtn" data-act="rmA" data-k="'+k+'">Retirar</button></td></tr>').join('');
-  return topBar('teacher')+'<section class="panel"><div class="row" style="justify-content:space-between"><h2>'+esc(t.nome)+(t.ex?' <span class="ex">exemplo</span>':'')+'</h2><button class="iconbtn" data-act="delT">Apagar turma</button></div>'+
-  '<div class="tiles"><div class="tile"><b>'+n+'</b><span>alunos</span></div><div class="tile"><b>'+done+'</b><span>terminaram a paragem 1</span></div><div class="tile"><b>'+avg.toFixed(1)+'</b><span>paragens por aluno, em média</span></div><div class="tile"><b>'+apoio+'</b><span>com uma paragem a rever (1 estrela)</span></div></div>'+
+    '<td>'+(a.p.some(x=>x===1)?'<span class="flag">Rever</span>':'')+'</td><td class="small muted">'+a.at+'</td><td>'+(S.confirmDel==='A'+k?'<button class="iconbtn" data-act="rmA" data-k="'+k+'">Confirmar: retirar</button><button class="iconbtn" data-act="delno">Cancelar</button>':'<button class="iconbtn" data-act="rmA" data-k="'+k+'">Retirar</button>')+'</td></tr>').join('');
+  return topBar('teacher')+'<section class="panel"><div class="row" style="justify-content:space-between"><h2>'+esc(t.nome)+(t.ex?' <span class="ex">exemplo</span>':'')+'</h2><button class="iconbtn" data-act="delT">'+(S.confirmDel==='T'?'Confirmar: apagar turma':'Apagar turma')+'</button></div>'+
+  '<div class="tiles"><div class="tile"><b>'+n+'</b><span>alunos</span></div><div class="tile"><b>'+done+'</b><span>terminaram as '+READY+' paragens prontas</span></div><div class="tile"><b>'+avg.toFixed(1)+'</b><span>paragens por aluno, em média</span></div><div class="tile"><b>'+apoio+'</b><span>com uma paragem a rever (1 estrela)</span></div></div>'+
   '<h3>Progresso por paragem</h3><div class="modbars">'+bars+'</div></section>'+
   '<section class="panel"><h3>Alunos</h3>'+(n?'<div class="tablewrap"><table><thead><tr><th>Aluno</th><th>Código</th>'+MODS.map((m,i)=>'<th title="'+m.t+'">'+(i+1)+'. '+m.s+'</th>').join('')+'<th></th><th>Atualizado</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="muted">Ainda não há alunos nesta turma. Junte o primeiro em baixo.</p>')+
   '<p class="small muted">"Rever" aparece quando o aluno terminou uma paragem só com 1 estrela: muitos erros e perguntas falhadas.</p></section>'+
@@ -428,17 +584,24 @@ function vTurma(){
   '<p class="small">Ou cole vários códigos, um por linha. Pode pôr o nome a seguir ao código, separado por um espaço.</p><textarea id="bulk" placeholder="K7PM-3QAZX N.º 4&#10;B2XC-9MPLT N.º 7"></textarea>'+
   '<div class="row"><button class="btn" data-act="bulkA">Colar códigos</button></div>'+
   (S.tmsg?'<p class="'+(S.tmsg.bad?'err':'note')+'" role="status">'+S.tmsg.t+'</p>':'')+'</section>'}
-function upsert(t,d,nome){const ex=t.alunos.find(a=>a.sid===d.sid);const today=new Date().toISOString().slice(0,10);
-  if(ex){ex.p=ex.p.map((v,k)=>Math.max(v,d.p[k]));ex.a=d.a;ex.at=today;if(nome)ex.nome=nome;return 'upd'}
-  t.alunos.push({sid:d.sid,nome:nome||nameOf(d.a),a:d.a,p:d.p,at:today});return 'new'}
+function upsert(t,d,nome){const ex=t.alunos.find(a=>a.sid===d.sid);const at=today();
+  if(ex){ex.p=ex.p.map((v,k)=>Math.max(v,d.p[k]));ex.a=d.a;ex.at=at;if(nome)ex.nome=nome;return 'upd'}
+  t.alunos.push({sid:d.sid,nome:nome||nameOf(d.a),a:d.a,p:d.p,at});
+  // auditoria 1: o controlo deixa passar alguns erros de um carácter; avisar se parece um aluno que já está na turma
+  const twin=t.alunos.find(a=>a.sid!==d.sid&&a.a===d.a&&[...a.sid].filter((c,i)=>c!==d.sid[i]).length===1);
+  return twin?'twin:'+twin.sid:'new'}
+function today(){return new Date().toLocaleDateString('en-CA')}
+function upMsg(r,sid){return r==='upd'?'Aluno atualizado com as estrelas novas.':r==='new'?'Aluno junto à turma.':'Aluno junto, mas o código '+sid+' só difere num carácter de '+r.slice(5)+'. Se for o mesmo aluno, retire o que estiver errado.'}
 
 /* ---------- render e ações ---------- */
 function render(){
-  const v={login:vLogin,new:vNew,code:vCode,map:vMap,m1:vM1,parents:vParents,teacher:vTeacher,turma:vTurma}[S.screen]();
+  if(/^(map|m\d)$/.test(S.screen)&&!me())S.screen='login'; // o perfil pode ter sido apagado noutra aba
+  const v={login:vLogin,new:vNew,code:vCode,map:vMap,m1:vM1,m2:vM2,parents:vParents,teacher:vTeacher,turma:vTurma}[S.screen]();
   app.innerHTML=v;if(S.screen==='m1'&&G&&S.scene>=1&&S.scene<=LEVELS.length)placeBot();
 }
 function go(screen,talk){S.screen=screen;S.tmsg=null;S.confirmDel=null;render();window.scrollTo(0,0);if(talk)speak(LAST)}
-function finishModule(){const p=me();const st=1+(S.fails<=3?1:0)+(S.quiz===3?1:0);p.p[0]=Math.max(p.p[0]||0,st);save()}
+function finishModule(){const p=me();const st=1+(S.fails<=3?1:0)+(S.quiz===3?1:0);p.p[S.mod]=Math.max(p.p[S.mod]||0,st);save()}
+const scr=()=>'m'+(S.mod+1);
 
 app.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
@@ -449,7 +612,7 @@ app.addEventListener('click',e=>{
     case 'login':S.code='';S.codeErr=false;S.gateOk=false;S.gateErr=false;S.confirmDel=null;go('login',true);break;
     case 'new':S.newA=null;S.newC=null;go('new',true);break;
     case 'pickA':S.newA=i;render();break;
-    case 'pickC':S.newC=i;render();speak([['pip','Uau, '+nameOf(S.newA==null?S.newC:S.newA*8+S.newC)+'!']]);break;
+    case 'pickC':S.newC=i;render();if(S.newA!=null)speak([['pip','Uau, '+nameOf(S.newA*8+S.newC)+'!']]);break;
     case 'create':{const lid='p'+Date.now().toString(36);store.profiles.push({lid,id:newId(),a:S.newA*8+S.newC,p:[0,0,0,0,0,0,0]});save();S.cur=lid;go('map',true);break}
     case 'enter':S.cur=b.dataset.id;go('map',true);break;
     case 'havecode':S.code='';S.codeErr=false;go('code',true);break;
@@ -463,15 +626,23 @@ app.addEventListener('click',e=>{
       try{navigator.clipboard.writeText(c).then(()=>{if(out)out.textContent='Copiado.'},()=>{if(out)out.textContent='Seleciona o código e copia à mão.'})}catch(err){if(out)out.textContent='Seleciona o código e copia à mão.'}break}
     case 'logout':S.cur=null;go('login');break;
     case 'map':go('map',true);break;
-    case 'play':S.scene=0;S.fails=0;S.quiz=0;S.qi=0;S.answered=false;go('m1',true);break;
-    case 'next':S.scene++;if(S.scene<=LEVELS.length){startLevel(S.scene-1)}else{S.qi=0;S.answered=false}go('m1',true);break;
+    case 'play':S.mod=i;S.scene=0;S.fails=0;S.quiz=0;S.qi=0;S.answered=false;go(scr(),true);break;
+    case 'next':S.scene++;if(S.scene<=4){(S.mod?start2:startLevel)(S.scene-1)}else{S.qi=0;S.answered=false}go(scr(),true);break;
     case 'add':if(G.prog.length<G.L.max){G.prog.push(b.dataset.d);G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();if(G.mood==='oops'){G.mood='think';G.pipMsg='Isso, vamos ajustar!'}render()}break;
     case 'rot':{const k=CYC.indexOf(G.prog[i]);G.prog[i]=CYC[(k+1)%4];G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();G.mood='think';G.pipMsg='Hmm, e se for assim? Experimenta correr!';render();break}
     case 'back1':G.prog.pop();G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();render();break;
     case 'clear':G.prog=[];G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();G.mood='happy';G.pipMsg=null;render();break;
     case 'run':run();break;
-    case 'answer':S.answered=i;if(i===QUIZ[S.qi].a)S.quiz++;render();speak([['narr',QUIZ[S.qi].why],LAST[1]]);break;
-    case 'nextq':if(S.qi<2){S.qi++;S.answered=false}else{S.scene++;finishModule()}go('m1',true);break;
+    case 'answer':S.answered=i;if(i===QZ[S.mod][S.qi].a)S.quiz++;render();speak([['narr',QZ[S.mod][S.qi].why],LAST[1]]);break;
+    case 'nextq':if(S.qi<2){S.qi++;S.answered=false}else{S.scene++;finishModule()}go(scr(),true);break;
+    case 'pickm':M.sel=i;render();break;
+    case 'drop':drop(b.dataset.b);break;
+    case 'train':M.model=train(M.ex);M.won=true;M.mood='happy';M.msg='Ninguém deu uma regra ao Pip. Ele seguiu uma instrução: contar os exemplos e procurar o que se repete.';M.pipMsg='Contei! Se o monstro '+SAYS[M.model.k][M.model.pv]+', digo pedras.';say2();break;
+    case 'bet':bet(b.dataset.b);break;
+    case 'nextmon':M.j++;M.bet=null;M.msg=null;M.pipMsg=null;M.mood='happy';render();break;
+    case 'test2':test2();break;
+    case 'ask':ask(i);break;
+    case 'boss':boss();break;
     case 'parents':S.gateOk=false;S.gateErr=false;go('parents');break;
     case 'teacher':if(S.screen==='login'){S.gateOk=false;S.gateErr=false}S.turma=null;go('teacher');break;
     case 'gate':{const v=document.getElementById('gate');if(v&&+v.value===56){S.gateOk=true;S.gateErr=false}else S.gateErr=true;render();break}
@@ -481,19 +652,21 @@ app.addEventListener('click',e=>{
     case 'newT':{const nm=(document.getElementById('tname').value||'').trim();if(!nm)break;const t={id:'t'+Date.now().toString(36),nome:nm,alunos:[]};teach.turmas.push(t);saveT();S.turma=t.id;go('turma');break}
     case 'exT':{let t=teach.turmas.find(x=>x.ex);if(!t){t=exampleTurma();teach.turmas.push(t);saveT()}S.turma=t.id;go('turma');break}
     case 'openT':S.turma=b.dataset.id;go('turma');break;
-    case 'delT':if(S.confirmDel!=='T'){S.confirmDel='T';b.textContent='Confirmar: apagar turma';break}
+    case 'delT':if(S.confirmDel!=='T'){S.confirmDel='T';render();break}
       teach.turmas=teach.turmas.filter(t=>t.id!==S.turma);saveT();S.confirmDel=null;S.turma=null;go('teacher');break;
-    case 'rmA':{const t=curT();t.alunos.splice(+b.dataset.k,1);saveT();render();break}
+    case 'rmA':{const k=+b.dataset.k;if(S.confirmDel!=='A'+k){S.confirmDel='A'+k;render();break}const t=curT();t.alunos.splice(k,1);S.confirmDel=null;saveT();render();break}
     case 'addA':{const t=curT();const c=document.getElementById('acode').value,nm=document.getElementById('aname').value.trim();const d=decodeCode(c);
       if(!d){S.tmsg={bad:true,t:'Este código não é válido. Confirme os 9 caracteres.'};render();break}
-      const r=upsert(t,d,nm);saveT();S.tmsg={t:r==='new'?'Aluno junto à turma.':'Aluno atualizado com as estrelas novas.'};render();break}
-    case 'bulkA':{const t=curT();const lines=document.getElementById('bulk').value.split(/\n+/).map(s=>s.trim()).filter(Boolean);let nw=0,up=0,bad=[];
-      lines.forEach(l=>{const m=l.match(/^([0-9A-Za-z]{4}-?[0-9A-Za-z]{5})\s*(.*)$/);const d=m&&decodeCode(m[1]);if(!d){bad.push(l);return}upsert(t,d,m[2].trim())==='new'?nw++:up++});
-      saveT();S.tmsg={bad:bad.length>0,t:nw+' alunos novos, '+up+' atualizados.'+(bad.length?' Não reconheci: '+bad.map(esc).join(', ')+'.':'')};render();break}
+      const r=upsert(t,d,nm);saveT();S.tmsg={bad:r.startsWith('twin'),t:upMsg(r,d.sid)};render();break}
+    case 'bulkA':{const t=curT();const lines=document.getElementById('bulk').value.split(/\n+/).map(s=>s.trim()).filter(Boolean);let nw=0,up=0,bad=[],tw=[];
+      lines.forEach(l=>{const m=l.match(/^([0-9A-Za-z]{4}-?[0-9A-Za-z]{5})\s*(.*)$/);const d=m&&decodeCode(m[1]);if(!d){bad.push(l);return}const r=upsert(t,d,m[2].trim());if(r==='upd')up++;else{nw++;if(r!=='new')tw.push(upMsg(r,d.sid))}});
+      saveT();S.tmsg={bad:bad.length>0||tw.length>0,t:nw+' alunos novos, '+up+' atualizados.'+(bad.length?' Não reconheci: '+bad.map(esc).join(', ')+'.':'')+(tw.length?' '+tw.join(' '):'')};render();break}
   }
 });
 app.addEventListener('keydown',e=>{if(e.target.id==='gate'&&e.key==='Enter'){const g=app.querySelector('[data-act="gate"]');if(g)g.click()}});
-try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
+try{speechSynthesis.getVoices()}catch(e){}
+// outra aba gravou: recarregar para não escrever por cima dos dados dela
+window.addEventListener('storage',e=>{if(e.key===KEY)loadStore();else if(e.key===TKEY)loadTeach();else return;if(!/^m\d$/.test(S.screen))render()});
 render();
 })();
 </script>

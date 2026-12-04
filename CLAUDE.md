@@ -15,8 +15,8 @@ O site publicado é a fonte da verdade. Os links do claude.ai só abrem com a co
 
 ## Estado atual (dezembro de 2026)
 
-- Pronto: entrada sem dados pessoais, mapa das 7 paragens, paragem 1 completa, painel do professor, área dos pais, duas vozes (Narrador e Pip).
-- Por fazer: paragens 2 a 7 (aparecem como "Em construção" no mapa).
+- Pronto: entrada sem dados pessoais, mapa das 7 paragens, paragens 1 e 2 completas, painel do professor, área dos pais, duas vozes (Narrador e Pip).
+- Por fazer: paragens 3 a 7 (aparecem como "Em construção" no mapa). A constante `READY` diz quantas paragens estão prontas; cada uma abre quando a anterior tem pelo menos uma estrela.
 - Publicado no GitHub Pages; cada push para `main` volta a publicar.
 
 ## Como o site está construído
@@ -29,6 +29,9 @@ O site publicado é a fonte da verdade. Os links do claude.ai só abrem com a co
 - Painel do professor: turmas, alunos juntos pelo código, nome ou número da turma guardado só no aparelho do professor, atualização colando códigos novos (um por linha).
 - Estrelas por paragem: 1 por terminar, +1 por poucos erros, +1 por acertar nas três perguntas. 1 estrela aparece como "Rever" no painel.
 - Vozes: `speechSynthesis` do navegador. Narrador com tom grave e lento, Pip agudo e rápido; se houver duas vozes pt-PT, cada um usa uma.
+- Paragem 2: o "modelo" do Pip está em `train` e `predict` (entre `/* ---------- paragem 2: o modelo` e `/* fim do modelo */`). Para cada característica conta quantos exemplos separa bem e escolhe a melhor; em empate, a primeira pela ordem cor, olhos, antenas, dentes. Os conjuntos de monstros (`D1`, `D2`, `D3`, `BOSS`) foram escolhidos para ensinar uma coisa cada; não os mudes sem correr os testes.
+- Testes: `node tests/codigo.test.js` (sem dependências). Fixa códigos já distribuídos e confirma o que cada conjunto de monstros ensina.
+- Fio narrativo: a criança treina o Pip (paragens 1 a 4), percebe os limites dele (5 e 6) e decide o que ele pode fazer (7). Cada paragem dá um carimbo na caderneta (N de 7); o último desafio de cada paragem é um "chefe" (na paragem 2, o Rocão, o Monstro Chefe).
 - Áreas de adultos protegidas por uma conta simples (8 × 7 = 56). Não é segurança, é só para afastar as crianças.
 
 ## Decisões tomadas e porquê
@@ -38,13 +41,15 @@ O site publicado é a fonte da verdade. Os links do claude.ai só abrem com a co
 3. **O Pip é afetuoso, o Narrador diz a verdade.** O Pip encoraja, celebra e nunca culpa a criança. Quem explica os conceitos, e lembra que o Pip não pensa nem sente, é o Narrador. Assim evita-se a antropomorfização sem tornar o Pip frio.
 4. **Nenhuma IA real no site.** Todas as atividades simulam o mecanismo de forma transparente. Um chatbot real fica, no máximo, como extra opcional para os 9 anos, com um adulto.
 5. **Enviesamento começa em objetos e animais.** O salto para pessoas é feito com cuidado, com cenário guiado e nota para os pais.
+6. **O Pip não diz que pensa, sente, quer ou sabe.** Encoraja com ações ("Vamos a isso!", "Boa escolha!"), nunca com estados mentais.
+7. **Paragem 2 separa por comida, não por carácter.** "Come fruta / Come pedras" em vez de "Simpático / Rabugento", para não ensinar a julgar pelo aspeto antes da paragem 3.
 
 ## As sete paragens
 
 | # | Paragem | Ideia-chave | Atividade no ecrã (proposta) | Estado |
 | --- | --- | --- | --- | --- |
 | 1 | O robô que só obedece | O computador faz exatamente o que lhe dizem | Programar o Pip com setas numa grelha 6x6: 4 desafios (um de caça ao erro) e 3 perguntas | Feita |
-| 2 | Ensinar com exemplos | A IA descobre regras a partir de exemplos | Arrastar monstros para "Simpático" ou "Rabugento" para treinar o Pip; o Pip adivinha monstros novos e diz em que característica se baseou | Por fazer |
+| 2 | Ensinar com exemplos | A IA descobre regras a partir de exemplos | Tocar no monstro e no cesto "Come fruta" ou "Come pedras"; o Pip conta os exemplos e mostra a tabela; armadilha dos poucos exemplos; chefe Rocão com regra secreta | Feita |
 | 3 | O Pip só viu gatos laranja | Exemplos maus ou poucos dão IA má e injusta | Dois álbuns de treino lado a lado (desequilibrado e equilibrado) com contador de acertos; fecho com cenário guiado sobre pessoas | Por fazer |
 | 4 | A máquina de adivinhar palavras | Um chatbot escolhe palavras prováveis; soar bem não é ser verdade | Máquina de frases com barras de probabilidade da palavra seguinte e botão "Isto é verdade?" | Por fazer |
 | 5 | Real ou inventado? | A IA cria imagens e textos que parecem reais | 10 rondas "real ou IA" só com animais, objetos e paisagens, nunca pessoas; 3 perguntas antes de acreditar | Por fazer |
@@ -82,5 +87,5 @@ Para uma tarefa grande (uma paragem nova), o ciclo é: desenho com o `pedagogo-i
 - **Compatibilidade:** não mudar o formato do código do explorador nem as chaves do `localStorage` sem migração; há crianças e professores com códigos antigos.
 - **Sem dependências:** manter o site como ficheiros estáticos, sem build, sem CDNs externos. Se precisar de uma biblioteca, alojá-la no repositório.
 - **Estilo do código:** seguir o padrão existente (funções `vNome()` que devolvem HTML, ações por `data-act`, tokens de cor em `:root` com tema escuro).
-- **Testar antes de publicar:** servir a pasta (`npx http-server -p 8765`) e percorrer com Playwright o caminho da criança (criar perfil, fazer a paragem, ver o código) e do professor (juntar o aluno pelo código). Zero erros na consola e zero pedidos fora do próprio site.
+- **Testar antes de publicar:** `node tests/codigo.test.js`; servir a pasta (`npx http-server -p 8765`) e percorrer com Playwright o caminho da criança (criar perfil, fazer a paragem, ver o código) e do professor (juntar o aluno pelo código). Zero erros na consola e zero pedidos fora do próprio site.
 - **Publicar:** push para `main` volta a publicar no GitHub Pages em poucos minutos. Para alterações grandes, preferir uma branch e um pull request para o Gustavo rever.
