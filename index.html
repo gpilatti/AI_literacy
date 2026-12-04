@@ -243,7 +243,7 @@ let teach={turmas:[]};
 function loadStore(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.profiles))store=Object.assign({profiles:[],voice:true},s)}catch(e){}}
 function loadTeach(){try{const t=JSON.parse(localStorage.getItem(TKEY)||'null');if(t&&Array.isArray(t.turmas))teach=t}catch(e){}}
 loadStore();loadTeach();
-try{const o=JSON.parse(localStorage.getItem('pip-jornada-v1')||'null');if(o&&Array.isArray(o.profiles)&&!store.profiles.length){store.profiles=o.profiles.map(p=>({id:newId(),a:p.a,p:p.p,lid:p.id}));save()}localStorage.removeItem('pip-jornada-v1')}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('pip-jornada-v1')||'null');if(o&&Array.isArray(o.profiles)&&!store.profiles.length){store.profiles=o.profiles.map(p=>({id:newId(),a:p.a,p:p.p,lid:p.id}));save()}if(localStorage.getItem(KEY))localStorage.removeItem('pip-jornada-v1')}catch(e){} // só apaga se a v2 ficou gravada
 store.profiles.forEach(p=>{if(!p.lid)p.lid='p'+p.id.toString(36)});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
 function saveT(){try{localStorage.setItem(TKEY,JSON.stringify(teach))}catch(e){}}
