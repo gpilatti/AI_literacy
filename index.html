@@ -558,35 +558,35 @@ const CFG={
   page:f=>f==='P'?'Gato':'Não é gato',pageAria:f=>'Página '+(f==='P'?'Gato':'Não é gato'),unit:['fotografia','fotografias'],
   ans:p=>p==='P'?'Abre':'Fechada',betTxt:['Fica fechada','Abre'],betQ:'O Pip vai abrir a portinhola?',
   wrong:m=>['Este animal é '+(sp(m)==='galinha'?'uma galinha':'um '+sp(m))+'.','Quase! Experimenta a outra página.'],
-  trained:md=>[md.k===0?'No álbum, a cor e as orelhas acertam sempre. O Pip ficou com a cor, porque é a primeira da lista dele.':'O Pip contou o álbum e ficou com '+CFG[2].parts[md.k]+'.','Regra nova: '+CFG[2].rule(md).replace('abre a portinhola','abro')+'!'],
+  trained:md=>[md.k===0?'No álbum, todos os gatos são laranja. Por isso a cor acerta sempre, e o Pip ficou com ela.':'O Pip contou o álbum e ficou com '+CFG[2].parts[md.k]+'.','Regra nova: '+CFG[2].rule(md).replace('abre a portinhola','abro')+'!'],
   betSay:(p,m,md)=>(p==='P'?'Abro':'Não abro')+', porque '+CFG[2].say(md.k,m.f[md.k],m)+'!',
   betTruth:(p,m)=>' '+(m.food==='P'?(p==='P'?'Era mesmo um gato.':'Era um gato e ficou à porta.'):(p==='P'?'Não era um gato e entrou.':'Não era um gato.')),
-  d3ok:()=>['Um exemplo diferente mudou a contagem. Agora a pista do Pip são as orelhas, e acerta em 6 de 6.','Seis em seis! Todos os gatos entram!'],
+  d3ok:()=>['Um exemplo diferente mudou a contagem. Agora a pista do Pip são as orelhas. Acerta nos 6.','Seis em seis! Todos os gatos entram!'],
   d3no:['O contador não mexeu. Este exemplo é parecido com os que o Pip já tinha.','Mais um igual! Experimenta um diferente.'],
   boss:{name:'Novelo, o Gato Chefe',svg:noveloSVG,desc:'Vai trazer seis amigos de várias cores à portinhola.',won:'Entraram todos os gatos! O Novelo agradece.',
-   prompt:'Toca nos animais para os juntar ao álbum novo:',btn:'Chamar o Novelo',need:'Precisas de quatro fotografias ou mais, com gatos e sem gatos.',
+   prompt:'Toca nos animais para os juntar ao álbum novo:',btn:'Chamar o Novelo',need:'Precisas de quatro fotografias ou mais, com gatos e com outros animais.',
    them:'Os amigos do Novelo:',askAria:'. Toca para juntar ao álbum',tests:BOSST3,
    ask:(n,both)=>n<4?'Mais uma fotografia! Precisamos de mais exemplos.':!both?'Junta gatos e animais que não são gatos!':'Já temos '+n+' fotografias. Chamamos o Novelo?',
    win:['O Pip acertou nos seis! Com gatos de várias cores no álbum, a pista passou a ser as orelhas.','O Novelo e os amigos entraram todos!'],
-   lose:(bad,n,md)=>['O Pip acertou em '+(n-bad)+' de '+n+'. Com este álbum, a regra foi: '+CFG[2].rule(md)+'.','O Novelo ganhou esta ronda! Junta mais animais e tentamos outra vez.']},
+   lose:(bad,n,md)=>['Certos: '+(n-bad)+' em '+n+'. Com este álbum, a regra foi: '+CFG[2].rule(md)+'.','Ainda ficaram gatos à porta! Junta mais animais e tentamos outra vez.']},
   sets:[A3,T3,A3,R3,T3,BOSS3]}
 };
 const M3=[
  {t:'O álbum do Pip',n:'Cada fotografia mostra um animal. Põe-na na página certa do álbum.',pip:'Toca numa fotografia e depois numa página!',h:'Os gatos vão para a página «Gato». Os cães, os coelhos e as galinhas vão para «Não é gato».'},
- {t:'A noite da portinhola',n:'Chegam seis animais à portinhola. O Pip vai abrir ou não?',pip:'Aposta: abro ou não abro?',h:'O Pip só olha para a cor. Laranja, abre. Cinzento, fica fechada.'},
- {t:'Um álbum melhor',n:'Junta fotografias ao álbum e vê o contador. Queres chegar a 6 em 6.',pip:'Que fotografia juntamos primeiro?',h:'Procura um gato que não seja laranja. Ou um animal laranja que não seja gato.'},
+ {t:'A noite da portinhola',n:'Chegam seis animais à portinhola. O Pip vai abrir ou não?',pip:'Aposta: abro ou não abro?',h:'Eu só olho para a cor. Laranja, abro. Cinzento, não abro.'},
+ {t:'Um álbum melhor',n:'Junta fotografias ao álbum e vê o contador. Tenta chegar a 6 em 6.',pip:'Que fotografia juntamos primeiro?',h:'Procura um gato que não seja laranja. Ou um animal laranja que não seja gato.'},
  {t:'O Gato Chefe',n:'O Novelo, o Gato Chefe, vai trazer seis amigos de várias cores. Toca nos animais para fazer um álbum novo.',pip:'Quando o álbum estiver pronto, chamamos o Novelo!',h:'Junta gatos laranja e gatos cinzentos. Junta também animais laranja que não são gatos.'}
 ];
 const M4=[
- {t:'A palavra seguinte',n:'Completa a frase «O gato tem...». Escolhe uma palavra.',pip:'Depois eu mostro o que contei no livro!',h:'O Pip escolhe sempre a barra mais comprida.'},
- {t:'O Pip escreve sozinho',n:'O Pip vai escrever uma frase a começar em «O cão». Adivinha cada palavra antes dele.',pip:'Uma palavra de cada vez!',h:'Conta quantas vezes cada palavra veio a seguir. O Pip escolhe a que veio mais vezes.'},
- {t:'Isto é verdade?',n:'O Pip escreveu uma frase nova. Carrega num botão: é verdade, é inventado, ou não sabes?',pip:'Frase pronta! Soa bem, não soa?',h:'Onde vivem os peixes? Pensa num aquário.'},
+ {t:'A palavra seguinte',n:'Completa a frase «O gato tem...». Escolhe uma palavra.',pip:'Depois mostro-te o que contei no livro!',h:'O Pip escolhe sempre a barra mais comprida.'},
+ {t:'O Pip escreve sozinho',n:'O Pip vai escrever uma frase a começar por «O cão». Quando houver escolha, adivinha a palavra antes dele.',pip:'Uma palavra de cada vez!',h:'Conta quantas vezes cada palavra veio a seguir. O Pip escolhe a que veio mais vezes.'},
+ {t:'Isto é verdade?',n:'O Pip escreveu uma frase nova. Carrega num botão: é verdade, é inventado ou não sabes?',pip:'Frase pronta! Soa bem, não soa?',h:'Onde vivem os peixes? Pensa num aquário.'},
  {t:'O Papagaio Tagarela',n:'O Papagaio Tagarela é uma máquina de falar, como o Pip. Usa o mesmo livro e diz quatro frases: apanha as inventadas!',pip:'Fala muito bem, mas atenção!',h:'As galinhas têm duas patas, e os dragões são das histórias. Se não tiveres a certeza, escolhe «Não sei».'}
 ];
-const TAG=[['o','gato',1,'os gatos têm mesmo quatro patas.'],['a','galinha',0,'as galinhas têm duas patas. «Quatro» veio mais vezes a seguir a «tem».'],['o','cão',1,'os cães têm mesmo quatro patas.'],['o','dragão',0,'os dragões são das histórias. Esta frase veio da parte inventada do livro.']];
+const TAG=[['o','gato',1,'os gatos têm quatro patas.'],['a','galinha',0,'as galinhas têm duas patas. «Quatro» veio mais vezes a seguir a «tem».'],['o','cão',1,'os cães têm quatro patas.'],['o','dragão',0,'os dragões são das histórias. Esta frase veio da parte inventada do livro.']];
 const QUIZ3=[
  {q:'Porque é que o Pip deixou gatos cinzentos à porta?',o:['No álbum, todos os gatos eram laranja','O Pip não gosta de gatos cinzentos','Os gatos cinzentos chegaram tarde'],a:0,
-  why:'O Pip não gosta nem desgosta. Contou o álbum, e lá ser laranja e ser gato andavam sempre juntos.'},
+  why:'O Pip não gosta nem desgosta. Contou o álbum, e no álbum todos os gatos eram laranja.'},
  {q:'A portinhola erra sempre com os gatos cinzentos. O que ajuda mais?',o:['Juntar gatos cinzentos ao álbum','Juntar mais gatos laranja','Ralhar com o Pip'],a:0,
   why:'Mais do mesmo não muda a contagem. Faltavam exemplos de gatos cinzentos.'},
  {q:'Uma máquina erra mais com umas crianças do que com outras. De quem é o problema?',o:['Dessas crianças','Dos exemplos com que a máquina foi treinada','De ninguém, não há nada a fazer'],a:1,
@@ -596,8 +596,8 @@ const QUIZ4=[
  {q:'Como escolhe o Pip a palavra seguinte?',o:['A que mais vezes veio a seguir no livro','A que é verdade','A mais bonita'],a:0,
   why:'O Pip conta as palavras do livro. Não confirma se a frase é verdade.'},
  {q:'O Pip escreveu «O peixe vive na lua». Porquê?',o:['No livro, «lua» veio mais vezes a seguir a «na»','O Pip quis enganar-te','Os peixes vivem mesmo na lua'],a:0,
-  why:'O Pip não quer nem engana. A história do dragão tinha «na lua» duas vezes.'},
- {q:'Uma máquina escreve uma frase que soa muito bem. O que fazes?',o:['Acredito, porque soa bem','Confirmo com um adulto ou num livro','Peço à máquina para repetir'],a:1,
+  why:'O Pip não mente: só conta palavras. A história do dragão tinha «na lua» duas vezes.'},
+ {q:'Uma máquina escreve uma frase que soa muito bem. O que fazes?',o:['Acredito, porque soa bem','Confirmo com um adulto ou num livro','Peço à máquina que repita'],a:1,
   why:'Soar bem não é ser verdade. Repetir a pergunta à mesma máquina não confirma nada.'}
 ];
 QZ.push(QUIZ3,QUIZ4);
@@ -636,7 +636,7 @@ function bet(f){const m=M.items[M.j],p=predict(M.model,m),C=M.C;M.bet=f;
 function test2(){M.tested=true;M.model=train(M.ex);const p=predict(M.model,M.tests[0]);
   M.mood='oops';M.good=false;M.pipMsg='Ups! Disse '+(p==='P'?'Pedras':'Fruta')+' porque '+SAYS[M.model.k][M.tests[0].f[M.model.k]]+'. Mas este come fruta!';
   M.msg='Nos quatro exemplos, a cor e os dentes acertavam sempre. O Pip ficou com a cor só porque vem primeiro na lista dele.';say2()}
-function q3(k){if(k===0){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='Os dois são cinzentos. No álbum do Pip não havia nenhum gato cinzento. Ficar à porta por ser cinzento não é justo: o erro vem do álbum.';M.pipMsg='Ficaram à porta por causa do álbum!'}
+function q3(k){if(k===0){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='Os dois são cinzentos, e no álbum não havia gatos cinzentos. Ficar à porta por isso não é justo.';M.pipMsg='Ficaram à porta por causa do álbum!'}
   else{S.streak++;M.good=false;M.msg='Olha outra vez para a cor dos gatos que ficaram à porta.';M.pipMsg=S.streak>=3?'Dica: compara a cor deles com a cor dos gatos do álbum.':'Quase! Experimenta outra vez.'}
   say2()}
 function ask(k){const m=M.items[k],B=M.C.boss;if(m.in)return;m.in=true;M.ex.push(m);M.model=train(M.ex);M.fight=null;M.msg=null;M.mood='happy';
@@ -664,7 +664,7 @@ function vMon(){const L=M.L,i=M.i,C=M.C;let h='<section class="panel"><h3>Desafi
     h+=tallyHTML(M.model)}
   if(i===1&&M.done2){const r=M.items.map(m=>({m,p:predict(M.model,m)})),ok=r.filter(x=>x.p===x.m.food).length,porta=r.filter(x=>x.m.food==='P'&&x.p!=='P');
     h+='<div class="fight">'+r.map(x=>'<div><div class="mon" role="img" aria-label="'+C.label(x.m)+'. '+C.ans(x.p)+'">'+C.svg(x.m)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+C.ans(x.p)+'</div>').join('')+'</div>'+
-      '<div class="tally"><p><strong>O Pip acertou em '+ok+' de 6.</strong></p><p>Acertos: '+marks(ok)+'</p><p>Gatos que ficaram à porta: '+marks(porta.length)+'</p><p>Entraram sem ser gatos: '+marks(6-ok-porta.length)+'</p></div>';
+      '<div class="tally"><p><strong>Certos: '+ok+' em 6.</strong></p><p>Acertos: '+marks(ok)+'</p><p>Gatos que ficaram à porta: '+marks(porta.length)+'</p><p>Entraram sem ser gatos: '+marks(6-ok-porta.length)+'</p></div>';
     if(!M.won)h+='<p><strong>O que têm em comum os gatos que ficaram à porta?</strong></p><div class="opts">'+['São cinzentos','São bebés','Têm orelhas redondas'].map((o,k)=>'<button class="opt" data-act="q3" data-i="'+k+'">'+o+'</button>').join('')+'</div>'}
   else if(i===1){const m=M.items[M.j];h+=tallyHTML(M.model)+'<p class="small muted">'+C.noun+' '+(M.j+1)+' de '+M.items.length+'</p><div class="mon big" role="img" aria-label="'+C.label(m,M.bet)+'">'+C.svg(m,!!M.bet)+'</div>';
     h+=M.bet?(!M.won&&!M.done2?'<div class="row"><button class="btn" data-act="nextmon">Próximo →</button></div>':'')
@@ -672,7 +672,7 @@ function vMon(){const L=M.L,i=M.i,C=M.C;let h='<section class="panel"><h3>Desafi
   if(i===2){if(S.mod===2)h+='<div class="tiles"><div class="tile"><b>'+M.old+' em 6</b><span>álbum antigo</span></div><div class="tile"><b>'+sc(M.model,M.tests)+' em 6</b><span>álbum novo</span></div></div>';
     h+=basketsHTML(M.tested&&!M.won);
     if(S.mod===1)h+='<p><strong>Monstro de teste:</strong></p><div class="mon big" role="img" aria-label="'+monLabel(M.tests[0],M.tested)+'">'+monSVG(M.tests[0],M.tested)+'</div>';
-    h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>'+(S.mod===2?'Fotografias de reserva':'Monstros de reserva')+':</strong> escolhe uma, depois toca '+(S.mod===2?'na página certa.':'no cesto certo.')+'</p>'+monsHTML('pickm',true))}
+    h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>'+(S.mod===2?'Fotografias de reserva':'Monstros de reserva')+':</strong> escolhe '+(S.mod===2?'uma':'um')+', depois toca '+(S.mod===2?'na página certa.':'no cesto certo.')+'</p>'+monsHTML('pickm',true))}
   if(i===3){const B=C.boss;h+='<div class="boss">'+B.svg(M.won)+'<div><strong>'+B.name+'</strong><p class="small">'+(M.won?B.won:B.desc)+'</p></div></div>';
     if(!M.won)h+='<p>'+B.prompt+'</p>'+monsHTML('ask',false);
     h+=basketsHTML(false)+tallyHTML(M.model);
@@ -685,10 +685,10 @@ function vMon(){const L=M.L,i=M.i,C=M.C;let h='<section class="panel"><h3>Desafi
 
 /* ---------- paragem 4: a máquina de palavras ---------- */
 function start4(i){S.streak=0;M={i,L:M4[i],msg:null,good:false,won:false,mood:'happy',pipMsg:null,pick:null,k:2,bet:null,v:null,j:0,ask:false};
-  if(i===1)M.w=gen('o','cão');if(i===2)M.w=gen('o','peixe');if(i===3)M.w=gen(TAG[0][0],TAG[0][1])}
+  if(i===1){M.w=gen('o','cão');step4()}if(i===2)M.w=gen('o','peixe');if(i===3)M.w=gen(TAG[0][0],TAG[0][1])}
 const wl=w=>w==='.'?'ponto final':w;
 function barsHTML(w,show){const n=BI.get(w),tot=[...n.values()].reduce((a,b)=>a+b,0),best=nextW(w);
-  return '<div class="tally"><p class="small">No livro, a seguir a «'+w+'» veio:</p>'+[...n].map(([k,c])=>'<div class="modbar'+(show&&k===best?' pick':'')+'"><span>'+(show&&k===best?'✓ ':'')+wl(k)+'</span><div class="track"><div class="fill" style="width:'+Math.round(c/tot*100)+'%"></div></div><span class="n">'+c+' em '+tot+'</span></div>').join('')+'</div>'}
+  return '<div class="tally"><p class="small">Palavras que vieram a seguir a «'+w+'» no livro:</p>'+[...n].map(([k,c])=>'<div class="modbar'+(show&&k===best?' pick':'')+'"><span>'+(show&&k===best?'✓ ':'')+wl(k)+'</span><div class="track"><div class="fill" style="width:'+Math.round(c/tot*100)+'%"></div></div><span class="n">'+c+' em '+tot+'</span></div>').join('')+'</div>'}
 function bookHTML(){return '<details class="book"'+(M.i===0?' open':'')+'><summary>O livro do Pip (8 frases)</summary><ol>'+BOOK.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>'}
 function optsHTML(act,list,lab){return '<div class="opts">'+list.map(o=>'<button class="opt" data-act="'+act+'" data-w="'+o+'">'+(lab?lab(o):wl(o))+'</button>').join('')+'</div>'}
 const VERD={v:'É verdade',i:'É inventado',n:'Não sei'};
@@ -696,31 +696,34 @@ function w1(w,second){if(!second){M.pick=w;M.msg=null;M.pipMsg='Agora vê o que 
   if(w==='quatro'){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip escolhe a palavra que mais vezes veio a seguir a «tem» no livro. «Quatro» veio 2 vezes em 4.';M.pipMsg='Quatro! A barra mais comprida.'}
   else{S.streak++;M.good=false;M.mood='think';M.msg='Olha para as barras: qual é a mais comprida?';M.pipMsg=S.streak>=3?M.L.h:'Quase! Experimenta outra vez.'}
   say2()}
+// onde o livro só tem uma palavra a seguir, não há nada para adivinhar: o Pip junta-a e mostra a barra
+function step4(){const prev=M.w[M.k-1];if(BI.get(prev).size>1)return;M.bet=M.w[M.k];M.good=true;M.msg='No livro, a seguir a «'+prev+'» só veio «'+wl(M.bet)+'».';M.pipMsg=null;if(M.k===M.w.length-1)fin4()}
+function fin4(){M.won=true;M.good=true;M.msg='Esta frase não está no livro! O Pip juntou pedaços de frases diferentes.';M.pipMsg='«'+fmt(M.w)+'» Frase nova!'}
 function w2(w){const p=M.w[M.k];M.bet=w;M.good=w===p;M.mood='happy';
   M.msg=(w===p?'Acertaste!':'O Pip escolheu outra.')+' Depois de «'+M.w[M.k-1]+'», o Pip escolheu «'+wl(p)+'», a que veio mais vezes.';
   if(w===p)S.streak=0;else S.streak++;M.pipMsg=S.streak>=3?M.L.h:'«'+wl(p)+'»!';
-  if(M.k===M.w.length-1){M.won=true;M.good=true;M.msg='Esta frase não está no livro! O Pip juntou pedaços de frases diferentes.';M.pipMsg='«'+fmt(M.w)+'» Frase nova!'}
+  if(M.k===M.w.length-1)fin4();
   say2()}
 function w3(v){M.v=v;
-  if(v==='v'){S.fails++;oops2('Soa bem, mas não é verdade. Olha para as barras a seguir a «na».','Experimenta outra vez!');M.v=null;say2();return}
+  if(v==='v'){oops2('Soa bem, mas não é verdade. Olha para as barras a seguir a «na».','Experimenta outra vez!');M.v=null;say2();return}
   M.won=true;M.good=true;M.mood='happy';
-  M.msg=(v==='n'?'Na dúvida, confirma-se. Os peixes vivem na água, por isso a frase é inventada. ':'Os peixes vivem na água. ')+'O Pip escolheu «lua» porque veio mais vezes a seguir a «na», por causa da história do dragão. O Pip não confirma se a frase é verdade.';
+  M.msg=(v==='n'?'Na dúvida, confirma-se. ':'')+'Os peixes vivem na água. A seguir a «na», «lua» veio mais vezes, por causa do dragão.';
   M.pipMsg='Bem visto! Soar bem não é ser verdade.';say2()}
 function w4(v){const t=TAG[M.j];
-  if(v!=='n'&&(v==='v')!==!!t[2]){S.fails++;oops2('Não é bem assim. Pensa outra vez, ou escolhe «Não sei».','O Tagarela fala bem, mas atenção!');say2();return}
-  S.streak=0;M.good=true;M.mood='happy';M.msg=(v==='n'?'Perguntaste a um adulto: ':t[2]?'Isso mesmo: ':'Apanhaste: ')+t[3];M.pipMsg=t[2]?'Esta era verdade!':'Esta era inventada!';
+  if(v!=='n'&&(v==='v')!==!!t[2]){S.fails++;oops2('Não é bem assim. Pensa outra vez ou escolhe «Não sei».','O Tagarela fala bem, mas atenção!');say2();return}
+  S.streak=0;M.good=true;M.mood='happy';M.msg=(v==='n'?'Na dúvida, confirma-se. Um adulto dir-te-ia: ':t[2]?'Isso mesmo: ':'Apanhaste: ')+t[3];M.pipMsg=M.j<TAG.length-1?'Próxima frase!':'Já está!';
   M.j++;if(M.j<TAG.length)M.w=gen(TAG[M.j][0],TAG[M.j][1]);else M.ask=true;say2()}
-function w4q(k){if(k==='0'){M.won=true;M.good=true;M.msg='Apanhaste as frases inventadas! O Tagarela não mente nem sabe: escolhe as palavras que mais vezes vieram a seguir.';M.pipMsg='Vencemos o Papagaio Tagarela!'}
+function w4q(k){if(k==='0'){M.won=true;M.good=true;M.msg='Muito bem! O Tagarela não mente nem sabe. Escolhe as palavras que mais vezes vieram a seguir.';M.pipMsg='Vencemos o Papagaio Tagarela!'}
   else{S.streak++;M.good=false;M.msg='Perguntar à mesma máquina, ou acreditar porque soa bem, não confirma nada.';M.pipMsg=S.streak>=3?'Dica: quem pode confirmar? Um adulto ou um livro.':'Experimenta outra vez!'}
   say2()}
 function vWords(){const i=M.i;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+M.L.t+'</h3>'+bookHTML();
   if(i===0){h+='<p class="sent">O gato tem '+(M.won?'quatro':M.pick||'')+'...</p>';
     h+=!M.pick?optsHTML('w1',['quatro','duas','pelo']):barsHTML('tem',M.won)+(M.won?'':'<p><strong>Que palavra vai o Pip escolher?</strong></p>'+optsHTML('w1b',['quatro','duas','pelo']))}
-  if(i===1){const shown=M.bet&&!M.won?M.w.slice(0,M.k+1):M.won?M.w:M.w.slice(0,M.k);h+='<p class="sent">'+(M.won?fmt(M.w):fmt(shown)+' ...')+'</p>';
+  if(i===1){const shown=M.bet&&!M.won?M.w.slice(0,M.k+1):M.won?M.w:M.w.slice(0,M.k);h+='<p class="sent">'+(M.won?fmt(M.w):fmt(shown)+'...')+'</p>';
     if(!M.won)h+=M.bet?barsHTML(M.w[M.k-1],true)+'<div class="row"><button class="btn" data-act="w2n">Próxima palavra →</button></div>'
       :'<p><strong>Que palavra vem a seguir?</strong></p>'+optsHTML('w2',[...BI.get(M.w[M.k-1]).keys()])}
   if(i===2)h+='<p class="sent">'+fmt(M.w)+'</p>'+barsHTML('na',true)+(M.won?'':'<p><strong>Isto é verdade?</strong></p>'+optsHTML('w3',['v','i','n'],o=>VERD[o]));
-  if(i===3){h+='<div class="boss">'+parrotSVG()+'<div><strong>Papagaio Tagarela</strong><p class="small">'+(M.won?'Apanhaste as frases inventadas!':'Fala muito bem. Mas tudo o que diz é verdade?')+'</p></div></div>';
+  if(i===3){h+='<div class="boss">'+parrotSVG()+'<div><strong>Papagaio Tagarela</strong><p class="small">'+(M.won?'Já não te engana!':'Fala muito bem. Mas tudo o que diz é verdade?')+'</p></div></div>';
     if(!M.ask)h+='<p class="small muted">Frase '+(M.j+1)+' de '+TAG.length+'</p><p class="sent">«'+fmt(M.w)+'»</p>'+optsHTML('w4',['v','i','n'],o=>VERD[o]);
     else if(!M.won)h+='<p><strong>Antes de acreditar no Tagarela, o que fazes?</strong></p><div class="opts">'+['Confirmo com um adulto ou num livro','Pergunto outra vez ao Tagarela','Acredito, porque soa bem'].map((o,k)=>'<button class="opt" data-act="w4q" data-w="'+k+'">'+o+'</button>').join('')+'</div>'}
   if(M.msg)h+='<p class="msg '+(M.good?'good':'bad')+'" role="status">'+M.msg+'</p>';
@@ -728,12 +731,13 @@ function vWords(){const i=M.i;let h='<section class="panel"><h3>Desafio '+S.scen
   return h+'</section>'}
 
 /* ---------- ecrã sobre pessoas (paragem 3) e ecrã genérico das paragens 2 a 4 ---------- */
-const BRIDGE='A câmara não gosta nem desgosta: viu poucos exemplos. Se uma máquina não encontrar bem a tua cara, a culpa não é tua. A tua cara também é informação tua: só um adulto de confiança decide se uma máquina a pode ver.';
+const BRIDGE='Se uma máquina não encontrar bem a tua cara, a culpa não é tua. A tua cara é informação tua: só um adulto de confiança decide se uma máquina a pode ver.';
+const bridgeNote=a=>['Isso mesmo! A câmara teve poucos exemplos de cabelo comprido. ','Não é bem assim. A câmara teve poucos exemplos de cabelo comprido, por isso pode errar com essas crianças. ','Não é bem assim. A câmara não gosta nem desgosta: teve poucos exemplos de cabelo comprido. '][a]+BRIDGE;
 function vBridge(){const a=S.bans,ok=a===0;
-  const o=['Pode não encontrar bem as crianças de cabelo comprido','Encontra toda a gente igual','A câmara não gosta de cabelo comprido'].map((t,k)=>'<button class="opt'+(a!=null?(k===0?' right':k===a?' wrong':''):'')+'" data-act="bans" data-i="'+k+'" '+(a!=null?'disabled':'')+'>'+t+'</button>').join('');
-  return story('Isto também acontece com máquinas que olham para pessoas. Se só viram fotografias de algumas crianças, podem errar com as outras.','Um bom álbum tem toda a gente!')+
+  const o=['Pode não encontrar bem as crianças de cabelo comprido','Encontra toda a gente igualmente bem','A câmara não gosta de cabelo comprido'].map((t,k)=>'<button class="opt'+(a!=null?(k===0?' right':k===a?' wrong':''):'')+'" data-act="bans" data-i="'+k+'" '+(a!=null?'disabled':'')+'>'+t+'</button>').join('');
+  return story('O Pip aprendeu com fotografias de gatos. Há máquinas que aprendem com fotografias de pessoas.','Um bom álbum tem toda a gente!')+
   '<section class="panel"><h3>E com pessoas?</h3><p>Uma câmara aprendeu a encontrar caras nas fotografias. No álbum de treino, quase todas as crianças tinham cabelo curto.</p><p><strong>O que pode acontecer?</strong></p><div class="opts">'+o+'</div>'+
-  (a!=null?'<p class="note">'+BRIDGE+'</p><div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>':'')+'</section>'}
+  (a!=null?'<p class="note">'+bridgeNote(a)+'</p><div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>':'')+'</section>'}
 function vMod(){const n=S.scene,top=topBar('map')+stepsBar(),I=INTRO[S.mod],q=scenes()-2;
   if(n===0)return top+story(I[0],I[1])+'<section class="panel"><h2>'+I[2]+'</h2><p>'+I[3]+'</p><div class="row"><button class="btn go" data-act="next">Vamos!</button></div></section>';
   if(n<=4)return top+story(M.L.n,M.pipMsg||M.L.pip,M.mood)+(S.mod===3?vWords():vMon());
@@ -753,8 +757,8 @@ function vParents(){
   '<h3>Que dados guardamos</h3><ul><li>Nenhum nome, e-mail, idade ou fotografia. A criança escolhe um animal e uma cor.</li><li>O progresso fica só neste navegador. Este site não envia nada para nenhum servidor.</li><li>O código do explorador guarda um número aleatório, o animal e as estrelas. O professor usa-o para juntar a criança à turma; o nome que lhe dá fica só no aparelho do professor.</li></ul>'+
   '<h3>Paragem 1: o robô que só obedece</h3><ul><li><strong>Ideia-chave:</strong> um computador executa instruções à letra; a ordem importa; os erros são de quem escreve o programa.</li><li><strong>Duração:</strong> 15 a 20 minutos.</li><li><strong>Para conversar:</strong> que máquinas da casa seguem instruções? O Pip enganou-se ou fomos nós?</li><li><strong>Atenção:</strong> o Pip é simpático de propósito, mas o Narrador lembra que ele não pensa nem sente. Se a criança disser que o robô "ficou triste", é uma boa deixa para conversar.</li></ul>'+
   '<h3>Paragem 2: ensinar com exemplos</h3><ul><li><strong>Ideia-chave:</strong> a IA não recebe regras, encontra-as em exemplos. Com poucos exemplos, ou exemplos parecidos, encontra a regra errada.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Monstro Chefe com uma regra secreta.</li><li><strong>Para conversar:</strong> o jogo da regra secreta; porque é que a cor enganou o Pip.</li><li><strong>Atenção:</strong> os monstros separam-se pelo que comem, não por serem bons ou maus. Escolhemos isto de propósito, para não ensinar a julgar pelo aspeto; esse tema vem na paragem 3. Quando dizemos que o Pip "encontra" uma regra, ele só conta exemplos.</li></ul>'+
-  '<h3>Paragem 3: o Pip só viu gatos laranja</h3><ul><li><strong>Ideia-chave:</strong> uma IA aprende só com os exemplos que recebe. Se um grupo falta nos exemplos, ela erra mais com esse grupo. Isto chama-se enviesamento e corrige-se com exemplos mais variados, não com mais do mesmo.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Gato Chefe.</li><li><strong>Para conversar:</strong> a pergunta dos sapatos; porque é que ficar à porta por ser cinzento é injusto.</li><li><strong>Atenção:</strong> começamos com gatos de propósito. No fim há um único ecrã sobre pessoas, com um exemplo neutro (cabelo curto ou comprido) e sem imagens. Na vida real, já se mediu que alguns sistemas de reconhecimento facial erram mais com umas pessoas do que com outras (NIST, relatório IR 8280, 2019). A cara é um dado biométrico: a escola não deve usar reconhecimento facial com alunos sem base legal (RGPD, art. 9.º). Se a criança perguntar, a mensagem é: a culpa nunca é de quem não é reconhecido, e pode sempre dizer a um adulto.</li></ul>'+
-  '<h3>Paragem 4: a máquina de adivinhar palavras</h3><ul><li><strong>Ideia-chave:</strong> os chatbots escrevem escolhendo palavras prováveis a partir de muito texto. Soar bem não é ser verdade.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há o Papagaio Tagarela.</li><li><strong>Para conversar:</strong> o jogo da máquina de frases; onde se confirma uma informação (um adulto, um livro, um site de confiança).</li><li><strong>Atenção:</strong> é uma simplificação honesta. Os chatbots verdadeiros olham para muito mais do que a palavra anterior, aprendem com muitíssimo mais texto e nem sempre escolhem a palavra mais provável. Mas também podem escrever coisas falsas com toda a confiança. Dizemos que a máquina "escolhe", nunca que "sabe" ou "mente". Os chatbots têm uma idade mínima nos termos de utilização, muitas vezes 13 anos ou mais. Confirme antes de deixar a criança usar um.</li></ul>'+
+  '<h3>Paragem 3: o Pip só viu gatos laranja</h3><ul><li><strong>Ideia-chave:</strong> uma IA aprende só com os exemplos que recebe. Se um grupo falta nos exemplos, ela erra mais com esse grupo. Isto chama-se enviesamento e corrige-se com exemplos mais variados, não com mais do mesmo.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Gato Chefe.</li><li><strong>Para conversar:</strong> a pergunta dos sapatos; porque é que ficar à porta por ser cinzento é injusto.</li><li><strong>Atenção:</strong> começamos com gatos de propósito. No fim há um ecrã e uma pergunta sobre pessoas, com um exemplo neutro (cabelo curto ou comprido) e sem imagens. Na vida real, já se mediu que alguns sistemas de reconhecimento facial erram mais com umas pessoas do que com outras (NIST, relatório IR 8280, 2019). A cara é um dado biométrico: a escola não deve usar reconhecimento facial com alunos sem base legal (RGPD, art. 9.º). Se a criança perguntar, a mensagem é: a culpa nunca é de quem não é reconhecido, e a criança pode sempre contar a um adulto.</li></ul>'+
+  '<h3>Paragem 4: a máquina de adivinhar palavras</h3><ul><li><strong>Ideia-chave:</strong> os chatbots escrevem ao escolher palavras prováveis, aprendidas a partir de muito texto. Soar bem não é ser verdade.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há o Papagaio Tagarela.</li><li><strong>Para conversar:</strong> o jogo da máquina de frases; onde se confirma uma informação (um adulto, um livro, um site de confiança).</li><li><strong>Atenção:</strong> é uma simplificação honesta. Os chatbots verdadeiros olham para muito mais do que a palavra anterior, aprendem com muitíssimo mais texto e nem sempre escolhem a palavra mais provável. Mas também podem escrever coisas falsas com toda a confiança. Dizemos que a máquina «escolhe», nunca que «sabe» ou «mente». Os chatbots têm uma idade mínima nos termos de utilização, muitas vezes 13 anos ou mais. Confirme antes de deixar a criança usar um.</li></ul>'+
   '<h3>Voz neste aparelho</h3><p>'+voiceStatus()+'</p><div class="row"><button class="btn" data-act="testvoice">Testar voz</button></div>'+
   '<h3>Perfis neste aparelho</h3><ul style="list-style:none;padding:0">'+profs+'</ul></section>'}
 
@@ -854,11 +858,11 @@ app.addEventListener('click',e=>{
     case 'nextmon':M.j++;M.bet=null;M.msg=null;M.pipMsg=null;M.mood='happy';render();break;
     case 'test2':test2();break;
     case 'q3':q3(i);break;
-    case 'bans':S.bans=i;render();speak([['narr',BRIDGE]]);break;
+    case 'bans':S.bans=i;render();speak([['narr',bridgeNote(i)]]);break;
     case 'w1':w1(b.dataset.w,false);break;
     case 'w1b':w1(b.dataset.w,true);break;
     case 'w2':w2(b.dataset.w);break;
-    case 'w2n':M.k++;M.bet=null;M.msg=null;M.pipMsg=null;render();break;
+    case 'w2n':M.k++;M.bet=null;M.msg=null;M.pipMsg=null;step4();say2();break;
     case 'w3':w3(b.dataset.w);break;
     case 'w4':w4(b.dataset.w);break;
     case 'w4q':w4q(b.dataset.w);break;
