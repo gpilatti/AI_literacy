@@ -15,8 +15,8 @@ O site publicado é a fonte da verdade. Os links do claude.ai só abrem com a co
 
 ## Estado atual (dezembro de 2026)
 
-- Pronto: entrada sem dados pessoais, mapa das 7 paragens, paragens 1 e 2 completas, painel do professor, área dos pais, duas vozes (Narrador e Pip).
-- Por fazer: paragens 3 a 7 (aparecem como "Em construção" no mapa). A constante `READY` diz quantas paragens estão prontas; cada uma abre quando a anterior tem pelo menos uma estrela.
+- Pronto: entrada sem dados pessoais, mapa das 7 paragens, paragens 1 a 4 completas, painel do professor, área dos pais, duas vozes (Narrador e Pip).
+- Por fazer: paragens 5 a 7 (aparecem como "Em construção" no mapa). A constante `READY` diz quantas paragens estão prontas; cada uma abre quando a anterior tem pelo menos uma estrela.
 - Publicado no GitHub Pages; cada push para `main` volta a publicar.
 
 ## Como o site está construído
@@ -30,8 +30,10 @@ O site publicado é a fonte da verdade. Os links do claude.ai só abrem com a co
 - Estrelas por paragem: 1 por terminar, +1 por poucos erros, +1 por acertar nas três perguntas. 1 estrela aparece como "Rever" no painel.
 - Vozes: `speechSynthesis` do navegador. Narrador com tom grave e lento, Pip agudo e rápido; se houver duas vozes pt-PT, cada um usa uma.
 - Paragem 2: o "modelo" do Pip está em `train` e `predict` (entre `/* ---------- paragem 2: o modelo` e `/* fim do modelo */`). Para cada característica conta quantos exemplos separa bem e escolhe a melhor; em empate, a primeira pela ordem cor, olhos, antenas, dentes. Os conjuntos de monstros (`D1`, `D2`, `D3`, `BOSS`) foram escolhidos para ensinar uma coisa cada; não os mudes sem correr os testes.
-- Testes: `node tests/codigo.test.js` (sem dependências). Fixa códigos já distribuídos e confirma o que cada conjunto de monstros ensina.
-- Fio narrativo: a criança treina o Pip (paragens 1 a 4), percebe os limites dele (5 e 6) e decide o que ele pode fazer (7). Cada paragem dá um carimbo na caderneta (N de 7); o último desafio de cada paragem é um "chefe" (na paragem 2, o Rocão, o Monstro Chefe).
+- Paragem 3: usa o mesmo `train` e `predict` com animais (`ani`; pistas cor, orelhas em triângulo, quatro patas, cauda comprida). O álbum `A3` só tem gatos laranja, por isso cor e orelhas empatam e ganha a cor; a portinhola deixa gatos cinzentos à porta (3 em 6 em `T3`). Só exemplos diferentes (`R3`) mudam a regra para as orelhas. Chefe: Novelo, o Gato Chefe (`BOSS3`, `BOSST3`). O motor das paragens 2 e 3 é comum (`CFG`, `start2`, `vMon`).
+- Paragem 4: o Pip conta, no livro de 8 frases (`BOOK`), que palavra vem a seguir a cada palavra (`BI`) e escolhe a mais frequente (`nextW`; em empate, a primeira que apareceu). Daí sai «O peixe vive na lua.». Chefe: o Papagaio Tagarela (`TAG`). É uma simplificação honesta, explicada nas notas para pais.
+- Testes: `node tests/codigo.test.js` (sem dependências). Fixa códigos já distribuídos e confirma o que cada conjunto de monstros, de animais e o livro da paragem 4 ensinam.
+- Fio narrativo: a criança treina o Pip (paragens 1 a 4), percebe os limites dele (5 e 6) e decide o que ele pode fazer (7). Cada paragem dá um carimbo na caderneta (N de 7); o último desafio de cada paragem é um "chefe" (paragem 2: Rocão, o Monstro Chefe; paragem 3: Novelo, o Gato Chefe; paragem 4: o Papagaio Tagarela).
 - Áreas de adultos protegidas por uma conta simples (8 × 7 = 56). Não é segurança, é só para afastar as crianças.
 
 ## Decisões tomadas e porquê
@@ -50,8 +52,8 @@ O site publicado é a fonte da verdade. Os links do claude.ai só abrem com a co
 | --- | --- | --- | --- | --- |
 | 1 | O robô que só obedece | O computador faz exatamente o que lhe dizem | Programar o Pip com setas numa grelha 6x6: 4 desafios (um de caça ao erro) e 3 perguntas | Feita |
 | 2 | Ensinar com exemplos | A IA descobre regras a partir de exemplos | Tocar no monstro e no cesto "Come fruta" ou "Come pedras"; o Pip conta os exemplos e mostra a tabela; armadilha dos poucos exemplos; chefe Rocão com regra secreta | Feita |
-| 3 | O Pip só viu gatos laranja | Exemplos maus ou poucos dão IA má e injusta | Dois álbuns de treino lado a lado (desequilibrado e equilibrado) com contador de acertos; fecho com cenário guiado sobre pessoas | Por fazer |
-| 4 | A máquina de adivinhar palavras | Um chatbot escolhe palavras prováveis; soar bem não é ser verdade | Máquina de frases com barras de probabilidade da palavra seguinte e botão "Isto é verdade?" | Por fazer |
+| 3 | O Pip só viu gatos laranja | Exemplos maus ou poucos dão IA má e injusta | Pôr fotografias no álbum (só gatos laranja); a portinhola deixa os gatos cinzentos à porta; juntar exemplos diferentes até 6 em 6; chefe Novelo; ecrã guiado sobre pessoas | Feita |
+| 4 | A máquina de adivinhar palavras | Um chatbot escolhe palavras prováveis; soar bem não é ser verdade | Livro de 8 frases e barras da palavra seguinte; adivinhar a palavra do Pip; «O peixe vive na lua» e "Isto é verdade?"; chefe Papagaio Tagarela | Feita |
 | 5 | Real ou inventado? | A IA cria imagens e textos que parecem reais | 10 rondas "real ou IA" só com animais, objetos e paisagens, nunca pessoas; 3 perguntas antes de acreditar | Por fazer |
 | 6 | Os meus dados são meus | Há informação que nunca se dá a uma máquina | Conversa simulada com o chatbot de um jogo que pede a morada e uma fotografia; semáforo da informação | Por fazer |
 | 7 | Conselho dos Guardiões | A IA ajuda e erra; quem decide somos nós | Cenários com balança de prós e contras e voto "sim / sim com um adulto / não"; diploma de Guardião da IA | Por fazer |
