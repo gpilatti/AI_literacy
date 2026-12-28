@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;te
 h2{font-size:1.6rem} h3{font-size:1.2rem}
 p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .panel{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .btn{border:2px solid var(--ink);background:var(--card);border-radius:14px;padding:11px 18px;font-family:var(--display);font-weight:600;font-size:1.08rem;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -72,7 +72,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .pip .wave{animation:wave 1.6s ease-in-out infinite;transform-origin:16px 62px}
 @keyframes bob{50%{transform:translateY(-3px)}}
 @keyframes wave{0%,60%,100%{transform:rotate(0)}20%{transform:rotate(-24deg)}40%{transform:rotate(8deg)}}
-@media (prefers-reduced-motion:reduce){.pip .body,.pip .wave{animation:none}}
+@media (prefers-reduced-motion:reduce){.pip .body,.pip .wave{animation:none}.book summary::before{transition:none}}
 .bubble{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px 16px;min-width:0;margin-bottom:22px}
 .bubble::before{content:"";position:absolute;left:-11px;bottom:18px;width:18px;height:18px;background:var(--card);border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
 .bubble p{font-size:1.15rem;font-family:var(--display);font-weight:500}
@@ -150,10 +150,10 @@ textarea{width:100%;min-height:110px;font-family:ui-monospace,Menlo,monospace;fo
 .tile b{display:block;font-family:var(--display);font-size:1.8rem;font-variant-numeric:tabular-nums}
 .tile span{font-size:.9rem;color:var(--soft)}
 .modbars{display:flex;flex-direction:column;gap:6px}
-.modbar{display:grid;grid-template-columns:minmax(0,1fr) 120px 64px;gap:10px;align-items:center;font-size:.92rem}
+.modbar{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:center;font-size:.92rem}
 .modbar .track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
 .modbar .fill{height:100%;background:var(--mint)}
-.modbar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.modbar .n{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
 .tablewrap{overflow-x:auto;border:2px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -182,12 +182,21 @@ td.m{text-align:center}
 .boss{display:flex;gap:12px;align-items:center;border:3px solid var(--ink);border-radius:18px;padding:8px 14px;background:var(--narr)}
 .boss svg{width:110px;height:110px;flex:none}
 .boss strong{font-family:var(--display);font-size:1.25rem}
+.sent{font-family:var(--display);font-weight:600;font-size:1.4rem;padding:10px 14px;border:2px dashed var(--ink);border-radius:12px;background:var(--paper)}
+.book{border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.book summary{font-family:var(--display);font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.book summary::-webkit-details-marker{display:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.book summary::before{content:'▸'/'';transition:transform .2s}
+.book[open] summary::before{transform:rotate(90deg)}
+.book ol{margin:4px 0 0;padding-left:24px}
 .fight{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-family:var(--display);font-weight:600}
 </style>
 </head>
 <body>
 
 <div class="wrap" id="app"></div>
+<p id="live" class="sr-only" role="status"></p>
 
 <script>
 (function(){
@@ -222,7 +231,7 @@ const MODS=[
  {t:'Os meus dados são meus',s:'Dados',d:'O semáforo da informação.'},
  {t:'Conselho dos Guardiões',s:'Guardiões',d:'Prós, contras e as nossas regras.'}
 ];
-const READY=2; // paragens já feitas; as outras aparecem como "Em construção"
+const READY=4; // paragens já feitas; as outras aparecem como "Em construção"
 
 /* ---------- código do explorador: 9 caracteres = id (20 bits) + animal (6) + estrelas (14) + controlo (5) ---------- */
 const ALPH='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -254,7 +263,7 @@ function starsHTML(n){let s='';for(let i=0;i<3;i++)s+=i<n?'★':'<span class="of
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- duas vozes: Narrador (calma, grave) e Pip (aguda, rápida) ---------- */
-function voices(){try{const vs=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang));
+function voices(){try{const all=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)),loc=all.filter(v=>v.localService),vs=loc.length?loc:all; // vozes locais primeiro: as remotas enviam o texto para fora do aparelho
   const pt=vs.filter(v=>/^pt[-_]PT/i.test(v.lang)),pool=pt.length?pt:vs;return {narr:pool[0]||null,pip:pool[1]||pool[0]||null,pt:pt.length,all:vs.length}}catch(e){return {narr:null,pip:null,pt:0,all:0}}}
 let UTT=[]; // guardar as falas: o Chrome deixa de falar se o objeto for recolhido da memória
 function speak(parts,force){try{if((!store.voice&&!force)||!window.speechSynthesis)return;const ss=speechSynthesis,V=voices();
@@ -271,7 +280,7 @@ function story(narr,pip,mood){LAST=[['narr',narr],['pip',pip]];
 
 /* ---------- estado ---------- */
 let S={screen:'login',mod:0,cur:null,newA:null,newC:null,code:'',codeErr:false,gateOk:false,gateErr:false,scene:0,fails:0,streak:0,quiz:0,qi:0,answered:false,confirmDel:null,turma:null,tmsg:null};
-const app=document.getElementById('app');
+const app=document.getElementById('app'),live=document.getElementById('live');
 function me(){return store.profiles.find(p=>p.lid===S.cur)}
 function short(){const p=me();return p?nameOf(p.a):''}
 function topBar(back){const p=me();
@@ -288,7 +297,7 @@ function vLogin(){
   (list?'<div class="profiles">'+list+'</div>':'<p class="muted">Ainda não há exploradores neste aparelho.</p>')+
   '<div class="row"><button class="btn go" data-act="new">+ Novo explorador</button><button class="btn" data-act="havecode">Tenho um código</button></div></section>'+
   '<div class="roles"><button class="btn" data-act="teacher">Sou professor</button><button class="btn" data-act="parents">Sou pai ou mãe</button></div>'+
-  '<p class="proto">Protótipo: as paragens 1 e 2 estão prontas. Não pedimos nomes nem e-mails.</p>'}
+  '<p class="proto">Protótipo: as paragens 1 a 4 estão prontas. Não pedimos nomes nem e-mails.</p>'}
 
 function vNew(){
   const an=AV.map((a,i)=>'<button data-act="pickA" data-i="'+i+'" aria-pressed="'+(S.newA===i)+'"><span class="big">'+a.e+'</span>'+a.n+'</button>').join('');
@@ -345,7 +354,7 @@ const QUIZ=[
 const OOPS=['Ups! Não faz mal, errar faz parte de programar. Vamos ver qual foi a seta?','Opa! Os programadores a sério também testam muitas vezes. Tentamos outra vez?','Quase! Respira fundo. Olha para a seta vermelha e pensa para onde eu devia ir.'];
 let G=null;
 function startLevel(i){const L=LEVELS[i];G={i,L,prog:L.p.slice(),pos:L.s.slice(),busy:false,msg:null,cur:-1,err:-1,won:false,mood:'happy',pipMsg:null};S.streak=0}
-function scenes(){return 2+LEVELS.length+1}
+function scenes(){return S.mod===2?8:7} // abertura, 4 desafios, (ecrã sobre pessoas na paragem 3), perguntas, fim
 function stepsBar(){let s='';for(let i=0;i<scenes();i++)s+='<span class="'+(i<=S.scene?'on':'')+'"></span>';return '<div class="steps" aria-label="Passo '+(S.scene+1)+' de '+scenes()+'">'+s+'</div>'}
 
 function vM1(){
@@ -409,7 +418,13 @@ const DONE=[
   jantar:'Pergunta a alguém lá de casa: <strong>que máquinas da nossa casa seguem instruções?</strong> Pensem na máquina de lavar, no micro-ondas, no semáforo da rua.'},
  {n:'Ninguém escreveu a regra para o Pip: ele encontrou-a a contar exemplos. Com poucos exemplos, pode encontrar a regra errada.',
   pip:'Obrigado pelos exemplos, X! Até à próxima paragem!',stamp:'Paragem 2<br>Treino com<br>exemplos',
-  jantar:'Joguem à <strong>regra secreta</strong>. Alguém pensa numa regra. Os outros dizem coisas da casa e essa pessoa só responde «sim» ou «não». Quantos exemplos são precisos para descobrir a regra?'}
+  jantar:'Joguem à <strong>regra secreta</strong>. Alguém pensa numa regra. Os outros dizem coisas da casa e essa pessoa só responde «sim» ou «não». Quantos exemplos são precisos para descobrir a regra?'},
+ {n:'O Pip só aprende com o álbum que lhe damos. Se faltarem exemplos de um grupo, ele erra com esse grupo, e isso é injusto.',
+  pip:'Obrigado pelo álbum novo, X! Agora a portinhola abre para todos os gatos.',stamp:'Paragem 3<br>Álbum<br>para todos',
+  jantar:'Pensem em <strong>sapatos</strong>. Se uma máquina só visse os sapatos lá de casa, que sapatos ia achar que não são sapatos?'},
+ {n:'O Pip escolhe a palavra que mais vezes veio a seguir no livro. Uma frase pode soar bem e não ser verdade.',
+  pip:'Obrigado, X! Antes de acreditar numa frase, confirma.',stamp:'Paragem 4<br>Detetive de<br>frases',
+  jantar:'Joguem à <strong>máquina de frases</strong>. Cada pessoa junta uma palavra à frase, à vez. No fim, a frase é verdade ou inventada?'}
 ];
 function vDone(){
   const p=me(),D=DONE[S.mod];const st=p.p[S.mod];const code=encodeCode(p.id,p.a,p.p);
@@ -476,75 +491,261 @@ function bossSVG(beaten){
   (beaten?'<path d="M42 82 Q60 100 78 82" stroke="#1B2A4A" stroke-width="4" fill="none" stroke-linecap="round"/>'
    :'<path d="M36 80 Q60 106 84 80 Z" fill="#1B2A4A"/><path d="M40 81 L45 89 L50 81 L55 89 L60 81 L65 89 L70 81 L75 89 L80 81" fill="#fff"/>')+'</svg>'}
 
+/* ---------- paragem 3: animais (o mesmo modelo, com outra pergunta: é um gato?) ---------- */
+// f=[cor (0 cinzento, 1 laranja), orelhas em triângulo, quatro patas, cauda comprida]; 'G' gato passa a 'P' (positivo) para usar train e predict
+const ani=s=>({f:[...s.slice(0,4)].map(Number),food:s[4]==='G'?'P':'F'});
+const A3='1111G 1111G 1111G 1111G 0011N 0010N 0000N 0011N'.split(' ');
+const T3='0111G 1111G 1011N 0000N 0111G 0010N'.split(' ');
+const R3='1111G 0011N 0111G 1000N 1111G 1010N'.split(' ');
+const BOSS3='1111G 0011N 1111G 0000N 0111G 1011N 1000N 0010N'.split(' '),BOSST3='0111G 1011N 1111G 0000N 1000N 0111G'.split(' ');
+/* fim do modelo 3 */
+
+/* ---------- paragem 4: a máquina de adivinhar palavras (contar que palavra vem a seguir) ---------- */
+const BOOK=['O gato tem quatro patas.','A vaca tem quatro patas.','A galinha tem duas patas.','O cão tem pelo macio.','O peixe vive na água.','O dragão vive na lua.','O dragão dança na lua.','A vaca dá leite.'];
+const words=s=>s.toLowerCase().replace('.',' .').split(' ');
+const BI=new Map(); // palavra -> Map(palavra seguinte -> vezes), pela ordem em que aparece no livro
+BOOK.forEach(s=>{const w=words(s);for(let i=0;i<w.length-1;i++){if(!BI.has(w[i]))BI.set(w[i],new Map());const n=BI.get(w[i]);n.set(w[i+1],(n.get(w[i+1])||0)+1)}});
+function nextW(w){let best=null,bn=0;for(const [k,n] of BI.get(w)||[])if(n>bn){best=k;bn=n}return best} // empate: a que aparece primeiro no livro
+function gen(a,b){const out=[a,b];while(out[out.length-1]!=='.'&&out.length<12)out.push(nextW(out[out.length-1]));return out}
+const fmt=w=>{const s=w.join(' ').replace(' .','.');return s[0].toUpperCase()+s.slice(1)};
+/* fim do modelo 4 */
+
+/* ---------- configuração das paragens com álbum (2 e 3) ---------- */
+const COLW=m=>m.f[0]?'laranja':(sp(m)==='galinha'?'cinzenta':'cinzento');
+const sp=m=>({'111':'gato','011':'cão','010':'coelho','000':'galinha'})[m.f.slice(1).join('')]||'animal';
+function aniInner(m){const c=m.f[0]?'#F08A24':'#9AA3B2',s=sp(m),st=' stroke="var(--ink)" stroke-width="2.5"';
+  if(s==='galinha')return '<path d="M74 54 l12 -10 l-2 14 z" fill="'+c+'"'+st+'/><ellipse cx="56" cy="62" rx="24" ry="18" fill="'+c+'"'+st+'/>'+
+    '<path d="M52 80 v14 M62 80 v14" stroke="var(--ink)" stroke-width="3"/><circle cx="34" cy="42" r="12" fill="'+c+'"'+st+'/>'+
+    '<path d="M28 31 q3 -8 6 0 q3 -8 6 0" fill="#E04B3A"'+st+'/><path d="M22 42 l-10 3 l10 4 z" fill="var(--sun)"'+st+'/><circle cx="31" cy="40" r="2.5" fill="#1B2A4A"/>';
+  let h='';
+  if(s==='gato')h+='<path d="M76 64 q22 -4 14 -30" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M76 64 q22 -4 14 -30" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>';
+  if(s==='cão')h+='<path d="M76 62 q16 -2 16 -20" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><path d="M76 62 q16 -2 16 -20" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>';
+  if(s==='coelho')h+='<circle cx="78" cy="62" r="6" fill="#fff"'+st+'/>';
+  h+='<ellipse cx="54" cy="68" rx="26" ry="15" fill="'+c+'"'+st+'/><path d="M36 80 v14 M44 80 v14 M64 80 v14 M72 80 v14" stroke="var(--ink)" stroke-width="3.5"/>';
+  if(s==='gato')h+='<path d="M18 38 l4 -16 l10 10 z M32 32 l10 -10 l2 16 z" fill="'+c+'"'+st+' stroke-linejoin="round"/>';
+  if(s==='coelho')h+='<ellipse cx="24" cy="18" rx="5" ry="14" fill="'+c+'"'+st+'/><ellipse cx="36" cy="18" rx="5" ry="14" fill="'+c+'"'+st+'/>';
+  h+='<circle cx="30" cy="44" r="14" fill="'+c+'"'+st+'/><circle cx="25" cy="42" r="2.5" fill="#1B2A4A"/><circle cx="35" cy="42" r="2.5" fill="#1B2A4A"/><circle cx="30" cy="49" r="2" fill="#1B2A4A"/>';
+  if(s==='cão')h+='<ellipse cx="17" cy="46" rx="5" ry="10" fill="#6B5040"'+st+'/><ellipse cx="43" cy="46" rx="5" ry="10" fill="#6B5040"'+st+'/>';
+  if(s==='gato')h+='<path d="M14 48 l10 1 M14 53 l10 -2 M46 48 l-10 1 M46 53 l-10 -2" stroke="var(--ink)" stroke-width="1.2"/>';
+  return h}
+function aniSVG(m){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+aniInner(m)+'</svg>'}
+const aniLabel=m=>sp(m)[0].toUpperCase()+sp(m).slice(1)+' '+COLW(m);
+function noveloSVG(){return '<svg viewBox="0 0 100 100" aria-hidden="true">'+aniInner(ani('0111G'))+'<path d="M18 20 l4 -12 l6 8 l4 -10 l4 10 l6 -8 l2 12 z" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
+function parrotSVG(){return '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 22 l6 -14 l8 10 l6 -12 l6 12 l8 -10 l4 14 z" fill="var(--sun)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>'+
+  '<path d="M62 116 q-8 -30 -6 -40" stroke="var(--ink)" stroke-width="10" stroke-linecap="round"/><path d="M62 116 q-8 -30 -6 -40" stroke="#E04B3A" stroke-width="6" stroke-linecap="round"/>'+
+  '<ellipse cx="60" cy="64" rx="30" ry="36" fill="#1F9E86" stroke="var(--ink)" stroke-width="3"/><ellipse cx="74" cy="70" rx="12" ry="20" fill="#3B7DDD" stroke="var(--ink)" stroke-width="2.5"/>'+
+  '<circle cx="50" cy="44" r="9" fill="#fff" stroke="var(--ink)" stroke-width="2.5"/><circle cx="48" cy="45" r="4" fill="#1B2A4A"/>'+
+  '<path d="M34 50 q-16 4 -10 18 q8 -4 12 -10 z" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/></svg>'}
+
+const CFG={
+ 1:{feat:FEAT,parts:PARTS,svg:monSVG,label:monLabel,icon:foodSVG,mk:mon,noun:'Monstro',min:3,askQ:true,
+  say:(k,v)=>SAYS[k][v],rule:(md,m)=>'se o monstro '+SAYS[md.k][md.pv]+', diz pedras',
+  page:f=>'Come '+(f==='F'?'fruta':'pedras'),pageAria:f=>'Cesto: come '+(f==='F'?'fruta':'pedras'),unit:['monstro','monstros'],
+  ans:p=>p==='P'?'Pedras':'Fruta',betTxt:['Fruta','Pedras'],betQ:'O Pip vai dizer...',
+  wrong:m=>['Este monstro segura '+(m.food==='F'?'uma maçã':'uma pedra')+'.','Quase! Vai para o cesto '+(m.food==='F'?'da fruta.':'das pedras.')],
+  trained:md=>['Ninguém deu uma regra ao Pip. Ele seguiu uma instrução: contar os exemplos e procurar o que se repete.','Contei! Se o monstro '+SAYS[md.k][md.pv]+', digo pedras.'],
+  betSay:(p,m,md)=>(p==='P'?'Pedras':'Fruta')+', porque '+SAYS[md.k][m.f[md.k]]+'!',
+  betTruth:(p,m)=>' Este monstro come mesmo '+(m.food==='F'?'fruta.':'pedras.'),
+  d3ok:md=>['Nos poucos exemplos, a cor acertava por acaso. Um exemplo diferente mudou a contagem do Pip.','Fruta! Agora a minha regra olha para '+PARTS[md.k]+'.'],
+  d3no:['O Pip voltou a contar e ainda diz Pedras. Experimenta outro monstro.','Continuo a dizer Pedras. Este exemplo é parecido com os outros.'],
+  boss:{name:'Rocão, o Monstro Chefe',svg:bossSVG,desc:'Tem uma regra secreta sobre o que os monstros comem.',won:'Descobriste a regra! O Rocão deixa-te passar.',
+   prompt:'Toca num monstro para perguntar ao Rocão o que esse monstro come:',btn:'Desafiar o Rocão',need:'Precisas de três exemplos ou mais, com fruta e com pedras.',
+   them:'Os três monstros do Rocão:',askAria:'. Toca para perguntar ao Rocão o que come',tests:BOSST,
+   ask:(n,both)=>n<3?'Mais um! Precisamos de mais exemplos.':!both?'Todos comem o mesmo. Toca num monstro que coma outra coisa!':'Já temos '+n+' exemplos. Desafiamos o Rocão?',
+   win:['O Pip acertou nos três! Com exemplos diferentes, encontrou a regra secreta: quem tem antenas come pedras.','Vencemos o Monstro Chefe! Obrigado pelos exemplos!'],
+   lose:(bad,n,md)=>['O Pip errou '+bad+' de '+n+'. Com estes exemplos, a regra que o Pip encontrou foi: se o monstro '+SAYS[md.k][md.pv]+', diz pedras.','O Rocão ganhou esta ronda! Toca em mais monstros dele e tentamos outra vez.']},
+  sets:[D1,D2,D3,D3R,[D3T],BOSS]},
+ 2:{feat:['Cor','Orelhas','Patas','Cauda'],parts:['a cor','as orelhas','as patas','a cauda'],svg:aniSVG,label:aniLabel,icon:()=>'',mk:ani,noun:'Animal',min:4,askQ:false,
+  say:(k,v,m)=>k===0?'é '+(v?'laranja':(m&&sp(m)==='galinha'?'cinzenta':'cinzento')):[[],['não tem orelhas em triângulo','tem orelhas em triângulo'],['tem duas patas','tem quatro patas'],['tem cauda curta','tem cauda comprida']][k][v],
+  rule:md=>'se o animal '+(md.k===0?'é '+(md.pv?'laranja':'cinzento'):CFG[2].say(md.k,md.pv))+', abre a portinhola',
+  page:f=>f==='P'?'Gato':'Não é gato',pageAria:f=>'Página '+(f==='P'?'Gato':'Não é gato'),unit:['fotografia','fotografias'],
+  ans:p=>p==='P'?'Abre':'Fechada',betTxt:['Fica fechada','Abre'],betQ:'O Pip vai abrir a portinhola?',
+  wrong:m=>['Este animal é '+(sp(m)==='galinha'?'uma galinha':'um '+sp(m))+'.','Quase! Experimenta a outra página.'],
+  trained:md=>[md.k===0?'No álbum, todos os gatos são laranja. Por isso a cor acerta sempre, e o Pip ficou com ela.':'O Pip contou o álbum e ficou com '+CFG[2].parts[md.k]+'.','Regra nova: '+CFG[2].rule(md).replace('abre a portinhola','abro')+'!'],
+  betSay:(p,m,md)=>(p==='P'?'Abro':'Não abro')+', porque '+CFG[2].say(md.k,m.f[md.k],m)+'!',
+  betTruth:(p,m)=>' '+(m.food==='P'?(p==='P'?'Era mesmo um gato.':'Era um gato e ficou à porta.'):(p==='P'?'Não era um gato e entrou.':'Não era um gato.')),
+  d3ok:()=>['Um exemplo diferente mudou a contagem. Agora a pista do Pip são as orelhas. Acerta nos 6.','Seis em seis! Todos os gatos entram!'],
+  d3no:['O contador não mexeu. Este exemplo é parecido com os que o Pip já tinha.','Mais um igual! Experimenta um diferente.'],
+  boss:{name:'Novelo, o Gato Chefe',svg:noveloSVG,desc:'Vai trazer seis amigos de várias cores à portinhola.',won:'Entraram todos os gatos! O Novelo agradece.',
+   prompt:'Toca nos animais para os juntar ao álbum novo:',btn:'Chamar o Novelo',need:'Precisas de quatro fotografias ou mais, com gatos e com outros animais.',
+   them:'Os amigos do Novelo:',askAria:'. Toca para juntar ao álbum',tests:BOSST3,
+   ask:(n,both)=>n<4?'Mais uma fotografia! Precisamos de mais exemplos.':!both?'Junta gatos e animais que não são gatos!':'Já temos '+n+' fotografias. Chamamos o Novelo?',
+   win:['O Pip acertou nos seis! Com gatos de várias cores no álbum, a pista passou a ser as orelhas.','O Novelo e os amigos entraram todos!'],
+   lose:(bad,n,md)=>['Certos: '+(n-bad)+' em '+n+'. Com este álbum, a regra foi: '+CFG[2].rule(md)+'.','Ainda ficaram gatos à porta! Junta mais animais e tentamos outra vez.']},
+  sets:[A3,T3,A3,R3,T3,BOSS3]}
+};
+const M3=[
+ {t:'O álbum do Pip',n:'Cada fotografia mostra um animal. Põe-na na página certa do álbum.',pip:'Toca numa fotografia e depois numa página!',h:'Os gatos vão para a página «Gato». Os cães, os coelhos e as galinhas vão para «Não é gato».'},
+ {t:'A noite da portinhola',n:'Chegam seis animais à portinhola. O Pip vai abrir ou não?',pip:'Aposta: abro ou não abro?',h:'Eu só olho para a cor. Laranja, abro. Cinzento, não abro.'},
+ {t:'Um álbum melhor',n:'Junta fotografias ao álbum e vê o contador. Tenta chegar a 6 em 6.',pip:'Que fotografia juntamos primeiro?',h:'Procura um gato que não seja laranja. Ou um animal laranja que não seja gato.'},
+ {t:'O Gato Chefe',n:'O Novelo, o Gato Chefe, vai trazer seis amigos de várias cores. Toca nos animais para fazer um álbum novo.',pip:'Quando o álbum estiver pronto, chamamos o Novelo!',h:'Junta gatos laranja e gatos cinzentos. Junta também animais laranja que não são gatos.'}
+];
+const M4=[
+ {t:'A palavra seguinte',n:'Completa a frase «O gato tem...». Escolhe uma palavra.',pip:'Depois mostro-te o que contei no livro!',h:'O Pip escolhe sempre a barra mais comprida.'},
+ {t:'O Pip escreve sozinho',n:'O Pip vai escrever uma frase a começar por «O cão». Quando houver escolha, adivinha a palavra antes dele.',pip:'Uma palavra de cada vez!',h:'Conta quantas vezes cada palavra veio a seguir. O Pip escolhe a que veio mais vezes.'},
+ {t:'Isto é verdade?',n:'O Pip escreveu uma frase nova. Carrega num botão: é verdade, é inventado ou não sabes?',pip:'Frase pronta! Soa bem, não soa?',h:'Onde vivem os peixes? Pensa num aquário.'},
+ {t:'O Papagaio Tagarela',n:'O Papagaio Tagarela é uma máquina de falar, como o Pip. Usa o mesmo livro e diz quatro frases: apanha as inventadas!',pip:'Fala muito bem, mas atenção!',h:'As galinhas têm duas patas, e os dragões são das histórias. Se não tiveres a certeza, escolhe «Não sei».'}
+];
+const TAG=[['o','gato',1,'os gatos têm quatro patas.'],['a','galinha',0,'as galinhas têm duas patas. «Quatro» veio mais vezes a seguir a «tem».'],['o','cão',1,'os cães têm quatro patas.'],['o','dragão',0,'os dragões são das histórias. Esta frase veio da parte inventada do livro.']];
+const QUIZ3=[
+ {q:'Porque é que o Pip deixou gatos cinzentos à porta?',o:['No álbum, todos os gatos eram laranja','O Pip não gosta de gatos cinzentos','Os gatos cinzentos chegaram tarde'],a:0,
+  why:'O Pip não gosta nem desgosta. Contou o álbum, e no álbum todos os gatos eram laranja.'},
+ {q:'A portinhola erra sempre com os gatos cinzentos. O que ajuda mais?',o:['Juntar gatos cinzentos ao álbum','Juntar mais gatos laranja','Ralhar com o Pip'],a:0,
+  why:'Mais do mesmo não muda a contagem. Faltavam exemplos de gatos cinzentos.'},
+ {q:'Uma máquina erra mais com umas crianças do que com outras. De quem é o problema?',o:['Dessas crianças','Dos exemplos com que a máquina foi treinada','De ninguém, não há nada a fazer'],a:1,
+  why:'A culpa nunca é de quem a máquina não reconhece. Quem a treina pode juntar exemplos de toda a gente.'}
+];
+const QUIZ4=[
+ {q:'Como escolhe o Pip a palavra seguinte?',o:['A que mais vezes veio a seguir no livro','A que é verdade','A mais bonita'],a:0,
+  why:'O Pip conta as palavras do livro. Não confirma se a frase é verdade.'},
+ {q:'O Pip escreveu «O peixe vive na lua». Porquê?',o:['No livro, «lua» veio mais vezes a seguir a «na»','O Pip quis enganar-te','Os peixes vivem mesmo na lua'],a:0,
+  why:'O Pip não mente: só conta palavras. A história do dragão tinha «na lua» duas vezes.'},
+ {q:'Uma máquina escreve uma frase que soa muito bem. O que fazes?',o:['Acredito, porque soa bem','Confirmo com um adulto ou num livro','Peço à máquina que repita'],a:1,
+  why:'Soar bem não é ser verdade. Repetir a pergunta à mesma máquina não confirma nada.'}
+];
+QZ.push(QUIZ3,QUIZ4);
+const INTRO={
+ 1:['Na paragem 1, deste setas ao Pip, passo a passo. Hoje não há setas: vais ensiná-lo só com exemplos.','Vamos ao planeta dos monstros! Uns comem fruta, outros comem pedras.','Paragem 2: Ensinar com exemplos','São quatro desafios com monstros. O último é o Monstro Chefe! No fim, há três perguntas.'],
+ 2:['Esta casa tem uma portinhola só para gatos. O Pip vai abri-la para os gatos e deixá-la fechada para os outros animais.','Primeiro, um álbum de fotografias! Vamos fazê-lo juntos.','Paragem 3: O Pip só viu gatos laranja','São quatro desafios com animais. O último é o Gato Chefe! No fim, há três perguntas.'],
+ 3:['Há máquinas que escrevem frases e respondem a perguntas. Hoje vais ver como escolhem cada palavra.','Tenho um livro com oito frases! Vamos contar palavras?','Paragem 4: A máquina de adivinhar palavras','São quatro desafios com frases. O último é o Papagaio Tagarela! No fim, há três perguntas.']
+};
+
+/* ---------- motor das paragens com álbum ---------- */
 let M=null;
-function start2(i){const L=M2[i];S.streak=0;
-  M={i,L,sel:-1,ex:[],items:[],model:null,msg:null,good:false,won:false,mood:'happy',pipMsg:null,j:0,bet:null,tested:false,fight:null};
-  if(i===0)M.items=D1.map(mon);
-  if(i===1){M.model=train(D1.map(mon));M.items=D2.map(mon)}
-  if(i===2){M.ex=D3.map(mon);M.test=mon(D3T);M.items=D3R.map(mon)}
-  if(i===3)M.items=BOSS.map(mon)}
-function say2(){render();const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'});speak([['narr',M.msg],['pip',M.pipMsg]])}
+const sc=(md,l)=>l.filter(m=>predict(md,m)===m.food).length;
+function start2(i){const C=CFG[S.mod],L=(S.mod===2?M3:M2)[i],T=C.sets.map(s=>s.map(C.mk));S.streak=0;
+  M={i,L,C,sel:-1,ex:[],items:[],model:null,msg:null,good:false,won:false,mood:'happy',pipMsg:null,j:0,bet:null,tested:false,fight:null,lost:false,done2:false};
+  if(i===0)M.items=T[0];
+  if(i===1){M.model=train(T[0]);M.items=T[1]}
+  if(i===2){M.ex=T[2];M.items=T[3];M.tests=T[4];if(S.mod===2){M.tested=true;M.model=train(M.ex);M.old=sc(M.model,M.tests)}}
+  if(i===3)M.items=T[5]}
+function say2(){render();live.textContent=M.msg||'';const m=app.querySelector('.msg');if(m)m.scrollIntoView({block:'nearest'});speak([['narr',M.msg],['pip',M.pipMsg]])}
 function oops2(t,h){S.streak++;M.mood='oops';M.good=false;M.msg=t;M.pipMsg=S.streak>=3?M.L.h:h}
-function drop(f){const m=M.items[M.sel];
-  if(!m){M.msg='Primeiro toca num monstro.';M.good=false;render();return}
-  if(f!==m.food){S.fails++;oops2('Este monstro segura '+(m.food==='F'?'uma maçã':'uma pedra')+'.','Quase! Vai para o cesto '+(m.food==='F'?'da fruta.':'das pedras.'));say2();return}
+function drop(f){const m=M.items[M.sel],C=M.C;
+  if(!m){M.msg='Primeiro toca '+(S.mod===2?'numa fotografia.':'num monstro.');M.good=false;render();return}
+  if(f!==m.food){S.fails++;const w=C.wrong(m);oops2(w[0],w[1]);say2();return}
   m.in=true;M.ex.push(m);M.sel=-1;M.mood='happy';M.msg=null;M.pipMsg='Boa! Mais um exemplo.';
   if(M.i===2){M.model=train(M.ex);
-    if(predict(M.model,M.test)==='F'){S.streak=0;M.won=true;M.good=true;M.msg='Nos poucos exemplos, a cor acertava por acaso. Um exemplo diferente mudou a contagem do Pip.';M.pipMsg='Fruta! Agora a minha regra olha para '+PARTS[M.model.k]+'.'}
-    else oops2('O Pip voltou a contar e ainda diz Pedras. Experimenta outro monstro.','Continuo a dizer Pedras. Este exemplo é parecido com os outros.')}
+    if(sc(M.model,M.tests)===M.tests.length){S.streak=0;M.won=true;M.good=true;[M.msg,M.pipMsg]=C.d3ok(M.model)}
+    else oops2(C.d3no[0],C.d3no[1])}
   else S.streak=0;
   say2()}
-function bet(f){const m=M.items[M.j],p=predict(M.model,m);M.bet=f;
-  M.pipMsg=(p==='P'?'Pedras':'Fruta')+', porque '+SAYS[M.model.k][m.f[M.model.k]]+'!';
-  M.good=f===p;M.msg=(f===p?'Acertaste no que o Pip ia dizer!':'O Pip olhou só para '+PARTS[M.model.k]+'.')+' Este monstro come mesmo '+(m.food==='F'?'fruta.':'pedras.');
+function bet(f){const m=M.items[M.j],p=predict(M.model,m),C=M.C;M.bet=f;
+  M.pipMsg=C.betSay(p,m,M.model);
+  M.good=f===p;M.msg=(f===p?'Acertaste na aposta!':'O Pip olhou só para '+C.parts[M.model.k]+'.')+C.betTruth(p,m);
   if(f===p)S.streak=0;else{S.streak++;if(S.streak>=3)M.pipMsg+=' '+M.L.h}
-  if(M.j===M.items.length-1){M.won=true;M.msg='O Pip usou a regra em monstros que nunca viu. É isto que uma IA faz.'}
+  if(M.j===M.items.length-1){if(S.mod===2){M.done2=true;M.good=true;M.msg='Acabou a noite. Vê os seis animais e o que o Pip fez com cada um.'}else{M.won=true;M.msg='O Pip usou a regra em monstros que nunca viu. É isto que uma IA faz.'}}
   say2()}
-function test2(){M.tested=true;M.model=train(M.ex);const p=predict(M.model,M.test);
-  M.mood='oops';M.good=false;M.pipMsg='Ups! Disse '+(p==='P'?'Pedras':'Fruta')+' porque '+SAYS[M.model.k][M.test.f[M.model.k]]+'. Mas este come fruta!';
+function test2(){M.tested=true;M.model=train(M.ex);const p=predict(M.model,M.tests[0]);
+  M.mood='oops';M.good=false;M.pipMsg='Ups! Disse '+(p==='P'?'Pedras':'Fruta')+' porque '+SAYS[M.model.k][M.tests[0].f[M.model.k]]+'. Mas este come fruta!';
   M.msg='Nos quatro exemplos, a cor e os dentes acertavam sempre. O Pip ficou com a cor só porque vem primeiro na lista dele.';say2()}
-function ask(k){const m=M.items[k];if(m.in)return;m.in=true;M.ex.push(m);M.model=train(M.ex);M.fight=null;M.msg=null;M.mood='happy';
+function q3(k){if(k===0){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='Os dois são cinzentos, e no álbum não havia gatos cinzentos. Ficar à porta por isso não é justo.';M.pipMsg='Ficaram à porta por causa do álbum!'}
+  else{S.streak++;M.good=false;M.msg='Olha outra vez para a cor dos gatos que ficaram à porta.';M.pipMsg=S.streak>=3?'Dica: compara a cor deles com a cor dos gatos do álbum.':'Quase! Experimenta outra vez.'}
+  say2()}
+function ask(k){const m=M.items[k],B=M.C.boss;if(m.in)return;m.in=true;M.ex.push(m);M.model=train(M.ex);M.fight=null;M.msg=null;M.mood='happy';
   const both=M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
-  M.pipMsg=M.ex.length<3?'Mais um! Precisamos de mais exemplos.':!both?'Todos comem o mesmo. Toca num monstro que coma outra coisa!':'Já temos '+M.ex.length+' exemplos. Desafiamos o Rocão?';
-  render();speak([['pip',M.pipMsg]])}
-function boss(){M.fight=BOSST.map(mon).map(m=>({m,p:predict(M.model,m)}));const bad=M.fight.filter(x=>x.p!==x.m.food).length;
-  if(!bad){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip acertou nos três! Com exemplos diferentes, encontrou a regra secreta: quem tem antenas come pedras.';M.pipMsg='Vencemos o Monstro Chefe! Obrigado pelos exemplos!'}
+  M.pipMsg=B.ask(M.ex.length,both);render();speak([['pip',M.pipMsg]])}
+function boss(){const B=M.C.boss,T=B.tests.map(M.C.mk);M.fight=T.map(m=>({m,p:predict(M.model,m)}));const bad=M.fight.filter(x=>x.p!==x.m.food).length;
+  if(!bad){S.streak=0;M.won=true;M.good=true;M.mood='happy';[M.msg,M.pipMsg]=B.win}
   else{if(M.lost)S.fails++;M.lost=true; // a 1.ª derrota faz parte da lição, não tira estrelas
-    oops2('O Pip errou '+bad+' de 3. Com estes exemplos, a regra que o Pip encontrou foi: se o monstro '+SAYS[M.model.k][M.model.pv]+', diz pedras.','O Rocão ganhou esta ronda! Toca em mais monstros dele e tentamos outra vez.')}
+    const l=B.lose(bad,T.length,M.model);oops2(l[0],l[1])}
   say2()}
 
-function tallyHTML(md){if(!md)return '';
-  return '<div class="tally"><p class="small">Para cada pista, o Pip contou em quantos exemplos ela acerta:</p>'+FEAT.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
+function tallyHTML(md){if(!md)return '';const C=M.C;
+  return '<div class="tally"><p class="small">Para cada pista, o Pip contou em quantos exemplos ela acerta:</p>'+C.feat.map((n,k)=>{const pct=md.tot?Math.round(md.acc[k]/md.tot*100):0;
     return '<div class="modbar'+(k===md.k?' pick':'')+'"><span>'+(k===md.k?'✓ ':'')+n+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="n">'+md.acc[k]+' em '+md.tot+'</span></div>'}).join('')+
-  '<p class="small"><strong>Regra do Pip:</strong> se o monstro '+SAYS[md.k][md.pv]+', diz pedras.</p></div>'}
-function basketsHTML(live){
-  return '<div class="baskets">'+['F','P'].map(f=>{const tag=live?'button':'div',in_=M.ex.filter(m=>m.food===f).map(m=>monSVG(m,true)).join('');
-    return '<'+tag+' class="basket"'+(live?' data-act="drop" data-b="'+f+'"':' role="img"')+' aria-label="Cesto: come '+(f==='F'?'fruta':'pedras')+', '+((n=>n===1?'1 monstro':n+' monstros')(M.ex.filter(m=>m.food===f).length))+'">'+foodSVG(f)+'<span>Come '+(f==='F'?'fruta':'pedras')+'</span><span class="in">'+in_+'</span></'+tag+'>'}).join('')+'</div>'}
-function monsHTML(act,food){const list=M.items.map((m,k)=>m.in?'':'<button class="mon" data-act="'+act+'" data-i="'+k+'" aria-pressed="'+(M.sel===k)+'" aria-label="'+monLabel(m,food)+(act==='ask'?'. Toca para perguntar ao Rocão o que come':'')+'">'+monSVG(m,food)+(act==='ask'?'<span class="q" aria-hidden="true">?</span>':'')+'</button>').join('');
+  '<p class="small"><strong>Regra do Pip:</strong> '+C.rule(md)+'.</p></div>'}
+function basketsHTML(live){const C=M.C;
+  return '<div class="baskets">'+['F','P'].map(f=>{const tag=live?'button':'div',n=M.ex.filter(m=>m.food===f).length,in_=M.ex.filter(m=>m.food===f).map(m=>C.svg(m,true)).join('');
+    return '<'+tag+' class="basket"'+(live?' data-act="drop" data-b="'+f+'"':' role="img"')+' aria-label="'+C.pageAria(f)+', '+(n===1?'1 '+C.unit[0]:n+' '+C.unit[1])+'">'+C.icon(f)+'<span>'+C.page(f)+'</span><span class="in">'+in_+'</span></'+tag+'>'}).join('')+'</div>'}
+function monsHTML(act,food){const C=M.C,list=M.items.map((m,k)=>m.in?'':'<button class="mon" data-act="'+act+'" data-i="'+k+'" aria-pressed="'+(M.sel===k)+'" aria-label="'+C.label(m,food)+(act==='ask'?C.boss.askAria:'')+'">'+C.svg(m,food)+(act==='ask'&&C.askQ?'<span class="q" aria-hidden="true">?</span>':'')+'</button>').join('');
   return list?'<div class="mons">'+list+'</div>':''}
-function vMon(){const L=M.L,i=M.i;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+L.t+'</h3>';
+function marks(n){return '<span aria-hidden="true">'+'|'.repeat(n)+'</span> ('+n+')'}
+function vMon(){const L=M.L,i=M.i,C=M.C;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+L.t+'</h3>';
   if(i===0){h+=monsHTML('pickm',true)+basketsHTML(!M.won);
     if(M.ex.length===M.items.length&&!M.model)h+='<div class="row"><button class="btn go" data-act="train">Treinar o Pip</button></div>';
     h+=tallyHTML(M.model)}
-  if(i===1){const m=M.items[M.j];h+=tallyHTML(M.model)+'<p class="small muted">Monstro '+(M.j+1)+' de '+M.items.length+'</p><div class="mon big" role="img" aria-label="'+monLabel(m,M.bet)+'">'+monSVG(m,!!M.bet)+'</div>';
-    h+=M.bet?(!M.won?'<div class="row"><button class="btn" data-act="nextmon">Próximo monstro →</button></div>':'')
-      :'<p>O Pip vai dizer...</p><div class="baskets"><button class="basket" data-act="bet" data-b="F">'+foodSVG('F')+'<span>Fruta</span></button><button class="basket" data-act="bet" data-b="P">'+foodSVG('P')+'<span>Pedras</span></button></div>'}
-  if(i===2){h+=basketsHTML(M.tested&&!M.won)+'<p><strong>Monstro de teste:</strong></p><div class="mon big" role="img" aria-label="'+monLabel(M.test,M.tested)+'">'+monSVG(M.test,M.tested)+'</div>';
-    h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>Monstros de reserva:</strong> escolhe um, depois toca no cesto certo.</p>'+monsHTML('pickm',true))}
-  if(i===3){h+='<div class="boss">'+bossSVG(M.won)+'<div><strong>Rocão, o Monstro Chefe</strong><p class="small">'+(M.won?'Descobriste a regra! O Rocão deixa-te passar.':'Tem uma regra secreta sobre o que os monstros comem.')+'</p></div></div>';
-    if(!M.won)h+='<p>Toca num monstro para perguntar ao Rocão o que esse monstro come:</p>'+monsHTML('ask',false);
+  if(i===1&&M.done2){const r=M.items.map(m=>({m,p:predict(M.model,m)})),ok=r.filter(x=>x.p===x.m.food).length,porta=r.filter(x=>x.m.food==='P'&&x.p!=='P');
+    h+='<div class="fight">'+r.map(x=>'<div><div class="mon" role="img" aria-label="'+C.label(x.m)+'. '+C.ans(x.p)+'">'+C.svg(x.m)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+C.ans(x.p)+'</div>').join('')+'</div>'+
+      '<div class="tally"><p><strong>Certos: '+ok+' em 6.</strong></p><p>Acertos: '+marks(ok)+'</p><p>Gatos que ficaram à porta: '+marks(porta.length)+'</p><p>Entraram sem ser gatos: '+marks(6-ok-porta.length)+'</p></div>';
+    if(!M.won)h+='<p><strong>O que têm em comum os gatos que ficaram à porta?</strong></p><div class="opts">'+['São cinzentos','São bebés','Têm orelhas redondas'].map((o,k)=>'<button class="opt" data-act="q3" data-i="'+k+'">'+o+'</button>').join('')+'</div>'}
+  else if(i===1){const m=M.items[M.j];h+=tallyHTML(M.model)+'<p class="small muted">'+C.noun+' '+(M.j+1)+' de '+M.items.length+'</p><div class="mon big" role="img" aria-label="'+C.label(m,M.bet)+'">'+C.svg(m,!!M.bet)+'</div>';
+    h+=M.bet?(!M.won&&!M.done2?'<div class="row"><button class="btn" data-act="nextmon">Próximo →</button></div>':'')
+      :'<p>'+C.betQ+'</p><div class="baskets">'+['F','P'].map((f,k)=>'<button class="basket" data-act="bet" data-b="'+f+'">'+C.icon(f)+'<span>'+C.betTxt[k]+'</span></button>').join('')+'</div>'}
+  if(i===2){if(S.mod===2)h+='<div class="tiles"><div class="tile"><b>'+M.old+' em 6</b><span>álbum antigo</span></div><div class="tile"><b>'+sc(M.model,M.tests)+' em 6</b><span>álbum novo</span></div></div>';
+    h+=basketsHTML(M.tested&&!M.won);
+    if(S.mod===1)h+='<p><strong>Monstro de teste:</strong></p><div class="mon big" role="img" aria-label="'+monLabel(M.tests[0],M.tested)+'">'+monSVG(M.tests[0],M.tested)+'</div>';
+    h+=!M.tested?'<div class="row"><button class="btn go" data-act="test2">Testar o Pip</button></div>':tallyHTML(M.model)+(M.won?'':'<p><strong>'+(S.mod===2?'Fotografias de reserva':'Monstros de reserva')+':</strong> escolhe '+(S.mod===2?'uma':'um')+', depois toca '+(S.mod===2?'na página certa.':'no cesto certo.')+'</p>'+monsHTML('pickm',true))}
+  if(i===3){const B=C.boss;h+='<div class="boss">'+B.svg(M.won)+'<div><strong>'+B.name+'</strong><p class="small">'+(M.won?B.won:B.desc)+'</p></div></div>';
+    if(!M.won)h+='<p>'+B.prompt+'</p>'+monsHTML('ask',false);
     h+=basketsHTML(false)+tallyHTML(M.model);
-    if(M.fight)h+='<p><strong>Os três monstros do Rocão:</strong></p><div class="fight">'+M.fight.map(x=>'<div><div class="mon" role="img" aria-label="'+monLabel(x.m,true)+'. O Pip disse '+(x.p==='P'?'pedras':'fruta')+'">'+monSVG(x.m,true)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+(x.p==='P'?'Pedras':'Fruta')+'</div>').join('')+'</div>';
-    const ready=M.ex.length>=3&&M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
-    if(!M.won)h+='<div class="row"><button class="btn go" data-act="boss" '+(ready?'':'disabled')+'>Desafiar o Rocão</button>'+(ready?'':'<span class="small muted">Precisas de três exemplos ou mais, com fruta e com pedras.</span>')+'</div>'}
+    if(M.fight)h+='<p><strong>'+B.them+'</strong></p><div class="fight">'+M.fight.map(x=>'<div><div class="mon" role="img" aria-label="'+C.label(x.m,true)+'. O Pip: '+C.ans(x.p)+'">'+C.svg(x.m,true)+'</div>'+(x.p===x.m.food?'✓ ':'✗ ')+C.ans(x.p)+'</div>').join('')+'</div>';
+    const ready=!M.fight&&M.ex.length>=C.min&&M.ex.some(m=>m.food==='F')&&M.ex.some(m=>m.food==='P');
+    if(!M.won)h+='<div class="row"><button class="btn go" data-act="boss" '+(ready?'':'disabled')+'>'+B.btn+'</button>'+(ready?'':'<span class="small muted">'+B.need+'</span>')+'</div>'}
   if(M.msg)h+='<p class="msg '+(M.good?'good':'bad')+'" role="status">'+M.msg+'</p>';
   if(M.won)h+='<div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>';
   return h+'</section>'}
-function vM2(){const n=S.scene,top=topBar('map')+stepsBar();
-  if(n===0)return top+story('Na paragem 1, deste setas ao Pip, passo a passo. Hoje não há setas: vais ensiná-lo só com exemplos.','Vamos ao planeta dos monstros! Uns comem fruta, outros comem pedras.')+
-    '<section class="panel"><h2>Paragem 2: Ensinar com exemplos</h2><p>São quatro desafios com monstros. O último é o Monstro Chefe! No fim, há três perguntas.</p><div class="row"><button class="btn go" data-act="next">Vamos!</button></div></section>';
-  if(n<=4)return top+story(M.L.n,M.pipMsg||M.L.pip,M.mood)+vMon();
-  if(n===5)return top+vQuiz();
+
+/* ---------- paragem 4: a máquina de palavras ---------- */
+function start4(i){S.streak=0;M={i,L:M4[i],msg:null,good:false,won:false,mood:'happy',pipMsg:null,pick:null,k:2,bet:null,v:null,j:0,ask:false};
+  if(i===1){M.w=gen('o','cão');step4()}if(i===2)M.w=gen('o','peixe');if(i===3)M.w=gen(TAG[0][0],TAG[0][1])}
+const wl=w=>w==='.'?'ponto final':w;
+function barsHTML(w,show){const n=BI.get(w),tot=[...n.values()].reduce((a,b)=>a+b,0),best=nextW(w);
+  return '<div class="tally"><p class="small">Palavras que vieram a seguir a «'+w+'» no livro:</p>'+[...n].map(([k,c])=>'<div class="modbar'+(show&&k===best?' pick':'')+'"><span>'+(show&&k===best?'✓ ':'')+wl(k)+'</span><div class="track"><div class="fill" style="width:'+Math.round(c/tot*100)+'%"></div></div><span class="n">'+c+' em '+tot+'</span></div>').join('')+'</div>'}
+function bookHTML(){return '<details class="book"'+(M.i===0?' open':'')+'><summary>O livro do Pip (8 frases)</summary><ol>'+BOOK.map(s=>'<li>'+s+'</li>').join('')+'</ol></details>'}
+function optsHTML(act,list,lab){return '<div class="opts">'+list.map(o=>'<button class="opt" data-act="'+act+'" data-w="'+o+'">'+(lab?lab(o):wl(o))+'</button>').join('')+'</div>'}
+const VERD={v:'É verdade',i:'É inventado',n:'Não sei'};
+function w1(w,second){if(!second){M.pick=w;M.msg=null;M.pipMsg='Agora vê o que eu contei no livro.';say2();return}
+  if(w==='quatro'){S.streak=0;M.won=true;M.good=true;M.mood='happy';M.msg='O Pip escolhe a palavra que mais vezes veio a seguir a «tem» no livro. «Quatro» veio 2 vezes em 4.';M.pipMsg='Quatro! A barra mais comprida.'}
+  else{S.streak++;M.good=false;M.mood='think';M.msg='Olha para as barras: qual é a mais comprida?';M.pipMsg=S.streak>=3?M.L.h:'Quase! Experimenta outra vez.'}
+  say2()}
+// onde o livro só tem uma palavra a seguir, não há nada para adivinhar: o Pip junta-a e mostra a barra
+function step4(){const prev=M.w[M.k-1];if(BI.get(prev).size>1)return;M.bet=M.w[M.k];M.good=true;M.msg='No livro, a seguir a «'+prev+'» só veio «'+wl(M.bet)+'».';M.pipMsg=null;if(M.k===M.w.length-1)fin4()}
+function fin4(){M.won=true;M.good=true;M.msg='Esta frase não está no livro! O Pip juntou pedaços de frases diferentes.';M.pipMsg='«'+fmt(M.w)+'» Frase nova!'}
+function w2(w){const p=M.w[M.k];M.bet=w;M.good=w===p;M.mood='happy';
+  M.msg=(w===p?'Acertaste!':'O Pip escolheu outra.')+' Depois de «'+M.w[M.k-1]+'», o Pip escolheu «'+wl(p)+'», a que veio mais vezes.';
+  if(w===p)S.streak=0;else S.streak++;M.pipMsg=S.streak>=3?M.L.h:'«'+wl(p)+'»!';
+  if(M.k===M.w.length-1)fin4();
+  say2()}
+function w3(v){M.v=v;
+  if(v==='v'){oops2('Soa bem, mas não é verdade. Olha para as barras a seguir a «na».','Experimenta outra vez!');M.v=null;say2();return}
+  M.won=true;M.good=true;M.mood='happy';
+  M.msg=(v==='n'?'Na dúvida, confirma-se. ':'')+'Os peixes vivem na água. A seguir a «na», «lua» veio mais vezes, por causa do dragão.';
+  M.pipMsg='Bem visto! Soar bem não é ser verdade.';say2()}
+function w4(v){const t=TAG[M.j];
+  if(v!=='n'&&(v==='v')!==!!t[2]){S.fails++;oops2('Não é bem assim. Pensa outra vez ou escolhe «Não sei».','O Tagarela fala bem, mas atenção!');say2();return}
+  S.streak=0;M.good=true;M.mood='happy';M.msg=(v==='n'?'Na dúvida, confirma-se. Um adulto dir-te-ia: ':t[2]?'Isso mesmo: ':'Apanhaste: ')+t[3];M.pipMsg=M.j<TAG.length-1?'Próxima frase!':'Já está!';
+  M.j++;if(M.j<TAG.length)M.w=gen(TAG[M.j][0],TAG[M.j][1]);else M.ask=true;say2()}
+function w4q(k){if(k==='0'){M.won=true;M.good=true;M.msg='Muito bem! O Tagarela não mente nem sabe. Escolhe as palavras que mais vezes vieram a seguir.';M.pipMsg='Vencemos o Papagaio Tagarela!'}
+  else{S.streak++;M.good=false;M.msg='Perguntar à mesma máquina, ou acreditar porque soa bem, não confirma nada.';M.pipMsg=S.streak>=3?'Dica: quem pode confirmar? Um adulto ou um livro.':'Experimenta outra vez!'}
+  say2()}
+function vWords(){const i=M.i;let h='<section class="panel"><h3>Desafio '+S.scene+' de 4: '+M.L.t+'</h3>'+bookHTML();
+  if(i===0){h+='<p class="sent">O gato tem '+(M.won?'quatro':M.pick||'')+'...</p>';
+    h+=!M.pick?optsHTML('w1',['quatro','duas','pelo']):barsHTML('tem',M.won)+(M.won?'':'<p><strong>Que palavra vai o Pip escolher?</strong></p>'+optsHTML('w1b',['quatro','duas','pelo']))}
+  if(i===1){const shown=M.bet&&!M.won?M.w.slice(0,M.k+1):M.won?M.w:M.w.slice(0,M.k);h+='<p class="sent">'+(M.won?fmt(M.w):fmt(shown)+'...')+'</p>';
+    if(!M.won)h+=M.bet?barsHTML(M.w[M.k-1],true)+'<div class="row"><button class="btn" data-act="w2n">Próxima palavra →</button></div>'
+      :'<p><strong>Que palavra vem a seguir?</strong></p>'+optsHTML('w2',[...BI.get(M.w[M.k-1]).keys()])}
+  if(i===2)h+='<p class="sent">'+fmt(M.w)+'</p>'+barsHTML('na',true)+(M.won?'':'<p><strong>Isto é verdade?</strong></p>'+optsHTML('w3',['v','i','n'],o=>VERD[o]));
+  if(i===3){h+='<div class="boss">'+parrotSVG()+'<div><strong>Papagaio Tagarela</strong><p class="small">'+(M.won?'Já não te engana!':'Fala muito bem. Mas tudo o que diz é verdade?')+'</p></div></div>';
+    if(!M.ask)h+='<p class="small muted">Frase '+(M.j+1)+' de '+TAG.length+'</p><p class="sent">«'+fmt(M.w)+'»</p>'+optsHTML('w4',['v','i','n'],o=>VERD[o]);
+    else if(!M.won)h+='<p><strong>Antes de acreditar no Tagarela, o que fazes?</strong></p><div class="opts">'+['Confirmo com um adulto ou num livro','Pergunto outra vez ao Tagarela','Acredito, porque soa bem'].map((o,k)=>'<button class="opt" data-act="w4q" data-w="'+k+'">'+o+'</button>').join('')+'</div>'}
+  if(M.msg)h+='<p class="msg '+(M.good?'good':'bad')+'" role="status">'+M.msg+'</p>';
+  if(M.won)h+='<div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>';
+  return h+'</section>'}
+
+/* ---------- ecrã sobre pessoas (paragem 3) e ecrã genérico das paragens 2 a 4 ---------- */
+const BRIDGE='Se uma máquina não encontrar bem a tua cara, a culpa não é tua. A tua cara é informação tua: só um adulto de confiança decide se uma máquina a pode ver.';
+const bridgeNote=a=>['Isso mesmo! A câmara teve poucos exemplos de cabelo comprido. ','Não é bem assim. A câmara teve poucos exemplos de cabelo comprido, por isso pode errar com essas crianças. ','Não é bem assim. A câmara não gosta nem desgosta: teve poucos exemplos de cabelo comprido. '][a]+BRIDGE;
+function vBridge(){const a=S.bans;
+  const o=['Pode não encontrar bem as crianças de cabelo comprido','Encontra toda a gente igualmente bem','A câmara não gosta de cabelo comprido'].map((t,k)=>'<button class="opt'+(a!=null?(k===0?' right':k===a?' wrong':''):'')+'" data-act="bans" data-i="'+k+'" '+(a!=null?'disabled':'')+'>'+(a!=null?(k===0?'✓ ':k===a?'✗ ':''):'')+t+'</button>').join('');
+  return story('O Pip aprendeu com fotografias de gatos. Há máquinas que aprendem com fotografias de pessoas.','Um bom álbum tem toda a gente!')+
+  '<section class="panel"><h3>E com pessoas?</h3><p>Uma câmara aprendeu a encontrar caras nas fotografias. No álbum de treino, quase todas as crianças tinham cabelo curto.</p><p><strong>O que pode acontecer?</strong></p><div class="opts">'+o+'</div>'+
+  (a!=null?'<p class="note" role="status">'+bridgeNote(a)+'</p><div class="row"><button class="btn ok" data-act="next">Continuar →</button></div>':'')+'</section>'}
+function vMod(){const n=S.scene,top=topBar('map')+stepsBar(),I=INTRO[S.mod],q=scenes()-2;
+  if(n===0)return top+story(I[0],I[1])+'<section class="panel"><h2>'+I[2]+'</h2><p>'+I[3]+'</p><div class="row"><button class="btn go" data-act="next">Vamos!</button></div></section>';
+  if(n<=4)return top+story(M.L.n,M.pipMsg||M.L.pip,M.mood)+(S.mod===3?vWords():vMon());
+  if(n<q)return top+vBridge();
+  if(n===q)return top+vQuiz();
   return top+vDone()}
 
 /* ---------- pais ---------- */
@@ -559,6 +760,8 @@ function vParents(){
   '<h3>Que dados guardamos</h3><ul><li>Nenhum nome, e-mail, idade ou fotografia. A criança escolhe um animal e uma cor.</li><li>O progresso fica só neste navegador. Este site não envia nada para nenhum servidor.</li><li>O código do explorador guarda um número aleatório, o animal e as estrelas. O professor usa-o para juntar a criança à turma; o nome que lhe dá fica só no aparelho do professor.</li></ul>'+
   '<h3>Paragem 1: o robô que só obedece</h3><ul><li><strong>Ideia-chave:</strong> um computador executa instruções à letra; a ordem importa; os erros são de quem escreve o programa.</li><li><strong>Duração:</strong> 15 a 20 minutos.</li><li><strong>Para conversar:</strong> que máquinas da casa seguem instruções? O Pip enganou-se ou fomos nós?</li><li><strong>Atenção:</strong> o Pip é simpático de propósito, mas o Narrador lembra que ele não pensa nem sente. Se a criança disser que o robô "ficou triste", é uma boa deixa para conversar.</li></ul>'+
   '<h3>Paragem 2: ensinar com exemplos</h3><ul><li><strong>Ideia-chave:</strong> a IA não recebe regras, encontra-as em exemplos. Com poucos exemplos, ou exemplos parecidos, encontra a regra errada.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Monstro Chefe com uma regra secreta.</li><li><strong>Para conversar:</strong> o jogo da regra secreta; porque é que a cor enganou o Pip.</li><li><strong>Atenção:</strong> os monstros separam-se pelo que comem, não por serem bons ou maus. Escolhemos isto de propósito, para não ensinar a julgar pelo aspeto; esse tema vem na paragem 3. Quando dizemos que o Pip "encontra" uma regra, ele só conta exemplos.</li></ul>'+
+  '<h3>Paragem 3: o Pip só viu gatos laranja</h3><ul><li><strong>Ideia-chave:</strong> uma IA aprende só com os exemplos que recebe. Se um grupo falta nos exemplos, ela erra mais com esse grupo. Isto chama-se enviesamento e corrige-se com exemplos mais variados, não com mais do mesmo.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há um Gato Chefe.</li><li><strong>Para conversar:</strong> a pergunta dos sapatos; porque é que ficar à porta por ser cinzento é injusto.</li><li><strong>Atenção:</strong> começamos com gatos de propósito. No fim há um ecrã e uma pergunta sobre pessoas, com um exemplo neutro (cabelo curto ou comprido) e sem imagens. Na vida real, já se mediu que alguns sistemas de reconhecimento facial erram mais com umas pessoas do que com outras (NIST, relatório IR 8280, 2019). A cara é um dado biométrico: a escola não deve usar reconhecimento facial com alunos sem base legal (RGPD, art. 9.º). Se a criança perguntar, a mensagem é: a culpa nunca é de quem não é reconhecido, e a criança pode sempre contar a um adulto.</li></ul>'+
+  '<h3>Paragem 4: a máquina de adivinhar palavras</h3><ul><li><strong>Ideia-chave:</strong> os chatbots escrevem ao escolher palavras prováveis, aprendidas a partir de muito texto. Soar bem não é ser verdade.</li><li><strong>Duração:</strong> 15 a 20 minutos. No fim há o Papagaio Tagarela.</li><li><strong>Para conversar:</strong> o jogo da máquina de frases; onde se confirma uma informação (um adulto, um livro, um site de confiança).</li><li><strong>Atenção:</strong> é uma simplificação honesta. Os chatbots verdadeiros olham para muito mais do que a palavra anterior, aprendem com muitíssimo mais texto e nem sempre escolhem a palavra mais provável. Mas também podem escrever coisas falsas com toda a confiança. Dizemos que a máquina «escolhe», nunca que «sabe» ou «mente». Os chatbots têm uma idade mínima nos termos de utilização, muitas vezes 13 anos ou mais. Confirme antes de deixar a criança usar um.</li></ul>'+
   '<h3>Voz neste aparelho</h3><p>'+voiceStatus()+'</p><div class="row"><button class="btn" data-act="testvoice">Testar voz</button></div>'+
   '<h3>Perfis neste aparelho</h3><ul style="list-style:none;padding:0">'+profs+'</ul></section>'}
 
@@ -607,10 +810,10 @@ function upMsg(r,sid){return r==='upd'?'Aluno atualizado com as estrelas novas.'
 /* ---------- render e ações ---------- */
 function render(){
   if(/^(map|m\d)$/.test(S.screen)&&!me())S.screen='login'; // o perfil pode ter sido apagado noutra aba
-  const v={login:vLogin,new:vNew,code:vCode,map:vMap,m1:vM1,m2:vM2,parents:vParents,teacher:vTeacher,turma:vTurma}[S.screen]();
+  const v={login:vLogin,new:vNew,code:vCode,map:vMap,m1:vM1,m2:vMod,m3:vMod,m4:vMod,parents:vParents,teacher:vTeacher,turma:vTurma}[S.screen]();
   // guardar o foco: innerHTML apaga o botão onde o teclado estava
   const f=document.activeElement,had=app.contains(f),d=had?f.dataset:{};
-  const key=d.act?'[data-act="'+d.act+'"]'+(d.i!=null?'[data-i="'+d.i+'"]':'')+(d.b?'[data-b="'+d.b+'"]':''):null;
+  const key=d.act?'[data-act="'+d.act+'"]'+(d.i!=null?'[data-i="'+d.i+'"]':'')+(d.b?'[data-b="'+d.b+'"]':'')+(d.w?'[data-w="'+d.w+'"]':''):null;
   app.innerHTML=v;if(S.screen==='m1'&&G&&S.scene>=1&&S.scene<=LEVELS.length)placeBot();
   if(had){const n=key&&app.querySelector(key);if(n&&!n.disabled)n.focus();else{const h=app.querySelector('.panel h2,.panel h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 }
@@ -643,7 +846,7 @@ app.addEventListener('click',e=>{
     case 'logout':S.cur=null;go('login');break;
     case 'map':go('map',true);break;
     case 'play':S.mod=i;S.scene=0;S.fails=0;S.quiz=0;S.qi=0;S.answered=false;go(scr(),true);break;
-    case 'next':S.scene++;if(S.scene<=4){(S.mod?start2:startLevel)(S.scene-1)}else{S.qi=0;S.answered=false}go(scr(),true);break;
+    case 'next':S.scene++;if(S.scene<=4){[startLevel,start2,start2,start4][S.mod](S.scene-1)}else{S.qi=0;S.answered=false;S.bans=null}go(scr(),true);break;
     case 'add':if(G.prog.length<G.L.max){G.prog.push(b.dataset.d);G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();if(G.mood==='oops'){G.mood='think';G.pipMsg='Isso, vamos ajustar!'}render()}break;
     case 'rot':{const k=CYC.indexOf(G.prog[i]);G.prog[i]=CYC[(k+1)%4];G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();G.mood='think';G.pipMsg='Hmm, e se for assim? Experimenta correr!';render();break}
     case 'back1':G.prog.pop();G.msg=null;G.err=-1;G.won=false;G.pos=G.L.s.slice();render();break;
@@ -653,10 +856,19 @@ app.addEventListener('click',e=>{
     case 'nextq':if(S.qi<2){S.qi++;S.answered=false}else{S.scene++;finishModule()}go(scr(),true);break;
     case 'pickm':M.sel=i;render();break;
     case 'drop':drop(b.dataset.b);break;
-    case 'train':M.model=train(M.ex);M.won=true;M.good=true;M.mood='happy';M.msg='Ninguém deu uma regra ao Pip. Ele seguiu uma instrução: contar os exemplos e procurar o que se repete.';M.pipMsg='Contei! Se o monstro '+SAYS[M.model.k][M.model.pv]+', digo pedras.';say2();break;
+    case 'train':M.model=train(M.ex);M.won=true;M.good=true;M.mood='happy';[M.msg,M.pipMsg]=M.C.trained(M.model);say2();break;
     case 'bet':bet(b.dataset.b);break;
     case 'nextmon':M.j++;M.bet=null;M.msg=null;M.pipMsg=null;M.mood='happy';render();break;
     case 'test2':test2();break;
+    case 'q3':q3(i);break;
+    case 'bans':S.bans=i;render();speak([['narr',bridgeNote(i)]]);break;
+    case 'w1':w1(b.dataset.w,false);break;
+    case 'w1b':w1(b.dataset.w,true);break;
+    case 'w2':w2(b.dataset.w);break;
+    case 'w2n':M.k++;M.bet=null;M.msg=null;M.pipMsg=null;step4();say2();break;
+    case 'w3':w3(b.dataset.w);break;
+    case 'w4':w4(b.dataset.w);break;
+    case 'w4q':w4q(b.dataset.w);break;
     case 'ask':ask(i);break;
     case 'boss':boss();break;
     case 'parents':S.gateOk=false;S.gateErr=false;go('parents');break;

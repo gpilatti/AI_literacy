@@ -4,7 +4,7 @@ Jornada de literacia em inteligência artificial para crianças dos 7 aos 9 anos
 
 **Apresentação em vídeo (1 minuto):** https://gpilatti.github.io/AI_literacy/apresentacao/
 
-**Estado:** protótipo. Estão prontas a entrada, o mapa, as paragens 1 e 2 e o painel do professor. As paragens 3 a 7 aparecem como "em construção".
+**Estado:** protótipo. Estão prontas a entrada, o mapa, as paragens 1 a 4 e o painel do professor. As paragens 5 a 7 aparecem como "em construção".
 
 ## As sete paragens
 
@@ -28,7 +28,7 @@ Jornada de literacia em inteligência artificial para crianças dos 7 aos 9 anos
 
 ## Testes
 
-`node tests/codigo.test.js` confirma que os códigos do explorador já distribuídos continuam válidos e que os monstros da paragem 2 ensinam o que devem.
+`node tests/codigo.test.js` confirma que os códigos do explorador já distribuídos continuam válidos e que os monstros da paragem 2, os animais da paragem 3 e o livro da paragem 4 ensinam o que devem.
 
 ## Privacidade
 
